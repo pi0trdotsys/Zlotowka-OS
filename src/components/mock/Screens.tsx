@@ -51,7 +51,6 @@ export function FlowHistogram() {
         <span className="ml-auto">ostatnie 7 dni</span>
       </div>
 
-
       <div className="mt-3 flex items-stretch gap-1.5">
         {dailyFlow.map((d) => {
           const inH = Math.round((d.incomeMinor / incomeMax) * H);
@@ -69,10 +68,7 @@ export function FlowHistogram() {
                 )}
               </div>
               {/* oś zera */}
-              <div
-                className={`h-px w-full ${d.isToday ? "bg-cyan" : "bg-border"}`}
-                aria-hidden
-              />
+              <div className={`h-px w-full ${d.isToday ? "bg-cyan" : "bg-border"}`} aria-hidden />
               {/* wydatki — pod osią */}
               <div className="h-[56px] w-full">
                 {d.expenseMinor > 0 && (
@@ -116,7 +112,6 @@ export function FlowHistogram() {
     </div>
   );
 }
-
 
 /* ---------- 1. PULPIT ---------- */
 export function ScreenDashboard() {
@@ -163,7 +158,6 @@ export function ScreenDashboard() {
 
         <FlowHistogram />
 
-
         <div className="mt-4 space-y-2">
           {transactions.slice(0, 2).map((t) => {
             const cat = categories.find((c) => c.id === t.category);
@@ -186,7 +180,6 @@ export function ScreenDashboard() {
             );
           })}
         </div>
-
       </div>
       <TabBar active="home" />
     </>
@@ -403,7 +396,9 @@ export function ScreenGoals() {
                 </div>
                 <div className="tabular mt-2 flex justify-between text-[10px] text-muted-foreground">
                   <span>{pln(g.savedMinor)}</span>
-                  <span>z {pln(g.targetMinor)} · {goalEta(g)}</span>
+                  <span>
+                    z {pln(g.targetMinor)} · {goalEta(g)}
+                  </span>
                 </div>
               </div>
             );
@@ -512,7 +507,9 @@ export function ScreenBudget() {
                   <div className="flex justify-between text-[10px]">
                     <span className="text-foreground">{c.label}</span>
                     <span className={`tabular ${over ? "text-coral" : toneClass[c.tone]}`}>
-                      {over ? `+${pln(c.spentMinor - c.budgetMinor)}` : pln(c.budgetMinor - c.spentMinor)}
+                      {over
+                        ? `+${pln(c.spentMinor - c.budgetMinor)}`
+                        : pln(c.budgetMinor - c.spentMinor)}
                     </span>
                   </div>
                   <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-surface-2">
@@ -628,9 +625,7 @@ export function ScreenGoalDetail() {
                   {c.date.slice(0, 10)} · {c.source}
                 </p>
               </div>
-              <span
-                className={`tabular text-xs ${c.amountMinor < 0 ? "text-coral" : "text-lime"}`}
-              >
+              <span className={`tabular text-xs ${c.amountMinor < 0 ? "text-coral" : "text-lime"}`}>
                 {pln(c.amountMinor, { sign: true })}
               </span>
             </div>

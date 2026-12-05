@@ -12,7 +12,8 @@ export const Route = createFileRoute("/dokumentacja")({
       { property: "og:title", content: "Dokumentacja makiety — ZŁOTÓWKA OS" },
       {
         property: "og:description",
-        content: "Tokeny, modele Room, nawigacja, widget Glance i reguły motywacyjne w jednym miejscu.",
+        content:
+          "Tokeny, modele Room, nawigacja, widget Glance i reguły motywacyjne w jednym miejscu.",
       },
     ],
   }),
@@ -51,7 +52,10 @@ function Docs() {
       </p>
 
       <Section n="01" title="Design system (tokeny)">
-        <p>Tło grafitowe, jeden neon (limonka) jako akcent akcji, cyjan = oszczędności, koral = przekroczenia.</p>
+        <p>
+          Tło grafitowe, jeden neon (limonka) jako akcent akcji, cyjan = oszczędności, koral =
+          przekroczenia.
+        </p>
         <Code>{`// Color.kt
 val Background = Color(0xFF14161A)
 val Surface     = Color(0xFF1D2026)
@@ -129,8 +133,6 @@ data class ContributionEntity(
 )`}</Code>
       </Section>
 
-
-
       <Section n="03" title="Formatowanie PLN">
         <Code>{`fun Long.toPln(withSign: Boolean = false): String {
     val nf = NumberFormat.getCurrencyInstance(Locale("pl", "PL")).apply {
@@ -140,7 +142,10 @@ data class ContributionEntity(
     val text = nf.format(abs(this) / 100.0)   // "1 234,56 zł"
     return if (!withSign) text else (if (this < 0) "− " else "+ ") + text
 }`}</Code>
-        <p>Separator tysięcy: spacja nierozdzielająca. Symbol „zł” po kwocie. Minus typograficzny (−), nie łącznik.</p>
+        <p>
+          Separator tysięcy: spacja nierozdzielająca. Symbol „zł” po kwocie. Minus typograficzny
+          (−), nie łącznik.
+        </p>
       </Section>
 
       <Section n="04" title="Ekrany i nawigacja">
@@ -152,8 +157,9 @@ data class ContributionEntity(
 }`}</Code>
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            <strong className="text-foreground">Pulpit</strong>: „zostało do końca miesiąca”, dzienny
-            budżet, Puls oszczędzania (0–100), słupki 7 dni (najwyższy = koral), 3 ostatnie ruchy.
+            <strong className="text-foreground">Pulpit</strong>: „zostało do końca miesiąca”,
+            dzienny budżet, Puls oszczędzania (0–100), słupki 7 dni (najwyższy = koral), 3 ostatnie
+            ruchy.
           </li>
           <li>
             <strong className="text-foreground">Nowy wydatek</strong>: numpad → siatka kategorii 3×2
@@ -169,11 +175,10 @@ data class ContributionEntity(
             wszystkie cele, wyzwanie tygodnia i szybkie dorzucenia (10/20/50 zł).
           </li>
           <li>
-            <strong className="text-foreground">Szczegóły celu</strong>: karta prognozy (realne tempo
-            vs. plan), słupki wpłat miesięcznych, pełna historia wpłat/wypłat ze źródłem i notatką,
-            szybkie dorzucenia.
+            <strong className="text-foreground">Szczegóły celu</strong>: karta prognozy (realne
+            tempo vs. plan), słupki wpłat miesięcznych, pełna historia wpłat/wypłat ze źródłem i
+            notatką, szybkie dorzucenia.
           </li>
-
         </ul>
       </Section>
 
@@ -220,7 +225,6 @@ fun actualMonthlyRate(items: List<ContributionEntity>, months: Int = 2): Long =
           96 zł”).
         </p>
       </Section>
-
 
       <Section n="06" title="Histogram dzienny: wydatki vs dochody (Pulpit)">
         <p>
@@ -317,7 +321,6 @@ domain/Comparisons.kt  -> weeklyFlowSeries(), sumExpense(), sumIncome()
 widget/WidgetContent.kt -> warianty rozmiarów widgetu
 ui/screens/dashboard/  -> DashboardScreen + DashboardViewModel (Flow z dailyFlow)`}</Code>
       </Section>
-
     </main>
   );
 }
