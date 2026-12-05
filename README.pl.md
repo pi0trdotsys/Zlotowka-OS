@@ -2,7 +2,7 @@
 
 # ZŁOTÓWKA OS (Zlotowka-OS)
 
-**Future-minimalist PLN budget app — web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN — makieta web i natywna aplikacja na Androida**
+**Future-minimalist PLN budget app - web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN - makieta web i natywna aplikacja na Androida**
 
 [🇬🇧 English](README.md) · 🇵🇱 Polski
 
@@ -27,13 +27,13 @@
   ▸ signature     NullPointer Studio
 ```
 
-**ZŁOTÓWKA OS** to aplikacja do śledzenia dochodów i wydatków zaprojektowana pod polską codzienność — BLIK, Żabka, bilet ZTM, wypłata 10‑tego. Budżet potraktowany jak panel sterowania: każdy wydatek to zapis w rejestrze, każda zaoszczędzona złotówka to punkt Pulsu oszczędzania.
+**ZŁOTÓWKA OS** to aplikacja do śledzenia dochodów i wydatków zaprojektowana pod polską codzienność - BLIK, Żabka, bilet ZTM, wypłata 10‑tego. Budżet potraktowany jak panel sterowania: każdy wydatek to zapis w rejestrze, każda zaoszczędzona złotówka to punkt Pulsu oszczędzania.
 
 Repozytorium ma dwie warstwy:
 
 | Warstwa | Ścieżka | Co to jest |
 |---|---|---|
-| 🎨 Makieta | [`src/`](src) | Wizualna referencja w TypeScript/React (Lovable) — design system, 6 ekranów, widget |
+| 🎨 Makieta | [`src/`](src) | Wizualna referencja w TypeScript/React (Lovable) - design system, 6 ekranów, widget |
 | 🤖 Aplikacja | [`android/`](android) | Pełnoprawna natywna apka **Kotlin + Jetpack Compose**, zbudowana 1:1 na podstawie makiety |
 
 ## Zrzuty ekranu
@@ -58,15 +58,15 @@ Repozytorium ma dwie warstwy:
 
 ## Funkcje
 
-- 💸 **Dodawanie wydatków** w 3 dotknięciach — kwota → kategoria → metoda płatności
+- 💸 **Dodawanie wydatków** w 3 dotknięciach - kwota → kategoria → metoda płatności
 - 📊 **Kategorie i budżet miesięczny** z paskami limitów i sygnałem przekroczenia
-- 🎯 **Cele oszczędnościowe** — mikro‑nagrody 25/50/75/100%, prognoza daty z realnego tempa wpłat
-- ✂️ **Sugestie cięć** — „ogranicz Rozrywkę o 60 zł → cel bliżej o 2 tygodnie"
+- 🎯 **Cele oszczędnościowe** - mikro‑nagrody 25/50/75/100%, prognoza daty z realnego tempa wpłat
+- ✂️ **Sugestie cięć** - „ogranicz Rozrywkę o 60 zł → cel bliżej o 2 tygodnie"
 - 🔥 **Puls oszczędzania (0–100)** + serie dni bez wydatku impulsowego + odznaki
-- ⇄ **Rozbudowane porównania** — tydzień/tydzień, miesiąc/miesiąc, „najdroższy dzień tygodnia"
-- 🔔 **Powiadomienia** z własnym wygenerowanym dźwiękiem — codzienne podsumowanie, raport tygodniowy, odznaki
-- 📱 **Widget na ekran główny** (Glance) — pasek dnia 4×2 i puls 2×2 z szybkim BLIK‑iem
-- 🪙 **Grosik** — maskotka‑moneta reagująca nastrojem na Twoje oszczędzanie
+- ⇄ **Rozbudowane porównania** - tydzień/tydzień, miesiąc/miesiąc, „najdroższy dzień tygodnia"
+- 🔔 **Powiadomienia** z własnym wygenerowanym dźwiękiem - codzienne podsumowanie, raport tygodniowy, odznaki
+- 📱 **Widget na ekran główny** (Glance) - pasek dnia 4×2 i puls 2×2 z szybkim BLIK‑iem
+- 🪙 **Grosik** - maskotka‑moneta reagująca nastrojem na Twoje oszczędzanie
 - 🌌 Splash z ciekawostkami o złotówce i podpisem studia
 
 ## Stos technologiczny
@@ -113,7 +113,7 @@ Aktywny
 
 ## Licencja
 
-MIT — zob. [LICENSE](LICENSE)
+MIT - zob. [LICENSE](LICENSE)
 
 ---
 
