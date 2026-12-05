@@ -2,7 +2,7 @@
 
 # ZŁOTÓWKA OS (Zlotowka-OS)
 
-**Future-minimalist PLN budget app — web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN — makieta web i natywna aplikacja na Androida**
+**Future-minimalist PLN budget app - web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN - makieta web i natywna aplikacja na Androida**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
@@ -27,13 +27,13 @@
   ▸ signature     NullPointer Studio
 ```
 
-**ZŁOTÓWKA OS** is an income and expense tracker designed for everyday life in Poland — BLIK, Żabka, a ZTM ticket, payday on the 10th. The budget is treated like a control panel: every expense is a ledger entry, every saved złoty is a point of the Saving Pulse.
+**ZŁOTÓWKA OS** is an income and expense tracker designed for everyday life in Poland - BLIK, Żabka, a ZTM ticket, payday on the 10th. The budget is treated like a control panel: every expense is a ledger entry, every saved złoty is a point of the Saving Pulse.
 
 The repository has two layers:
 
 | Layer | Path | What it is |
 |---|---|---|
-| 🎨 Mockup | [`src/`](src) | Visual reference in TypeScript/React (Lovable) — design system, 6 screens, widget |
+| 🎨 Mockup | [`src/`](src) | Visual reference in TypeScript/React (Lovable) - design system, 6 screens, widget |
 | 🤖 App | [`android/`](android) | A full native **Kotlin + Jetpack Compose** app, built 1:1 from the mockup |
 
 ## Screenshots
@@ -58,15 +58,15 @@ The repository has two layers:
 
 ## Features
 
-- 💸 **Adding expenses** in 3 taps — amount → category → payment method
+- 💸 **Adding expenses** in 3 taps - amount → category → payment method
 - 📊 **Categories and a monthly budget** with limit bars and an overspend signal
-- 🎯 **Savings goals** — 25/50/75/100% micro-rewards, date forecast from your real saving pace
-- ✂️ **Cut suggestions** — "cut Entertainment by 60 zł → goal closer by 2 weeks"
+- 🎯 **Savings goals** - 25/50/75/100% micro-rewards, date forecast from your real saving pace
+- ✂️ **Cut suggestions** - "cut Entertainment by 60 zł → goal closer by 2 weeks"
 - 🔥 **Saving Pulse (0–100)** + streaks of days without impulse spending + badges
-- ⇄ **Extended comparisons** — week/week, month/month, "most expensive day of the week"
-- 🔔 **Notifications** with a custom generated sound — daily summary, weekly report, badges
-- 📱 **Home-screen widget** (Glance) — 4×2 day bar and 2×2 pulse with quick BLIK
-- 🪙 **Grosik** — a coin mascot whose mood reacts to your saving
+- ⇄ **Extended comparisons** - week/week, month/month, "most expensive day of the week"
+- 🔔 **Notifications** with a custom generated sound - daily summary, weekly report, badges
+- 📱 **Home-screen widget** (Glance) - 4×2 day bar and 2×2 pulse with quick BLIK
+- 🪙 **Grosik** - a coin mascot whose mood reacts to your saving
 - 🌌 Splash screen with trivia about the złoty and the studio signature
 
 ## Tech stack
@@ -113,7 +113,7 @@ Active
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)
 
 ---
 
