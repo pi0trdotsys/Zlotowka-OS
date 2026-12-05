@@ -4,13 +4,7 @@
  */
 
 export type CategoryId =
-  | "jedzenie"
-  | "transport"
-  | "mieszkanie"
-  | "rozrywka"
-  | "zdrowie"
-  | "subskrypcje"
-  | "inne";
+  "jedzenie" | "transport" | "mieszkanie" | "rozrywka" | "zdrowie" | "subskrypcje" | "inne";
 
 export interface Category {
   id: CategoryId;
@@ -63,26 +57,126 @@ export interface CutSuggestion {
 }
 
 export const categories: Category[] = [
-  { id: "jedzenie", label: "Jedzenie", tone: "lime", icon: "🥦", budgetMinor: 120000, spentMinor: 87450 },
-  { id: "transport", label: "Transport", tone: "cyan", icon: "🚇", budgetMinor: 40000, spentMinor: 21300 },
-  { id: "mieszkanie", label: "Mieszkanie", tone: "violet", icon: "🏠", budgetMinor: 230000, spentMinor: 230000 },
-  { id: "rozrywka", label: "Rozrywka", tone: "coral", icon: "🎧", budgetMinor: 50000, spentMinor: 61200 },
-  { id: "zdrowie", label: "Zdrowie", tone: "amber", icon: "💊", budgetMinor: 30000, spentMinor: 9900 },
-  { id: "subskrypcje", label: "Subskrypcje", tone: "muted", icon: "📺", budgetMinor: 15000, spentMinor: 13797 },
+  {
+    id: "jedzenie",
+    label: "Jedzenie",
+    tone: "lime",
+    icon: "🥦",
+    budgetMinor: 120000,
+    spentMinor: 87450,
+  },
+  {
+    id: "transport",
+    label: "Transport",
+    tone: "cyan",
+    icon: "🚇",
+    budgetMinor: 40000,
+    spentMinor: 21300,
+  },
+  {
+    id: "mieszkanie",
+    label: "Mieszkanie",
+    tone: "violet",
+    icon: "🏠",
+    budgetMinor: 230000,
+    spentMinor: 230000,
+  },
+  {
+    id: "rozrywka",
+    label: "Rozrywka",
+    tone: "coral",
+    icon: "🎧",
+    budgetMinor: 50000,
+    spentMinor: 61200,
+  },
+  {
+    id: "zdrowie",
+    label: "Zdrowie",
+    tone: "amber",
+    icon: "💊",
+    budgetMinor: 30000,
+    spentMinor: 9900,
+  },
+  {
+    id: "subskrypcje",
+    label: "Subskrypcje",
+    tone: "muted",
+    icon: "📺",
+    budgetMinor: 15000,
+    spentMinor: 13797,
+  },
 ];
 
 export const transactions: Tx[] = [
-  { id: "t1", title: "Żabka — kawa i drożdżówka", category: "jedzenie", amountMinor: -1490, date: "2026-07-30T08:12:00", method: "BLIK" },
-  { id: "t2", title: "Bilet miesięczny ZTM", category: "transport", amountMinor: -11000, date: "2026-07-29T18:40:00", method: "Karta" },
-  { id: "t3", title: "Wypłata — lipiec", category: "inne", amountMinor: 812000, date: "2026-07-28T09:00:00", method: "Przelew" },
-  { id: "t4", title: "Spotify Family", category: "subskrypcje", amountMinor: -2999, date: "2026-07-27T12:05:00", method: "Karta" },
-  { id: "t5", title: "Biedronka — duże zakupy", category: "jedzenie", amountMinor: -23784, date: "2026-07-26T17:22:00", method: "BLIK" },
-  { id: "t6", title: "Kino Helios", category: "rozrywka", amountMinor: -4800, date: "2026-07-25T20:10:00", method: "Gotówka" },
+  {
+    id: "t1",
+    title: "Żabka — kawa i drożdżówka",
+    category: "jedzenie",
+    amountMinor: -1490,
+    date: "2026-07-30T08:12:00",
+    method: "BLIK",
+  },
+  {
+    id: "t2",
+    title: "Bilet miesięczny ZTM",
+    category: "transport",
+    amountMinor: -11000,
+    date: "2026-07-29T18:40:00",
+    method: "Karta",
+  },
+  {
+    id: "t3",
+    title: "Wypłata — lipiec",
+    category: "inne",
+    amountMinor: 812000,
+    date: "2026-07-28T09:00:00",
+    method: "Przelew",
+  },
+  {
+    id: "t4",
+    title: "Spotify Family",
+    category: "subskrypcje",
+    amountMinor: -2999,
+    date: "2026-07-27T12:05:00",
+    method: "Karta",
+  },
+  {
+    id: "t5",
+    title: "Biedronka — duże zakupy",
+    category: "jedzenie",
+    amountMinor: -23784,
+    date: "2026-07-26T17:22:00",
+    method: "BLIK",
+  },
+  {
+    id: "t6",
+    title: "Kino Helios",
+    category: "rozrywka",
+    amountMinor: -4800,
+    date: "2026-07-25T20:10:00",
+    method: "Gotówka",
+  },
 ];
 
 export const goals: Goal[] = [
-  { id: "g1", label: "Poduszka bezpieczeństwa", targetMinor: 1500000, savedMinor: 962000, deadline: "2026-12-31", monthlyContribMinor: 90000, priority: 2 },
-  { id: "g2", label: "Wyjazd w Bieszczady", targetMinor: 350000, savedMinor: 128000, deadline: "2026-09-15", monthlyContribMinor: 55000, priority: 1 },
+  {
+    id: "g1",
+    label: "Poduszka bezpieczeństwa",
+    targetMinor: 1500000,
+    savedMinor: 962000,
+    deadline: "2026-12-31",
+    monthlyContribMinor: 90000,
+    priority: 2,
+  },
+  {
+    id: "g2",
+    label: "Wyjazd w Bieszczady",
+    targetMinor: 350000,
+    savedMinor: 128000,
+    deadline: "2026-09-15",
+    monthlyContribMinor: 55000,
+    priority: 1,
+  },
 ];
 
 export const weeklySpend = [
@@ -137,7 +231,6 @@ export function flowScales(days: DayFlow[] = dailyFlow) {
   };
 }
 
-
 export const todayFlow: DayFlow = dailyFlow[dailyFlow.length - 1];
 
 export function weekTotals(days: DayFlow[] = dailyFlow) {
@@ -152,7 +245,6 @@ export function plnShort(minor: number): string {
   if (v >= 1000) return `${(v / 1000).toFixed(1).replace(".", ",")} tys.`;
   return v.toFixed(2).replace(".", ",");
 }
-
 
 /** Formatowanie PLN: 1 234,56 zł — zgodne z pl-PL. */
 export function pln(minor: number, opts?: { sign?: boolean }): string {
@@ -236,10 +328,7 @@ export function suggestionsForGoal(g: Goal, limit = 3): CutSuggestion[] {
     .map((c) => {
       const over = Math.max(0, c.spentMinor - c.budgetMinor);
       const cutMinor = Math.round((over > 0 ? over : c.spentMinor * 0.15) / 100) * 100;
-      const weeksSaved = Math.max(
-        1,
-        Math.round((baseMonths - monthsToGoal(g, cutMinor)) * 4.345),
-      );
+      const weeksSaved = Math.max(1, Math.round((baseMonths - monthsToGoal(g, cutMinor)) * 4.345));
       return {
         categoryId: c.id,
         icon: c.icon,
@@ -269,13 +358,62 @@ export interface Contribution {
 }
 
 export const contributions: Contribution[] = [
-  { id: "c1", goalId: "g2", amountMinor: 18000, date: "2026-07-28T09:05:00", source: "Auto", note: "Stałe zlecenie po wypłacie" },
-  { id: "c2", goalId: "g2", amountMinor: 4500, date: "2026-07-24T20:31:00", source: "Wyzwanie", note: "Tydzień bez dowozu" },
-  { id: "c3", goalId: "g2", amountMinor: 1230, date: "2026-07-21T11:48:00", source: "Zaokrąglenie", note: "Reszty z 14 transakcji" },
-  { id: "c4", goalId: "g2", amountMinor: -6000, date: "2026-07-16T17:02:00", source: "Ręcznie", note: "Wypłata na serwis roweru" },
-  { id: "c5", goalId: "g2", amountMinor: 9000, date: "2026-07-10T08:15:00", source: "Cięcie", note: "Rozrywka −90 zł" },
-  { id: "c6", goalId: "g2", amountMinor: 18000, date: "2026-06-28T09:04:00", source: "Auto", note: "Stałe zlecenie po wypłacie" },
-  { id: "c7", goalId: "g1", amountMinor: 30000, date: "2026-07-28T09:05:00", source: "Auto", note: "Stałe zlecenie po wypłacie" },
+  {
+    id: "c1",
+    goalId: "g2",
+    amountMinor: 18000,
+    date: "2026-07-28T09:05:00",
+    source: "Auto",
+    note: "Stałe zlecenie po wypłacie",
+  },
+  {
+    id: "c2",
+    goalId: "g2",
+    amountMinor: 4500,
+    date: "2026-07-24T20:31:00",
+    source: "Wyzwanie",
+    note: "Tydzień bez dowozu",
+  },
+  {
+    id: "c3",
+    goalId: "g2",
+    amountMinor: 1230,
+    date: "2026-07-21T11:48:00",
+    source: "Zaokrąglenie",
+    note: "Reszty z 14 transakcji",
+  },
+  {
+    id: "c4",
+    goalId: "g2",
+    amountMinor: -6000,
+    date: "2026-07-16T17:02:00",
+    source: "Ręcznie",
+    note: "Wypłata na serwis roweru",
+  },
+  {
+    id: "c5",
+    goalId: "g2",
+    amountMinor: 9000,
+    date: "2026-07-10T08:15:00",
+    source: "Cięcie",
+    note: "Rozrywka −90 zł",
+  },
+  {
+    id: "c6",
+    goalId: "g2",
+    amountMinor: 18000,
+    date: "2026-06-28T09:04:00",
+    source: "Auto",
+    note: "Stałe zlecenie po wypłacie",
+  },
+  {
+    id: "c7",
+    goalId: "g1",
+    amountMinor: 30000,
+    date: "2026-07-28T09:05:00",
+    source: "Auto",
+    note: "Stałe zlecenie po wypłacie",
+  },
   { id: "c8", goalId: "g1", amountMinor: 7500, date: "2026-07-12T13:20:00", source: "Ręcznie" },
 ];
 
@@ -297,10 +435,7 @@ export function actualMonthlyRate(goalId: string, months = 2): number {
 export function goalEtaFromHistory(g: Goal): { eta: string; rateMinor: number; drift: number } {
   const rate = actualMonthlyRate(g.id);
   const declared = g.monthlyContribMinor;
-  const eta =
-    rate > 0
-      ? goalEta({ ...g, monthlyContribMinor: rate })
-      : "—";
+  const eta = rate > 0 ? goalEta({ ...g, monthlyContribMinor: rate }) : "—";
   return { eta, rateMinor: rate, drift: rate - declared };
 }
 
