@@ -17,6 +17,7 @@ import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.currentMonthExpenseByCategory
 import pl.nullpointerstudio.zlotowka.domain.currentMonthTotals
+import pl.nullpointerstudio.zlotowka.domain.mainGoalOf
 import pl.nullpointerstudio.zlotowka.domain.suggestionsForGoal
 import kotlin.math.max
 
@@ -46,7 +47,7 @@ class BudgetViewModel(private val repository: BudgetRepository) : ViewModel() {
         val withBudget = expenseCategories.filter { it.monthlyBudgetMinor > 0 }
         val safeCount = withBudget.count { (spentByCategory[it.id] ?: 0L).toDouble() / it.monthlyBudgetMinor <= 0.75 }
         val overCount = withBudget.count { (spentByCategory[it.id] ?: 0L) > it.monthlyBudgetMinor }
-        val mainGoal = goals.filter { it.priority > 0 }.minByOrNull { it.priority }
+        val mainGoal = mainGoalOf(goals)
         val bestSuggestion = mainGoal?.let {
             suggestionsForGoal(it, expenseCategories, spentByCategory, limit = 1).firstOrNull()
         }

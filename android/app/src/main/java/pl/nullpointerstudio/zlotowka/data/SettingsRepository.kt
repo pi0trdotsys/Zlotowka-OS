@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -39,6 +40,7 @@ class SettingsRepository(private val context: Context) {
         val WEEKLY_DAY = intPreferencesKey("weekly_report_day")
         val WEEKLY_HOUR = intPreferencesKey("weekly_report_hour")
         val ESTIMATED_INCOME = longPreferencesKey("estimated_income_minor")
+        val SEEDED_CATEGORIES = stringSetPreferencesKey("seeded_category_ids")
     }
 
     val settings: Flow<NotificationSettings> = context.dataStore.data.map { prefs ->
@@ -55,6 +57,13 @@ class SettingsRepository(private val context: Context) {
 
     val budgetPlan: Flow<BudgetPlanSettings> = context.dataStore.data.map { prefs ->
         BudgetPlanSettings(estimatedIncomeMinor = prefs[Keys.ESTIMATED_INCOME] ?: 0L)
+    }
+
+    /** Id domyślnych kategorii, które już raz trafiły do bazy — usuniętych nie zasiewamy ponownie. */
+    val seededCategoryIds: Flow<Set<String>> = context.dataStore.data.map { it[Keys.SEEDED_CATEGORIES] ?: emptySet() }
+
+    suspend fun rememberSeededCategories(ids: Set<String>) {
+        context.dataStore.edit { it[Keys.SEEDED_CATEGORIES] = (it[Keys.SEEDED_CATEGORIES] ?: emptySet()) + ids }
     }
 
     suspend fun setDailySummaryEnabled(enabled: Boolean) {

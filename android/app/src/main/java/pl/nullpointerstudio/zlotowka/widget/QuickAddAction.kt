@@ -6,7 +6,6 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.updateAll
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
-import pl.nullpointerstudio.zlotowka.data.PaymentMethod
 
 /**
  * Chip "10"/"20"/"50" w widgecie "Puls" — dopisuje szybki wydatek kartą bez otwierania
@@ -21,12 +20,7 @@ class QuickAddAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         val amount = parameters[AMOUNT_KEY] ?: return
 
-        ZlotowkaApp.from(context).repository.addTransaction(
-            title = "Szybki wydatek",
-            categoryId = "jedzenie",
-            amountMinor = -amount,
-            method = PaymentMethod.CARD,
-        )
+        ZlotowkaApp.from(context).repository.addQuickExpense(amount)
 
         BudgetWidget().updateAll(context)
     }

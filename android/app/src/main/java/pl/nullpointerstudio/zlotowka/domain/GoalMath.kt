@@ -32,6 +32,9 @@ private val MILESTONE_REWARDS = mapOf(
 )
 val MILESTONE_THRESHOLDS = listOf(25, 50, 75, 100)
 
+/** Cel główny = najniższy priorytet. Uwaga: „ustaw jako główny” schodzi do 0 i poniżej, więc nie filtrujemy po znaku. */
+fun mainGoalOf(goals: List<GoalEntity>): GoalEntity? = goals.minByOrNull { it.priority }
+
 /** Procent celu, zawsze w dół: 99,6% to jeszcze nie „Cel domknięty”. */
 fun goalPct(goal: GoalEntity): Int {
     if (goal.targetMinor <= 0) return 0
