@@ -44,6 +44,8 @@ import pl.nullpointerstudio.zlotowka.domain.MascotMood
 import pl.nullpointerstudio.zlotowka.ui.theme.Lime
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
+import pl.nullpointerstudio.zlotowka.update.UpdateCard
+import pl.nullpointerstudio.zlotowka.update.UpdateTexts
 
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
@@ -117,6 +119,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                 modifier = Modifier.padding(top = 20.dp),
                 onClick = { NotificationChannels.sendTestNotification(context) },
             )
+
+            SurfaceCard(modifier = Modifier.fillMaxWidth().padding(top = 32.dp)) {
+                UpdateCard(Modifier.padding(16.dp), remember { UpdateTexts(true) })
+            }
 
             SectionLabel(text = "O aplikacji", modifier = Modifier.padding(top = 32.dp))
             SurfaceCard(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
