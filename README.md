@@ -30,7 +30,7 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 <details>
 <summary>More screens</summary>
 
-| ![Start screen with Grosik, the coin mascot, and a fact about the złoty](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings: notifications and updates](docs/screenshots/09-settings.png) |
+| ![Start screen: Grosik, the coin mascot, the name of the app, a sentence about the history of the złoty and the NullPointer Studio logo](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings: notifications and updates](docs/screenshots/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Categories | Goal details | Comparisons | Settings |
 

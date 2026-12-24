@@ -30,7 +30,7 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 <details>
 <summary>Więcej ekranów</summary>
 
-| ![Ekran startowy z Grosikiem, maskotką w kształcie monety, i ciekawostką o złotówce](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia: powiadomienia i aktualizacje](docs/screenshots/09-settings.png) |
+| ![Ekran startowy: Grosik, maskotka w kształcie monety, nazwa aplikacji, zdanie o historii złotego i logo NullPointer Studio](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia: powiadomienia i aktualizacje](docs/screenshots/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Kategorie | Szczegóły celu | Porównania | Ustawienia |
 
