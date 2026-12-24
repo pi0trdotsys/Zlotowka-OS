@@ -1,125 +1,148 @@
 <div align="center">
 
-# ZŁOTÓWKA OS (Zlotowka-OS)
+<img src="docs/icon.svg" width="96" alt="">
 
-**Future-minimalist PLN budget app - web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN - makieta web i natywna aplikacja na Androida**
+# Złotówka OS
+
+**Budżet w złotych na Androida: pokazuje, ile możesz dziś wydać po odłożeniu pieniędzy na cele.**
 
 [🇬🇧 English](README.md) · 🇵🇱 Polski
 
-[![License](https://img.shields.io/github/license/pi0trdotsys/Zlotowka-OS?style=flat-square&labelColor=14161A)](LICENSE)
 [![CI](https://github.com/pi0trdotsys/Zlotowka-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Zlotowka-OS/actions/workflows/ci.yml)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-C8F751?style=flat-square&logo=kotlin&logoColor=14161A&labelColor=14161A)](android)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202024.12-6FE3E1?style=flat-square&logo=jetpackcompose&logoColor=14161A&labelColor=14161A)](android)
-[![Room](https://img.shields.io/badge/Room-2.6-F2704E?style=flat-square&labelColor=14161A)](android)
-[![Glance](https://img.shields.io/badge/Glance-widget-B48CF2?style=flat-square&labelColor=14161A)](android)
-[![min SDK](https://img.shields.io/badge/minSdk-26-F0B34A?style=flat-square&labelColor=14161A)](android)
+[![Wydanie](https://img.shields.io/github/v/release/pi0trdotsys/Zlotowka-OS)](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+[![Licencja](https://img.shields.io/github/license/pi0trdotsys/Zlotowka-OS)](LICENSE)
+
+[**Pobierz**](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest) · [Historia zmian](CHANGELOG.md) · [Zgłoś problem](https://github.com/pi0trdotsys/Zlotowka-OS/issues)
 
 </div>
 
-```
-> system.boot()
-  ██ background   graphite night      #14161A
-  ██ accent       neon lime           #C8F751
-  ██ savings      cyan                #6FE3E1
-  ██ overspend    coral               #F2704E
-  ▸ typography    Space Grotesk / JetBrains Mono (tabular)
-  ▸ currency      PLN · grosze jako Long, nigdy Double
-  ▸ signature     NullPointer Studio
-```
+Złotówka OS śledzi dochody i wydatki i powstała z myślą o polskiej codzienności: Żabka, bilet na komunikację miejską, wypłata 10-tego. Wpisujesz, ile zarabiasz i ile chcesz odłożyć, a aplikacja dzieli resztę na dni. Każdy wydatek to zapis w rejestrze, a każda zaoszczędzona złotówka podnosi Puls oszczędzania. Aplikacja jest po polsku.
 
-**ZŁOTÓWKA OS** to aplikacja do śledzenia dochodów i wydatków zaprojektowana pod polską codzienność - BLIK, Żabka, bilet ZTM, wypłata 10‑tego. Budżet potraktowany jak panel sterowania: każdy wydatek to zapis w rejestrze, każda zaoszczędzona złotówka to punkt Pulsu oszczędzania.
-
-Repozytorium ma dwie warstwy:
-
-| Warstwa | Ścieżka | Co to jest |
-|---|---|---|
-| 🎨 Makieta | [`src/`](src) | Wizualna referencja w TypeScript/React (Lovable) - design system, 6 ekranów, widget |
-| 🤖 Aplikacja | [`android/`](android) | Pełnoprawna natywna apka **Kotlin + Jetpack Compose**, zbudowana 1:1 na podstawie makiety |
+W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [`src/`](src), webowa makieta, na podstawie której powstała.
 
 ## Zrzuty ekranu
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/screenshots/01-splash.png" width="220"/><br/><sub><b>Splash</b> · Grosik</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/02-dashboard.png" width="220"/><br/><sub><b>Pulpit</b> · Puls oszczędzania</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/03-add-expense.png" width="220"/><br/><sub><b>Dodaj</b> · 3 dotknięcia</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/04-categories.png" width="220"/><br/><sub><b>Kategorie</b> · limity</sub></td>
-<td align="center"><img src="docs/screenshots/05-budget.png" width="220"/><br/><sub><b>Budżet</b> · plan miesięczny</sub></td>
-<td align="center"><img src="docs/screenshots/06-goals.png" width="220"/><br/><sub><b>Cele</b> · mikro‑nagrody</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/07-goal-detail.png" width="220"/><br/><sub><b>Szczegóły celu</b> · prognoza</sub></td>
-<td align="center"><img src="docs/screenshots/08-comparisons.png" width="220"/><br/><sub><b>Porównania</b> · tydzień/miesiąc</sub></td>
-<td align="center"><img src="docs/screenshots/09-settings.png" width="220"/><br/><sub><b>Ustawienia</b> · NullPointer Studio</sub></td>
-</tr>
-</table>
+| ![Pulpit: ile zostało do końca miesiąca, Puls oszczędzania i ostatnie wpisy](docs/screenshots/02-dashboard.png) | ![Nowy wydatek: kwota, kategoria, opis i sposób płatności](docs/screenshots/03-add-expense.png) | ![Budżet: limity kategorii i podpowiedź, na czym oszczędzić](docs/screenshots/05-budget.png) | ![Cele: cel główny, nagrody i co zmniejszyć, żeby dojść do niego szybciej](docs/screenshots/06-goals.png) |
+|:---:|:---:|:---:|:---:|
+| Pulpit | Nowy wydatek | Budżet | Cele |
+
+<details>
+<summary>Więcej ekranów</summary>
+
+| ![Ekran startowy z Grosikiem, maskotką w kształcie monety](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia powiadomień](docs/screenshots/09-settings.png) |
+|:---:|:---:|:---:|:---:|:---:|
+| Start | Kategorie | Szczegóły celu | Porównania | Ustawienia |
+
+</details>
+
+*Zrzuty z wersji 1.0 na przykładowych danych. Nowsze wersje wyglądają trochę inaczej: pulpit pokazuje wpływy i wydatki na jednym wykresie, a wpis ma datę i przełącznik między wydatkiem a dochodem.*
 
 ## Funkcje
 
-- 💸 **Dodawanie wydatków** w 3 dotknięciach - kwota → kategoria → metoda płatności
-- 📊 **Kategorie i budżet miesięczny** z paskami limitów i sygnałem przekroczenia
-- 🎯 **Cele oszczędnościowe** - mikro‑nagrody 25/50/75/100%, prognoza daty z realnego tempa wpłat
-- ✂️ **Sugestie cięć** - „ogranicz Rozrywkę o 60 zł → cel bliżej o 2 tygodnie"
-- 🔥 **Puls oszczędzania (0–100)** + serie dni bez wydatku impulsowego + odznaki
-- ⇄ **Rozbudowane porównania** - tydzień/tydzień, miesiąc/miesiąc, „najdroższy dzień tygodnia"
-- 🔔 **Powiadomienia** z własnym wygenerowanym dźwiękiem - codzienne podsumowanie, raport tygodniowy, odznaki
-- 📱 **Widget na ekran główny** (Glance) - pasek dnia 4×2 i puls 2×2 z szybkim BLIK‑iem
-- 🪙 **Grosik** - maskotka‑moneta reagująca nastrojem na Twoje oszczędzanie
-- ⬇️ **Aktualizacje w aplikacji** - sama powie o nowej wersji, pokaże wszystkie zmiany i ją zainstaluje
-- 🌌 Splash z ciekawostkami o złotówce i podpisem studia
+- **Limit na dziś.** Wpisujesz szacowane miesięczne zarobki, a aplikacja odejmuje to, co idzie na cele, i dzieli resztę przez dni do końca miesiąca.
+- **Wydatki i dochody.** Kwota, kategoria, data oraz karta albo gotówka. Wpisy można dodawać wstecz, poprawiać, usuwać i filtrować.
+- **Kategorie z limitami.** Każda ma własne emoji, kolor i limit miesięczny, a pasek pokazuje, ile z niego zużyto lub o ile go przekroczono. Dochody mają osobne kategorie.
+- **Cele oszczędnościowe.** Termin, kwota miesięczna, szybkie dopłaty, nagrody za 25, 50, 75 i 100% oraz prognoza na podstawie wpłat, które naprawdę robisz.
+- **Podpowiedzi, co ograniczyć.** Na przykład „Rozrywka −60 zł/mies., szybciej o 2 tyg.”. Jedno dotknięcie obniża limit tej kategorii i dodaje różnicę do celu.
+- **Puls oszczędzania, 0–100.** Jeden wynik za trzymanie się limitów, oszczędzanie i dni bez wydatków impulsowych, z odznakami za serię. Razem z nim zmienia się nastrój Grosika, maskotki w kształcie monety.
+- **Porównania.** Tydzień do tygodnia, miesiąc do miesiąca, kategoria po kategorii i Twój najdroższy dzień tygodnia.
+- **Powiadomienia z własnym dźwiękiem.** Podsumowanie dnia, raport tygodnia, wskazówka rano, zdobyte nagrody i wieczorne przypomnienie, jeśli nic jeszcze nie wpisano.
+- **Widżet na ekran główny w czterech rozmiarach.** Ile zostało na dziś, Puls, wykres z 7 dni i wydatek 10, 20 lub 50 zł dodany bez otwierania aplikacji.
+- **Aktualizacje z wnętrza aplikacji.** Z pełną listą zmian, także z pominiętych wersji.
 
-## Stos technologiczny
+## Jak zacząć
 
-```
-Kotlin 2.1 · Jetpack Compose (BOM 2024.12) · Material 3
-Room 2.6 (grosze jako Long)     ·  Navigation‑Compose
-Glance 1.1 (widget)             ·  WorkManager (powiadomienia + odświeżanie widgetu)
-DataStore Preferences           ·  Coroutines / Flow
-core‑splashscreen               ·  Space Grotesk + JetBrains Mono (tabular figures)
-```
+### Instalacja
 
-**Architektura** (`android/app/src/main/java/pl/nullpointerstudio/zlotowka/`):
+1. Na telefonie z Androidem 8 lub nowszym pobierz plik APK z [najnowszego wydania](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest) i go otwórz. Za pierwszym razem Android poprosi o zgodę na instalację. Z komputera: `adb install zlotowka-os-<wersja>-debug.apk`.
+2. Aplikacja startuje pusta, z domyślnymi kategoriami. Na ekranie **Budżet** dotknij **Ustaw zarobki** i wpisz szacowane miesięczne zarobki.
+3. Na ekranie **Cele** dodaj, na co odkładasz i ile miesięcznie. Od teraz pulpit pokazuje, ile zostało na dziś.
 
-```
-data/            encje Room, DAO, repozytorium, ustawienia (DataStore)
-domain/          czysta logika: PLN, Puls oszczędzania, cele, porównania
-ui/              Compose — theme, komponenty, nawigacja, ekrany, splash, maskotka
-notifications/   kanały, workery (dzień/tydzień/odznaki), reset po restarcie
-widget/          Glance AppWidget + szybki BLIK
-```
+Pliki w wydaniach to wersje debug, przeznaczone do instalacji poza Sklepem Play.
 
-Makieta w `src/` używa React, TanStack Start / Router, Tailwind CSS i TypeScript.
+### Aktualizacja
 
-## Uruchomienie
+Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w ustawieniach.
 
-Gotowy build (debug, do sideloadu) znajdziesz w **[Releases](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)**:
+Wersje starsze niż 1.4.0 jeszcze tego nie potrafią. Zainstaluj na nich raz najnowszy plik APK; wpisy zostaną.
+
+### Budowanie ze źródeł
+
+Potrzebne są JDK 21 i Android SDK (platforma 36).
 
 ```bash
-adb install zlotowka-os-<wersja>.apk
-```
-
-Od wersji 1.4.0 kolejne wersje instalują się z wnętrza aplikacji (sama je zaproponuje; można też sprawdzić w Ustawieniach). Tylko do tego aplikacja używa internetu.
-
-Budowanie lokalnie:
-
-```bash
-cd android
+git clone https://github.com/pi0trdotsys/Zlotowka-OS.git
+cd Zlotowka-OS/android
 ./gradlew assembleDebug
-# albo otwórz folder android/ w Android Studio
 ```
+
+Plik APK powstaje w `android/app/build/outputs/apk/debug/`. Możesz też otworzyć folder `android/` w Android Studio.
+
+## Jak to liczy
+
+- **Limit na dziś.** Szacowane zarobki minus miesięczne kwoty na cele, minus to, co już wydano w tym miesiącu, podzielone przez liczbę pozostałych dni.
+- **Puls oszczędzania.** 40% to trzymanie się limitów kategorii, 30% to część dochodów, której nie wydano, a 30% to seria dni bez wydatku w kategorii oznaczonej jako impulsowa (pełna punktacja po 30 dniach).
+- **Odznaki** są za 3, 7, 14 i 30 takich dni: Pierwszy Grosz, Oszczędny, Twarda Waluta i Żelazny Budżet.
+- **Prognoza celu** opiera się na średnich wpłatach z ostatnich dwóch miesięcy, a nie na zaplanowanej kwocie.
+- **Kwoty** są zapisywane w groszach jako liczby całkowite, więc nic nie ginie na zaokrągleniach.
+
+## Wygląd
+
+Budżet jest potraktowany jak panel sterowania: ciemne tło, jeden mocny kolor dla każdego znaczenia i cyfry równej szerokości.
+
+| Kolor | Wartość | Do czego służy |
+|---|---|---|
+| Grafitowa noc | `#14161A` | Tło |
+| Neonowa limonka | `#C8F751` | Akcent, wpływy i wszystko w limicie |
+| Cyjan | `#6FE3E1` | Oszczędności |
+| Koral | `#F2704E` | Przekroczone limity i wydatki |
+
+Teksty są złożone krojem Space Grotesk, a kwoty krojem JetBrains Mono. Ekran startowy pokazuje Grosika z ciekawostką o złotówce i podpis NullPointer Studio.
+
+## Prywatność
+
+- Bez konta, bez reklam i bez analityki.
+- Wpisy, cele i budżet zostają w bazie na telefonie. Może je objąć kopia zapasowa Androida.
+- Aplikacja używa internetu tylko do aktualizacji: po otwarciu pyta GitHuba o nowe wersje, a pobiera je za Twoją zgodą. Nie wysyła niczego z budżetu; jak każda strona, GitHub widzi Twój adres IP.
+
+## Technologie
+
+- **Aplikacja:** Kotlin, Jetpack Compose z Material 3, Navigation Compose, Coroutines i Flow.
+- **Dane:** Room dla wpisów i celów, DataStore dla ustawień.
+- **Praca w tle i ekran główny:** WorkManager dla powiadomień i widżetu, Glance dla samego widżetu.
+- **Webowa makieta:** TypeScript, React, TanStack Start i Router, Tailwind CSS.
+
+## Dla deweloperów
+
+Te same sprawdzenia działają w CI:
+
+```bash
+cd android && ./gradlew testDebugUnitTest assembleDebug   # aplikacja
+bun install && bun run lint && bun run build              # makieta, w głównym folderze
+```
+
+`bun run dev` uruchamia makietę w przeglądarce. Jest w niej też strona ze specyfikacją, na podstawie której powstała aplikacja (`/dokumentacja`).
+
+| Ścieżka | Co tam jest |
+|---|---|
+| `android/app/src/main/java/pl/nullpointerstudio/zlotowka/data/` | Encje i zapytania Room, repozytorium, ustawienia |
+| `…/domain/` | Obliczenia bez Androida: kwoty, Puls, cele, porównania |
+| `…/ui/` | Motyw, komponenty, nawigacja, ekrany, ekran startowy, maskotka |
+| `…/notifications/` | Kanały i zaplanowane powiadomienia, przywracane po restarcie |
+| `…/widget/` | Widżet i szybki wydatek |
+| `…/update/` | Aktualizacje z wnętrza aplikacji |
+| `src/` | Webowa makieta: sześć ekranów, widżet i kolory |
 
 ## Status projektu
 
-Aktywny
+Projekt aktywny. Znane ograniczenia:
+
+- Aplikacja jest tylko po polsku, a kwoty są tylko w złotych.
+- Nie ma eksportu ani importu danych.
+- Przełącznik **Dźwięk powiadomień** w ustawieniach na razie nic nie zmienia. Dźwięk wyłączysz w ustawieniach powiadomień Androida.
+- Szybki wydatek z widżetu zapisuje się jako jedzenie opłacone kartą; można to zmienić w aplikacji.
 
 ## Licencja
 
-MIT - zob. [LICENSE](LICENSE)
-
----
-
-<div align="center">
-<sub><b>NULLPOINTER STUDIO</b></sub>
-</div>
+[MIT](LICENSE). Kroje Space Grotesk i JetBrains Mono są na licencji SIL Open Font License 1.1.
