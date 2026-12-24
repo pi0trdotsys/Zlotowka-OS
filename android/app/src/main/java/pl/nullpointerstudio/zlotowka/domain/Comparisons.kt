@@ -12,8 +12,6 @@ import kotlin.math.roundToInt
  * bez trzymania zdenormalizowanych sum.
  */
 
-private const val MS_PER_DAY = 24L * 60 * 60 * 1000
-
 internal fun calendarAt(epochMillis: Long): Calendar =
     Calendar.getInstance().apply {
         firstDayOfWeek = Calendar.MONDAY
@@ -32,6 +30,13 @@ internal fun startOfWeek(epochMillis: Long): Long {
     cal.add(Calendar.DAY_OF_YEAR, -daysSinceMonday)
     return cal.timeInMillis
 }
+
+/**
+ * Początek dnia oddalonego o [days] dni kalendarzowych. Nie dodajemy 24 h, bo w dniu zmiany czasu
+ * doba ma 23 albo 25 godzin i wpisy z końca niedzieli wypadałyby z tygodnia.
+ */
+internal fun plusDays(dayStartMillis: Long, days: Int): Long =
+    calendarAt(dayStartMillis).apply { add(Calendar.DAY_OF_YEAR, days) }.timeInMillis
 
 internal fun startOfMonth(epochMillis: Long): Long {
     val cal = startOfDay(calendarAt(epochMillis))
@@ -61,8 +66,8 @@ internal fun sumIncome(txs: List<TransactionEntity>, from: Long, to: Long): Long
 
 fun weekOverWeek(transactions: List<TransactionEntity>, now: Long = System.currentTimeMillis()): PeriodComparison {
     val curStart = startOfWeek(now)
-    val prevStart = curStart - 7 * MS_PER_DAY
-    val curEnd = curStart + 7 * MS_PER_DAY
+    val prevStart = plusDays(curStart, -7)
+    val curEnd = plusDays(curStart, 7)
     return PeriodComparison(
         currentLabel = "Ten tydzień",
         previousLabel = "Poprzedni tydzień",
@@ -146,8 +151,8 @@ fun weeklySpendSeries(transactions: List<TransactionEntity>, now: Long = System.
     val weekStart = startOfWeek(now)
     val todayKey = startOfDay(calendarAt(now)).timeInMillis
     return (0 until 7).map { i ->
-        val dayStart = weekStart + i * MS_PER_DAY
-        val dayEnd = dayStart + MS_PER_DAY
+        val dayStart = plusDays(weekStart, i)
+        val dayEnd = plusDays(weekStart, i + 1)
         DaySpend(
             dayLabel = PL_DAY_LABELS[i],
             totalMinor = sumExpense(transactions, dayStart, dayEnd),
@@ -159,7 +164,7 @@ fun weeklySpendSeries(transactions: List<TransactionEntity>, now: Long = System.
 /** Czy dziś zapisano już jakikolwiek wpis (wydatek lub dochód) — do przypomnienia o logowaniu. */
 fun hasLoggedToday(transactions: List<TransactionEntity>, now: Long = System.currentTimeMillis()): Boolean {
     val todayStart = startOfDay(calendarAt(now)).timeInMillis
-    val todayEnd = todayStart + MS_PER_DAY
+    val todayEnd = plusDays(todayStart, 1)
     return transactions.any { it.timestamp in todayStart until todayEnd }
 }
 
@@ -179,8 +184,8 @@ fun weeklyFlowSeries(transactions: List<TransactionEntity>, now: Long = System.c
     val weekStart = startOfWeek(now)
     val todayKey = startOfDay(calendarAt(now)).timeInMillis
     return (0 until 7).map { i ->
-        val dayStart = weekStart + i * MS_PER_DAY
-        val dayEnd = dayStart + MS_PER_DAY
+        val dayStart = plusDays(weekStart, i)
+        val dayEnd = plusDays(weekStart, i + 1)
         DayFlow(
             dayLabel = PL_DAY_LABELS[i],
             expenseMinor = sumExpense(transactions, dayStart, dayEnd),
@@ -214,20 +219,23 @@ fun weekFlowTotals(days: List<DayFlow>): WeekFlowTotals = WeekFlowTotals(
 
 data class WeekdayAverage(val dayLabel: String, val averageMinor: Long)
 
-/** Średni wydatek per dzień tygodnia z całej historii — który dzień jest "najdroższy". */
+/**
+ * Ile średnio wydajesz w dany dzień tygodnia — który dzień jest "najdroższy". Dzielimy przez liczbę
+ * dni z wydatkami, a nie przez liczbę transakcji: dwa zakupy po 100 zł w poniedziałek to dzień za 200 zł.
+ */
 fun averageSpendByWeekday(transactions: List<TransactionEntity>): List<WeekdayAverage> {
     val totals = LongArray(7)
-    val counts = IntArray(7)
+    val days = Array(7) { HashSet<Long>() }
     for (t in transactions) {
         if (t.amountMinor >= 0) continue
         val cal = calendarAt(t.timestamp)
         val dow = cal.get(Calendar.DAY_OF_WEEK)
         val idx = ((dow - Calendar.MONDAY) + 7) % 7
         totals[idx] += -t.amountMinor
-        counts[idx] += 1
+        days[idx] += startOfDay(cal).timeInMillis
     }
     return (0 until 7).map { i ->
-        val avg = if (counts[i] == 0) 0L else totals[i] / counts[i]
+        val avg = if (days[i].isEmpty()) 0L else totals[i] / days[i].size
         WeekdayAverage(PL_DAY_LABELS[i], avg)
     }
 }
