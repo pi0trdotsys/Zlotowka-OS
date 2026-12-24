@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.w3c.dom.Element
 import pl.nullpointerstudio.zlotowka.data.DefaultNames
 import pl.nullpointerstudio.zlotowka.data.SeedData
 import pl.nullpointerstudio.zlotowka.domain.AppLanguage
@@ -15,6 +16,7 @@ import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.domain.toPlnShort
 import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
 
 /** Aplikacja mówi po polsku i po angielsku, a zmiana języka nie rusza zapisanych danych. */
 class LanguageTest {
@@ -82,6 +84,18 @@ class LanguageTest {
         AppLanguage.setForTest(polish = false)
         val goal = pl.nullpointerstudio.zlotowka.data.GoalEntity("g", "Trip", 1_000, 0, 0, 1_000, 1)
         assertTrue(goalEta(goal, from = 1_797_000_000_000L).matches(Regex("[A-Z][a-z]{2,3} 20\\d\\d")))
+    }
+
+    /** Bez tego sygnału widget zostaje w starym języku do następnego odświeżenia, gdy aplikacja akurat nie działa. */
+    @Test
+    fun `zmiana jezyka telefonu dociera do widgetu`() {
+        val receivers = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            .parse(File("src/main/AndroidManifest.xml")).getElementsByTagName("receiver")
+        val widget = (0 until receivers.length).map { receivers.item(it) as Element }
+            .single { it.getAttribute("android:name") == ".widget.BudgetWidgetReceiver" }
+        val nodes = widget.getElementsByTagName("action")
+        val actions = (0 until nodes.length).map { (nodes.item(it) as Element).getAttribute("android:name") }
+        assertTrue("$actions", "android.intent.action.LOCALE_CHANGED" in actions)
     }
 
     /** `tr()` wymaga obu języków; ten test pilnuje, żeby nikt nie wpisał polskiego napisu z jej pominięciem. */
