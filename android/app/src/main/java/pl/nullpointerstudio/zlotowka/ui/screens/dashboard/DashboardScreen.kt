@@ -262,7 +262,7 @@ private fun FlowHistogram(weeklyFlow: List<DayFlow>, modifier: Modifier = Modifi
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 LegendDot(color = Lime, label = tr("wpływy", "income"))
-                LegendDot(color = Coral, label = "wydatki")
+                LegendDot(color = Coral, label = tr("wydatki", "expenses"))
                 Text(
                     text = tr("ostatnie 7 dni", "this week"),
                     color = TextMuted,
