@@ -12,6 +12,15 @@ do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trd
 - Na ekranie startowym i w Ustawieniach, w części „O aplikacji”, jest logo NullPointer Studio.
 - Trzy inne ciekawostki też są poprawione, na przykład ta o pierwszych polskich pieniądzach papierowych: są z 1794 roku.
 
+### English
+
+- The app speaks English too. It follows the language of the phone, and you can pick another one in Settings. Your entries, categories and goals stay as they were.
+- Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+- The fact about the 20 zł banknote on the start screen is right now: the banknote shows Bolesław I the Brave.
+- The app opens without a flicker: Grosik waits in the middle of the screen and hops back to its place in one jump.
+- The NullPointer Studio logo is on the start screen and in Settings, under “About”.
+- Three other facts are corrected too, for example the one about the first Polish paper money: it is from 1794.
+
 ## 1.4.0
 
 ### Aktualizacje w aplikacji
