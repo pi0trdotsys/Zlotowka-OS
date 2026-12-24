@@ -58,3 +58,19 @@ fun minorToInput(minor: Long): String {
     val abs = abs(minor)
     return if (abs % 100 == 0L) "${abs / 100}" else "${abs / 100},${"%02d".format(Locale.US, abs % 100)}"
 }
+
+/**
+ * Zdanie pod kwotą na pulpicie. Budżet na dzień i tempo wydawania to dwie różne liczby: wcześniej jedno
+ * zdanie sugerowało, że to budżet jest o tyle mniejszy lub większy niż miesiąc temu.
+ */
+fun dailyBudgetText(dailyBudgetMinor: Long, spendingDeltaMinor: Long?): String {
+    val budget = "To ${dailyBudgetMinor.toPln()} na dzień."
+    return when {
+        spendingDeltaMinor == null -> budget
+        spendingDeltaMinor == 0L -> "$budget Wydajesz tyle samo co w poprzednim miesiącu."
+        else -> {
+            val direction = if (spendingDeltaMinor > 0) "więcej" else "mniej"
+            "$budget Wydajesz średnio o ${abs(spendingDeltaMinor).toPln()} dziennie $direction niż w poprzednim miesiącu."
+        }
+    }
+}

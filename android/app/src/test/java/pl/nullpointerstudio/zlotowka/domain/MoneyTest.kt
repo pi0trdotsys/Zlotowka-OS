@@ -46,4 +46,13 @@ class MoneyTest {
         assertEquals("6000", minorToInput(600_000))
         assertEquals("34,90", minorToInput(-3_490))
     }
+
+    @Test fun `dashboard sentence keeps the daily budget apart from the spending pace`() {
+        val nbsp = '\u00a0'
+        assertEquals("To 50,00${nbsp}zł na dzień.", dailyBudgetText(5_000, null))
+        assertEquals(
+            "To 50,00${nbsp}zł na dzień. Wydajesz średnio o 12,00${nbsp}zł dziennie mniej niż w poprzednim miesiącu.",
+            dailyBudgetText(5_000, -1_200),
+        )
+    }
 }

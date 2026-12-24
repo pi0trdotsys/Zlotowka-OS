@@ -46,6 +46,7 @@ import pl.nullpointerstudio.zlotowka.domain.DayFlow
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.TransactionFilter
 import pl.nullpointerstudio.zlotowka.domain.flowScales
+import pl.nullpointerstudio.zlotowka.domain.dailyBudgetText
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.domain.toPlnShort
 import pl.nullpointerstudio.zlotowka.domain.weekFlowTotals
@@ -64,7 +65,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.Surface2
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
 import java.util.Calendar
-import kotlin.math.abs
 
 @Composable
 fun DashboardScreen(onNavigate: (String) -> Unit, onOpenTransaction: (String) -> Unit) {
@@ -99,10 +99,8 @@ fun DashboardScreen(onNavigate: (String) -> Unit, onOpenTransaction: (String) ->
             AmountText(minor = snapshot?.monthLeftMinor ?: 0L, fontSize = 38.sp)
         }
         if (snapshot != null) {
-            val deltaAbs = abs(uiState.dailyRateDeltaMinor).toPln()
-            val moreOrLess = if (uiState.dailyRateDeltaMinor > 0) "więcej" else "mniej"
             Text(
-                text = "To ${snapshot.dailyBudgetForRestOfMonthMinor.toPln()}/dzień — o $deltaAbs $moreOrLess niż w poprzednim miesiącu.",
+                text = dailyBudgetText(snapshot.dailyBudgetForRestOfMonthMinor, uiState.dailyRateDeltaMinor),
                 color = TextMuted,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(top = 6.dp),
