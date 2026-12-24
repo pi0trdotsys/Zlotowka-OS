@@ -23,20 +23,20 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 
 ## Screenshots
 
-| ![Dashboard: money left until the end of the month, the Saving Pulse and the latest entries](docs/screenshots/02-dashboard.png) | ![New expense: amount, category, note and payment method](docs/screenshots/03-add-expense.png) | ![Budget: limits of the categories and a suggestion where to save](docs/screenshots/05-budget.png) | ![Goals: the main goal, rewards and what to cut to get there sooner](docs/screenshots/06-goals.png) |
+| ![Dashboard: money left until the end of the month, how much that is a day, the Saving Pulse, and income and expenses of the last 7 days](docs/screenshots/02-dashboard.png) | ![New expense: a switch between expense and income, amount, date, category, note, and card or cash](docs/screenshots/03-add-expense.png) | ![Budget: the plan for the month, what is left in each category and a suggestion where to save](docs/screenshots/05-budget.png) | ![Goals: the main goal, rewards and what to cut to get there sooner](docs/screenshots/06-goals.png) |
 |:---:|:---:|:---:|:---:|
 | Dashboard | New expense | Budget | Goals |
 
 <details>
 <summary>More screens</summary>
 
-| ![Start screen with Grosik, the coin mascot](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings of notifications](docs/screenshots/09-settings.png) |
+| ![Start screen with Grosik, the coin mascot, and a fact about the złoty](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings: notifications and updates](docs/screenshots/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Categories | Goal details | Comparisons | Settings |
 
 </details>
 
-*Taken in version 1.0 with sample data. Newer versions look a little different: the dashboard shows income and expenses on one chart, and an entry has a date and a switch between expense and income.*
+*Taken on a phone with Android 17. The budget is invented.*
 
 ## Features
 
