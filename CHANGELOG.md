@@ -1,0 +1,36 @@
+# Lista zmian
+
+Aplikacja pokazuje te opisy przed aktualizacją, dlatego są pisane zwykłym językiem. Przy wydaniu sekcja z numerem wersji trafia
+do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trdotsys/Zlotowka-OS/releases).
+
+## 1.4.0
+
+### Aktualizacje w aplikacji
+
+- Nowe wersje instalujesz prosto ze Złotówki, bez szukania plików na GitHubie. Aplikacja sama powie, że jest nowa wersja, i pokaże pełną listę zmian. Możesz też sprawdzić to w Ustawieniach.
+- Aplikacja ma od tej wersji dostęp do internetu. Używa go tylko do sprawdzania i pobierania nowych wersji. Wydatki, cele i budżet zostają w telefonie.
+
+### Kwoty liczone poprawnie
+
+- Kilka szybkich wpłat na cel sumuje się do ostatniej złotówki. Wcześniej wpłaty mogły się nadpisywać i część pieniędzy znikała z celu.
+- Kwoty wpisane ze spacją albo kropką, np. „6 000” i „1.234,50”, zapisują się poprawnie. Wcześniej mogły zapisać się jako 0 zł.
+- „Odłóż resztę” nie odłoży tych samych pieniędzy drugi raz.
+- Dzisiejsze wydatki odejmują się od dziennego limitu raz, a nie dwa razy.
+- Wypłata większa niż stan celu nie psuje już jego historii.
+
+### Cele i budżet
+
+- Nagroda za 25, 50, 75 i 100% celu pojawia się dopiero po osiągnięciu progu.
+- Przewidywana data celu wynika z Twoich wpłat z ostatnich 2 miesięcy, a nie z całej historii.
+- Cel ustawiony jako główny jest widoczny w Budżecie.
+- „Zastosuj” nie obniża limitu, który jest już przekroczony.
+- Usunięte kategorie domyślne nie wracają po ponownym uruchomieniu.
+
+### Raporty, serie i widget
+
+- Raport tygodnia porównuje 7 ostatnich pełnych dni z poprzednimi 7.
+- Nowa osoba zaczyna od zera, a nie od serii 90 dni i kompletu odznak.
+- Dni i tygodnie liczą się według kalendarza, także przy zmianie czasu.
+- Widget odświeża się zaraz po zapisaniu wydatku, a szybki wydatek nie trafia do usuniętej kategorii.
+- Edycja wpisu nie zmienia BLIKA ani przelewu na kartę.
+- Między północą a 2:00 można wybrać dzisiejszą datę.
