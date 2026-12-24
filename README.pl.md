@@ -64,7 +64,7 @@ Pliki w wydaniach to wersje debug, przeznaczone do instalacji poza Sklepem Play.
 
 ### Aktualizacja
 
-Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w ustawieniach.
+Po otwarciu, najwyżej co 6 godzin, aplikacja sprawdza, czy jest nowa wersja, i pokazuje, co się zmieniło od tej, którą masz. Raz na dobę sprawdza też w tle, także gdy nikt jej nie otwiera, i wysyła jedno powiadomienie na wersję: z listą zmian i przyciskiem **Zaktualizuj**. Powiadomienia wyłączysz przełącznikiem w sekcji **Aktualizacje**. Dotknij **Zaktualizuj** i potwierdź, jeśli Android zapyta; dane zostają. Możesz też sprawdzić ręcznie w ustawieniach.
 
 Wersje starsze niż 1.4.0 jeszcze tego nie potrafią. Zainstaluj na nich raz najnowszy plik APK; wpisy zostaną.
 
@@ -105,7 +105,7 @@ Teksty są złożone krojem Space Grotesk, a kwoty krojem JetBrains Mono. Ekran 
 
 - Bez konta, bez reklam i bez analityki.
 - Wpisy, cele i budżet zostają w bazie na telefonie. Może je objąć kopia zapasowa Androida.
-- Aplikacja używa internetu tylko do aktualizacji: po otwarciu pyta GitHuba o nowe wersje, a pobiera je za Twoją zgodą. Nie wysyła niczego z budżetu; jak każda strona, GitHub widzi Twój adres IP.
+- Aplikacja używa internetu tylko do aktualizacji: po otwarciu i raz na dobę w tle pyta GitHuba o nowe wersje, a pobiera je za Twoją zgodą. Nie wysyła niczego z budżetu; jak każda strona, GitHub widzi Twój adres IP.
 
 ## Technologie
 

@@ -64,7 +64,7 @@ The files in the releases are debug builds, meant for installing outside the Pla
 
 ### Update
 
-When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Update** and, if Android asks, confirm; your data stays. You can also check by hand in the settings.
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of changes and an **Update** button. A switch in the **Updates** section turns the notifications off. Tap **Update** and, if Android asks, confirm; your data stays. You can also check by hand in the settings.
 
 Versions older than 1.4.0 cannot do this yet. Install the newest APK over them once; the entries stay.
 
@@ -105,7 +105,7 @@ Text is set in Space Grotesk and amounts in JetBrains Mono. The start screen sho
 
 - No account, no ads and no analytics.
 - Entries, goals and the budget stay in a database on the phone. Android's own backup may include them.
-- The app uses the internet only for updates: when you open it, it asks GitHub about new versions, and it downloads one when you agree. It sends nothing from your budget; like every website, GitHub sees your IP address.
+- The app uses the internet only for updates: when you open it and about once a day in the background, it asks GitHub about new versions, and it downloads one when you agree. It sends nothing from your budget; like every website, GitHub sees your IP address.
 
 ## Tech stack
 
