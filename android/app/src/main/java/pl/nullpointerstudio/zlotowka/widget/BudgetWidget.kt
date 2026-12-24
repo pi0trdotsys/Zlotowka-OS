@@ -1,6 +1,9 @@
 package pl.nullpointerstudio.zlotowka.widget
 
 import android.content.Context
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
@@ -11,6 +14,7 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.currentState
 import kotlinx.coroutines.flow.first
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.weeklyFlowSeries
 
 /**
@@ -36,9 +40,11 @@ class BudgetWidget : GlanceAppWidget() {
         val weeklyFlow = weeklyFlowSeries(repo.transactions.first())
 
         provideContent {
+            // Przez ok. 50 s po narysowaniu Glance nie woła provideGlance ponownie, więc zmianę języka widać tylko stąd.
+            val polish by AppLanguage.polish.collectAsState()
             val prefs = currentState<Preferences>()
             val style2x1 = prefs[WIDGET_2X1_STYLE_KEY] ?: 0
-            WidgetContent(snapshot, weeklyFlow, style2x1)
+            key(polish) { WidgetContent(snapshot, weeklyFlow, style2x1) }
         }
     }
 }
