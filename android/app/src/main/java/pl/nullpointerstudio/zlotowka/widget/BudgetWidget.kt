@@ -1,9 +1,11 @@
 package pl.nullpointerstudio.zlotowka.widget
 
 import android.content.Context
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
@@ -12,9 +14,12 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.currentState
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
+import pl.nullpointerstudio.zlotowka.data.TransactionEntity
 import pl.nullpointerstudio.zlotowka.domain.AppLanguage
+import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.weeklyFlowSeries
 
 /**
@@ -37,14 +42,27 @@ class BudgetWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val repo = ZlotowkaApp.from(context).repository
         val snapshot = repo.motivationSnapshot.first()
-        val weeklyFlow = weeklyFlowSeries(repo.transactions.first())
+        val transactions = repo.transactions.first()
 
-        provideContent {
-            // Przez ok. 50 s po narysowaniu Glance nie woła provideGlance ponownie, więc zmianę języka widać tylko stąd.
-            val polish by AppLanguage.polish.collectAsState()
-            val prefs = currentState<Preferences>()
-            val style2x1 = prefs[WIDGET_2X1_STYLE_KEY] ?: 0
-            key(polish) { WidgetContent(snapshot, weeklyFlow, style2x1) }
-        }
+        provideContent { LiveWidgetContent(repo.motivationSnapshot, snapshot, repo.transactions, transactions) }
     }
+}
+
+/**
+ * Treść widgetu, która sama nadąża za danymi i językiem. Przez ok. 50 s po narysowaniu Glance nie woła provideGlance
+ * ponownie, więc kwoty odczytane tylko tam zostałyby stare, np. po drugim szybkim wydatku.
+ */
+@Composable
+internal fun LiveWidgetContent(
+    snapshots: Flow<MotivationSnapshot>,
+    firstSnapshot: MotivationSnapshot,
+    transactions: Flow<List<TransactionEntity>>,
+    firstTransactions: List<TransactionEntity>,
+) {
+    val snapshot by snapshots.collectAsState(firstSnapshot)
+    val entries by transactions.collectAsState(firstTransactions)
+    val polish by AppLanguage.polish.collectAsState()
+    val style2x1 = currentState<Preferences>()[WIDGET_2X1_STYLE_KEY] ?: 0
+    val weeklyFlow = remember(entries) { weeklyFlowSeries(entries) }
+    key(polish) { WidgetContent(snapshot, weeklyFlow, style2x1) }
 }
