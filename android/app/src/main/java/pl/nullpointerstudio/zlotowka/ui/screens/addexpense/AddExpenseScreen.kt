@@ -43,17 +43,26 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
 import pl.nullpointerstudio.zlotowka.data.PaymentMethod
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.minorToInput
 import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.domain.repeatedExpenseAlert
 import pl.nullpointerstudio.zlotowka.domain.toPln
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -64,14 +73,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.PillShape
 import pl.nullpointerstudio.zlotowka.ui.theme.Surface
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
-import java.time.Instant
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * Ekran "Dodaj / edytuj wpis" — obsługuje zarówno wydatki, jak i dochody (przełącznik u góry),
@@ -150,7 +151,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
                 .padding(32.dp),
             contentAlignment = Alignment.Center,
         ) {
-            Text(text = "Wczytywanie…", color = TextMuted)
+            Text(text = tr("Wczytywanie…", "Loading…"), color = TextMuted)
         }
         return
     }
@@ -177,7 +178,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
                 }) { Text("OK") }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) { Text("Anuluj") }
+                TextButton(onClick = { showDatePicker = false }) { Text(tr("Anuluj", "Cancel")) }
             },
         ) {
             DatePicker(state = datePickerState)
@@ -187,7 +188,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Na pewno usunąć ten wpis?") },
+            title = { Text(tr("Na pewno usunąć ten wpis?", "Delete this entry?")) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteConfirm = false
@@ -196,10 +197,10 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
                         viewModel.deleteTransaction(id)
                         onDone()
                     }
-                }) { Text("Usuń", color = Coral) }
+                }) { Text(tr("Usuń", "Delete"), color = Coral) }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) { Text("Anuluj") }
+                TextButton(onClick = { showDeleteConfirm = false }) { Text(tr("Anuluj", "Cancel")) }
             },
         )
     }
@@ -214,20 +215,20 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(
-                text = "Wydatek",
+                text = tr("Wydatek", "Expense"),
                 accent = Coral,
                 filled = !isIncome,
                 modifier = Modifier.clickable { isIncome = false },
             )
             Pill(
-                text = "Dochód",
+                text = tr("Dochód", "Income"),
                 accent = Lime,
                 filled = isIncome,
                 modifier = Modifier.clickable { isIncome = true },
             )
         }
 
-        SectionLabel(text = "Kwota", modifier = Modifier.padding(top = 20.dp))
+        SectionLabel(text = tr("Kwota", "Amount"), modifier = Modifier.padding(top = 20.dp))
         OutlinedTextField(
             value = amountText,
             onValueChange = { input ->
@@ -249,7 +250,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
             ),
         )
 
-        SectionLabel(text = "Data", modifier = Modifier.padding(top = 20.dp))
+        SectionLabel(text = tr("Data", "Date"), modifier = Modifier.padding(top = 20.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -259,13 +260,13 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
         ) {
             Text(text = formatSelectedDate(selectedDate), color = TextPrimary, fontSize = 15.sp)
             Pill(
-                text = "Zmień",
+                text = tr("Zmień", "Change"),
                 accent = Cyan,
                 modifier = Modifier.clickable { showDatePicker = true },
             )
         }
 
-        SectionLabel(text = "Kategoria", modifier = Modifier.padding(top = 20.dp))
+        SectionLabel(text = tr("Kategoria", "Category"), modifier = Modifier.padding(top = 20.dp))
         Column(
             modifier = Modifier.padding(top = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -288,14 +289,14 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
             }
         }
 
-        SectionLabel(text = "Opis (opcjonalnie)", modifier = Modifier.padding(top = 20.dp))
+        SectionLabel(text = tr("Opis (opcjonalnie)", "Note (optional)"), modifier = Modifier.padding(top = 20.dp))
         OutlinedTextField(
             value = note,
             onValueChange = { note = it },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 8.dp),
-            placeholder = { Text("np. Lunch na mieście", color = TextMuted, fontSize = 13.sp) },
+            placeholder = { Text(tr("np. Lunch na mieście", "e.g. Lunch out"), color = TextMuted, fontSize = 13.sp) },
             singleLine = true,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Cyan,
@@ -309,8 +310,8 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
             modifier = Modifier.padding(top = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            PaymentMethodChip("Karta", selectedMethod != PaymentMethod.CASH) { selectedMethod = PaymentMethod.CARD }
-            PaymentMethodChip("Gotówka", selectedMethod == PaymentMethod.CASH) { selectedMethod = PaymentMethod.CASH }
+            PaymentMethodChip(tr("Karta", "Card"), selectedMethod != PaymentMethod.CASH) { selectedMethod = PaymentMethod.CARD }
+            PaymentMethodChip(tr("Gotówka", "Cash"), selectedMethod == PaymentMethod.CASH) { selectedMethod = PaymentMethod.CASH }
         }
 
         if (!isIncome && alert != null && selectedCategory != null) {
@@ -324,8 +325,14 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
                     .padding(12.dp),
             ) {
                 Text(
-                    text = "Uwaga: to ${alert.occurrencesThisWeek + if (isEditMode) 0 else 1}. wydatek w kategorii „${selectedCategory.label}” " +
-                        "w tym tygodniu. Ograniczenie zostawiłoby ci ok. ${alert.potentialSavingsMinor.toPln()}.",
+                    text = (alert.occurrencesThisWeek + if (isEditMode) 0 else 1).let { count ->
+                        tr(
+                            "Uwaga: to $count. wydatek w kategorii „${selectedCategory.label}” " +
+                                "w tym tygodniu. Ograniczenie zostawiłoby ci ok. ${alert.potentialSavingsMinor.toPln()}.",
+                            "Heads up: that makes $count expenses in “${selectedCategory.label}” this week. " +
+                                "Cutting back would leave you about ${alert.potentialSavingsMinor.toPln()}.",
+                        )
+                    },
                     color = Coral,
                     fontSize = 12.sp,
                 )
@@ -334,15 +341,15 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
 
         PrimaryPillButton(
             text = when {
-                isEditMode -> "Zapisz zmiany"
-                isIncome -> "Zapisz dochód"
-                else -> "Zapisz wydatek"
+                isEditMode -> tr("Zapisz zmiany", "Save changes")
+                isIncome -> tr("Zapisz dochód", "Save income")
+                else -> tr("Zapisz wydatek", "Save expense")
             },
             modifier = Modifier.padding(top = 24.dp),
             onClick = {
                 val categoryId = selectedCategoryId ?: return@PrimaryPillButton
                 if (amountMinorAbs <= 0L) return@PrimaryPillButton
-                val title = note.ifBlank { selectedCategory?.label ?: if (isIncome) "Dochód" else "Wydatek" }
+                val title = note.ifBlank { selectedCategory?.label ?: if (isIncome) tr("Dochód", "Income") else tr("Wydatek", "Expense") }
                 val timestamp = buildTimestamp(selectedDate, timeOfDay)
                 scope.launch {
                     viewModel.saveTransaction(
@@ -361,7 +368,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
 
         if (isEditMode) {
             DangerPillButton(
-                text = if (isIncome) "Usuń dochód" else "Usuń wydatek",
+                text = if (isIncome) tr("Usuń dochód", "Delete income") else tr("Usuń wydatek", "Delete expense"),
                 modifier = Modifier.padding(top = 12.dp),
                 onClick = { showDeleteConfirm = true },
             )
@@ -428,8 +435,8 @@ private fun DangerPillButton(text: String, modifier: Modifier = Modifier, onClic
 
 /** "Dziś" dla bieżącej daty, w przeciwnym razie dd.MM.yyyy — spójnie z formatDeadline w GoalDetailScreen. */
 private fun formatSelectedDate(date: LocalDate): String {
-    if (date == LocalDate.now()) return "Dziś"
-    return date.format(DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("pl", "PL")))
+    if (date == LocalDate.now()) return tr("Dziś", "Today")
+    return date.format(DateTimeFormatter.ofPattern(tr("dd.MM.yyyy", "d MMM yyyy"), AppLanguage.locale))
 }
 
 /** Łączy wybraną datę z zachowaną godziną (bieżącą dla nowego wpisu, oryginalną przy edycji). */

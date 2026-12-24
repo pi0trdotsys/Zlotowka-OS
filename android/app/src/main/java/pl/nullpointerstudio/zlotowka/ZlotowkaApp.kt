@@ -2,22 +2,25 @@ package pl.nullpointerstudio.zlotowka
 
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
+import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
-import androidx.glance.appwidget.updateAll
-import pl.nullpointerstudio.zlotowka.widget.BudgetWidget
 import pl.nullpointerstudio.zlotowka.data.AppDatabase
 import pl.nullpointerstudio.zlotowka.data.BudgetRepository
 import pl.nullpointerstudio.zlotowka.data.SettingsRepository
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.notifications.NotificationScheduler
 import pl.nullpointerstudio.zlotowka.update.AppUpdater
+import pl.nullpointerstudio.zlotowka.widget.BudgetWidget
 
 /** Kompozycyjny root aplikacji: baza, repozytoria, kanały powiadomień. Bez Hilt — lekki ręczny DI. */
 class ZlotowkaApp : Application() {
@@ -32,6 +35,7 @@ class ZlotowkaApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppLanguage.refresh(this)
         val db = AppDatabase.get(this)
         settingsRepository = SettingsRepository(this)
         repository = BudgetRepository(db, settingsRepository)
@@ -42,6 +46,7 @@ class ZlotowkaApp : Application() {
             repository.seedIfNeeded()
         }
         refreshWidgetOnChanges()
+        followLanguage()
         NotificationScheduler.scheduleAll(this)
         AppUpdater.start(this)
     }
@@ -55,6 +60,21 @@ class ZlotowkaApp : Application() {
                 .debounce(500)
                 .collect { runCatching { BudgetWidget().updateAll(this@ZlotowkaApp) } }
         }
+    }
+
+    /** Zmiana języka telefonu albo aplikacji od razu dotyczy też widgetu i nazw powiadomień. */
+    private fun followLanguage() {
+        applicationScope.launch {
+            AppLanguage.polish.drop(1).collect {
+                NotificationChannels.ensureCreated(this@ZlotowkaApp)
+                runCatching { BudgetWidget().updateAll(this@ZlotowkaApp) }
+            }
+        }
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppLanguage.refresh(this)
     }
 
     companion object {

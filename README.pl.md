@@ -17,20 +17,20 @@
 
 </div>
 
-Złotówka OS śledzi dochody i wydatki i powstała z myślą o polskiej codzienności: Żabka, bilet na komunikację miejską, wypłata 10-tego. Wpisujesz, ile zarabiasz i ile chcesz odłożyć, a aplikacja dzieli resztę na dni. Każdy wydatek to zapis w rejestrze, a każda zaoszczędzona złotówka podnosi Puls oszczędzania. Aplikacja jest po polsku.
+Złotówka OS śledzi dochody i wydatki i powstała z myślą o polskiej codzienności: Żabka, bilet na komunikację miejską, wypłata 10-tego. Wpisujesz, ile zarabiasz i ile chcesz odłożyć, a aplikacja dzieli resztę na dni. Każdy wydatek to zapis w rejestrze, a każda zaoszczędzona złotówka podnosi Puls oszczędzania. Aplikacja jest po polsku i po angielsku.
 
 W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [`src/`](src), webowa makieta, na podstawie której powstała.
 
 ## Zrzuty ekranu
 
-| ![Pulpit: ile zostało do końca miesiąca i ile to jest na dzień, Puls oszczędzania oraz wpływy i wydatki z ostatnich 7 dni](docs/screenshots/02-dashboard.png) | ![Nowy wydatek: przełącznik między wydatkiem a dochodem, kwota, data, kategoria, opis oraz karta albo gotówka](docs/screenshots/03-add-expense.png) | ![Budżet: plan miesiąca, ile zostało w każdej kategorii i podpowiedź, na czym oszczędzić](docs/screenshots/05-budget.png) | ![Cele: cel główny, nagrody i co zmniejszyć, żeby dojść do niego szybciej](docs/screenshots/06-goals.png) |
+| ![Pulpit: ile zostało do końca miesiąca i ile to jest na dzień, Puls oszczędzania oraz wpływy i wydatki z ostatnich 7 dni](docs/screenshots/pl/02-dashboard.png) | ![Nowy wydatek: przełącznik między wydatkiem a dochodem, kwota, data, kategoria, opis oraz karta albo gotówka](docs/screenshots/pl/03-add-expense.png) | ![Budżet: plan miesiąca, ile zostało w każdej kategorii i podpowiedź, na czym oszczędzić](docs/screenshots/pl/05-budget.png) | ![Cele: cel główny, nagrody i co zmniejszyć, żeby dojść do niego szybciej](docs/screenshots/pl/06-goals.png) |
 |:---:|:---:|:---:|:---:|
 | Pulpit | Nowy wydatek | Budżet | Cele |
 
 <details>
 <summary>Więcej ekranów</summary>
 
-| ![Ekran startowy: Grosik, maskotka w kształcie monety, nazwa aplikacji, zdanie o historii złotego i logo NullPointer Studio](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia: powiadomienia i aktualizacje](docs/screenshots/09-settings.png) |
+| ![Ekran startowy: Grosik, maskotka w kształcie monety, nazwa aplikacji, zdanie o historii złotego i logo NullPointer Studio](docs/screenshots/pl/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/pl/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/pl/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/pl/08-comparisons.png) | ![Ustawienia: powiadomienia i aktualizacje](docs/screenshots/pl/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Kategorie | Szczegóły celu | Porównania | Ustawienia |
 
@@ -49,6 +49,7 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 - **Porównania.** Tydzień do tygodnia, miesiąc do miesiąca, kategoria po kategorii i Twój najdroższy dzień tygodnia.
 - **Powiadomienia z własnym dźwiękiem.** Podsumowanie dnia, raport tygodnia, wskazówka rano, zdobyte nagrody i wieczorne przypomnienie, jeśli nic jeszcze nie wpisano.
 - **Widżet na ekran główny w czterech rozmiarach.** Ile zostało na dziś, Puls, wykres z 7 dni i wydatek 10, 20 lub 50 zł dodany bez otwierania aplikacji.
+- **Po polsku i po angielsku.** Aplikacja mówi językiem telefonu albo tym, który wybierzesz w ustawieniach.
 - **Aktualizacje z wnętrza aplikacji.** Z pełną listą zmian, także z pominiętych wersji.
 
 ## Jak zacząć
@@ -138,7 +139,7 @@ bun install && bun run lint && bun run build              # makieta, w głównym
 
 Projekt aktywny. Znane ograniczenia:
 
-- Aplikacja jest tylko po polsku, a kwoty są tylko w złotych.
+- Kwoty są tylko w złotych.
 - Nie ma eksportu ani importu danych.
 - Przełącznik **Dźwięk powiadomień** w ustawieniach na razie nic nie zmienia. Dźwięk wyłączysz w ustawieniach powiadomień Androida.
 - Szybki wydatek z widżetu zapisuje się jako jedzenie opłacone kartą; można to zmienić w aplikacji.

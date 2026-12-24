@@ -24,11 +24,12 @@ data class CutSuggestion(
 
 data class GoalForecast(val eta: String, val rateMinor: Long, val drift: Long)
 
-private val MILESTONE_REWARDS = mapOf(
-    25 to "Pierwsza ćwiartka",
-    50 to "Półmetek",
-    75 to "Ostatnia prosta",
-    100 to "Cel domknięty",
+/** Nagrody za postęp: po polsku i po angielsku. W bazie leży nazwa z chwili dodania celu. */
+internal val MILESTONE_REWARD_NAMES = mapOf(
+    25 to ("Pierwsza ćwiartka" to "First quarter"),
+    50 to ("Półmetek" to "Halfway"),
+    75 to ("Ostatnia prosta" to "Home stretch"),
+    100 to ("Cel domknięty" to "Goal reached"),
 )
 val MILESTONE_THRESHOLDS = listOf(25, 50, 75, 100)
 
@@ -44,7 +45,8 @@ fun goalPct(goal: GoalEntity): Int {
 fun milestonesFor(goal: GoalEntity): List<Milestone> {
     val pct = goalPct(goal)
     return MILESTONE_THRESHOLDS.map { p ->
-        Milestone(pct = p, reward = MILESTONE_REWARDS.getValue(p), unlocked = pct >= p)
+        val (pl, en) = MILESTONE_REWARD_NAMES.getValue(p)
+        Milestone(pct = p, reward = tr(pl, en), unlocked = pct >= p)
     }
 }
 
@@ -101,7 +103,7 @@ fun suggestionsForGoal(
                 label = c.label,
                 cutMinor = cutMinor,
                 weeksSaved = weeksSaved,
-                hint = if (over > 0) "przekroczone o ${over.toPln()}" else "−15% miesięcznie",
+                hint = if (over > 0) tr("przekroczone o ${over.toPln()}", "over by ${over.toPln()}") else tr("−15% miesięcznie", "−15% a month"),
             )
         }
         .filter { it.cutMinor > 0 }

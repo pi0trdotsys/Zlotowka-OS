@@ -41,6 +41,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.R
 import pl.nullpointerstudio.zlotowka.domain.MascotMood
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.mascot.Mascot
 import pl.nullpointerstudio.zlotowka.ui.theme.Background
 import pl.nullpointerstudio.zlotowka.ui.theme.Lime
@@ -49,23 +50,24 @@ import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
 import pl.nullpointerstudio.zlotowka.ui.theme.ZlotowkaTheme
 
 /** Losowo (deterministycznie na bieżącą sekundę) dobrana ciekawostka o złotówce pod maskotką. */
-private val PLN_FACTS = listOf(
-    "Grosz to 1/100 złotego — stąd ksywka Grosik.",
-    "Symbol „zł” to skrót od „złoty” — waluty Polski od 1919 roku.",
-    "W 1995 roku denominacja wymieniła 10 000 starych złotych na 1 nowy.",
-    "Na monetach 5 zł od 1995 roku widnieje orzeł w koronie.",
-    "Nazwa „złoty” pochodzi od złotych dukatów używanych w dawnej Polsce.",
-    "Pierwsze polskie banknoty złotowe wydrukowano w 1924 roku.",
-    "Przed złotym w obiegu były marki polskie — zdewaluowane przez hiperinflację lat 20.",
-    "Na banknocie 20 zł znajduje się Kazimierz III Wielki.",
-    "Skrót „PLN” to międzynarodowy kod ISO 4217 dla złotego po denominacji 1995 roku.",
-    "Stary kod złotego (sprzed 1995) to „PLZ” — dziś już nieużywany.",
-    "Moneta 2 zł z 1995 roku to jedna z pierwszych monet nowego złotego.",
-    "Grosz jako nazwa pochodzi od łacińskiego „grossus” — „gruby” (dawniej grubsza moneta).",
-    "Polska nie należy do strefy euro — złoty pozostaje walutą narodową od ponad 100 lat.",
-    "Zasada 50/30/20: 50% budżetu na potrzeby, 30% na chcenia, 20% na oszczędności.",
-    "Metoda koperty: fizyczny (lub cyfrowy) podział budżetu na kategorie ogranicza przepłacanie.",
-    "Automatyczne odkładanie „zaraz po wypłacie” działa lepiej niż odkładanie „tego, co zostanie”.",
+private val PLN_FACTS: List<String>
+    get() = listOf(
+    tr("Grosz to 1/100 złotego — stąd ksywka Grosik.", "A grosz is 1/100 of a złoty, hence the nickname Grosik."),
+    tr("Symbol „zł” to skrót od „złoty” — waluty Polski od 1919 roku.", "The symbol “zł” is short for “złoty”, Poland's currency since 1919."),
+    tr("W 1995 roku denominacja wymieniła 10 000 starych złotych na 1 nowy.", "In 1995 a redenomination swapped 10,000 old złoty for 1 new one."),
+    tr("Na monetach 5 zł od 1995 roku widnieje orzeł w koronie.", "5 zł coins have shown a crowned eagle since 1995."),
+    tr("Nazwa „złoty” pochodzi od złotych dukatów używanych w dawnej Polsce.", "The name “złoty” means “golden” and comes from the gold ducats of old Poland."),
+    tr("Pierwsze polskie banknoty złotowe wydrukowano w 1924 roku.", "The first Polish złoty banknotes were printed in 1924."),
+    tr("Przed złotym w obiegu były marki polskie — zdewaluowane przez hiperinflację lat 20.", "Before the złoty came the Polish mark, ruined by the hyperinflation of the 1920s."),
+    tr("Na banknocie 20 zł znajduje się Bolesław I Chrobry.", "The 20 zł banknote belongs to Bolesław I the Brave."),
+    tr("Skrót „PLN” to międzynarodowy kod ISO 4217 dla złotego po denominacji 1995 roku.", "“PLN” is the international ISO 4217 code of the złoty since the 1995 redenomination."),
+    tr("Stary kod złotego (sprzed 1995) to „PLZ” — dziś już nieużywany.", "The old code of the złoty (before 1995) was “PLZ”, no longer in use."),
+    tr("Moneta 2 zł z 1995 roku to jedna z pierwszych monet nowego złotego.", "The 2 zł coin of 1995 is one of the first coins of the new złoty."),
+    tr("Grosz jako nazwa pochodzi od łacińskiego „grossus” — „gruby” (dawniej grubsza moneta).", "The word grosz comes from the Latin “grossus”, “thick”: it was once a thicker coin."),
+    tr("Polska nie należy do strefy euro — złoty pozostaje walutą narodową od ponad 100 lat.", "Poland is not in the euro area: the złoty has been the national currency for over 100 years."),
+    tr("Zasada 50/30/20: 50% budżetu na potrzeby, 30% na chcenia, 20% na oszczędności.", "The 50/30/20 rule: 50% of the budget for needs, 30% for wants, 20% for savings."),
+    tr("Metoda koperty: fizyczny (lub cyfrowy) podział budżetu na kategorie ogranicza przepłacanie.", "The envelope method: splitting the budget into categories, on paper or on screen, curbs overspending."),
+    tr("Automatyczne odkładanie „zaraz po wypłacie” działa lepiej niż odkładanie „tego, co zostanie”.", "Saving automatically right after payday works better than saving “whatever is left”."),
 )
 
 /** Tyle systemowy ekran startowy przenika w ten; maskotka rusza dopiero potem, żeby nie było widać dwóch naraz. */

@@ -40,14 +40,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import kotlin.math.abs
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.domain.CategoryComparison
 import pl.nullpointerstudio.zlotowka.domain.DaySpend
 import pl.nullpointerstudio.zlotowka.domain.PeriodComparison
 import pl.nullpointerstudio.zlotowka.domain.WeekdayAverage
 import pl.nullpointerstudio.zlotowka.domain.toPln
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.components.AmountText
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -59,7 +61,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.OnLime
 import pl.nullpointerstudio.zlotowka.ui.theme.Surface2
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
-import kotlin.math.abs
 
 private enum class ComparisonTab { WEEK, MONTH }
 
@@ -79,12 +80,12 @@ fun ComparisonsScreen(onBack: () -> Unit) {
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text("Porównania", color = TextPrimary, fontWeight = FontWeight.SemiBold) },
+                title = { Text(tr("Porównania", "Comparisons"), color = TextPrimary, fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Wstecz",
+                            contentDescription = tr("Wstecz", "Back"),
                             tint = TextPrimary,
                         )
                     }
@@ -107,7 +108,7 @@ fun ComparisonsScreen(onBack: () -> Unit) {
             TabToggle(selectedTab, onSelect = { selectedTab = it })
 
             if (uiState.loading) {
-                Text("Ładowanie danych…", color = TextMuted, fontSize = 13.sp)
+                Text(tr("Ładowanie danych…", "Loading data…"), color = TextMuted, fontSize = 13.sp)
                 return@Column
             }
 
@@ -142,8 +143,8 @@ private fun TabToggle(selected: ComparisonTab, onSelect: (ComparisonTab) -> Unit
             .background(Surface2),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
-        TabOption("Tydzień", selected == ComparisonTab.WEEK, Modifier.weight(1f)) { onSelect(ComparisonTab.WEEK) }
-        TabOption("Miesiąc", selected == ComparisonTab.MONTH, Modifier.weight(1f)) { onSelect(ComparisonTab.MONTH) }
+        TabOption(tr("Tydzień", "Week"), selected == ComparisonTab.WEEK, Modifier.weight(1f)) { onSelect(ComparisonTab.WEEK) }
+        TabOption(tr("Miesiąc", "Month"), selected == ComparisonTab.MONTH, Modifier.weight(1f)) { onSelect(ComparisonTab.MONTH) }
     }
 }
 
@@ -203,7 +204,7 @@ private fun PeriodComparisonBody(comparison: PeriodComparison) {
 private fun WeekOverWeekCard(comparison: PeriodComparison) {
     SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            SectionLabel("Tydzień do tygodnia", color = TextMuted)
+            SectionLabel(tr("Tydzień do tygodnia", "Week to week"), color = TextMuted)
             Spacer(modifier = Modifier.height(12.dp))
             PeriodComparisonBody(comparison)
         }
@@ -214,7 +215,7 @@ private fun WeekOverWeekCard(comparison: PeriodComparison) {
 private fun MonthOverMonthCard(comparison: PeriodComparison) {
     SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            SectionLabel("Miesiąc do miesiąca", color = TextMuted)
+            SectionLabel(tr("Miesiąc do miesiąca", "Month to month"), color = TextMuted)
             Spacer(modifier = Modifier.height(12.dp))
             PeriodComparisonBody(comparison)
         }
@@ -227,7 +228,7 @@ private fun WeeklyBarsCard(series: List<DaySpend>) {
     val outlierIndex = series.indices.maxByOrNull { series[it].totalMinor }
     SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            SectionLabel("Wydatki dzień po dniu", color = TextMuted)
+            SectionLabel(tr("Wydatki dzień po dniu", "Spending day by day"), color = TextMuted)
             Spacer(modifier = Modifier.height(16.dp))
             Row(
                 modifier = Modifier.fillMaxWidth().height(120.dp),
@@ -266,7 +267,7 @@ private fun WeeklyBarsCard(series: List<DaySpend>) {
 private fun CategoryComparisonsCard(categories: List<CategoryComparison>) {
     SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            SectionLabel("Kategorie: ten miesiąc vs poprzedni", color = TextMuted)
+            SectionLabel(tr("Kategorie: ten miesiąc vs poprzedni", "Categories: this month vs last"), color = TextMuted)
             Spacer(modifier = Modifier.height(12.dp))
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 categories.forEach { category -> CategoryComparisonRow(category) }
@@ -311,13 +312,13 @@ private fun CategoryComparisonRow(category: CategoryComparison) {
 private fun PriciestWeekdayCard(weekday: WeekdayAverage) {
     SurfaceCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            SectionLabel("Wgląd", color = TextMuted)
+            SectionLabel(tr("Wgląd", "Insight"), color = TextMuted)
             Spacer(modifier = Modifier.height(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Pill(text = weekday.dayLabel, accent = Coral, filled = true)
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Twój najdroższy dzień tygodnia to ${weekday.dayLabel}, średnio ${weekday.averageMinor.toPln()}.",
+                    text = tr("Twój najdroższy dzień tygodnia to ${weekday.dayLabel}, średnio ${weekday.averageMinor.toPln()}.", "Your most expensive day of the week is ${weekday.dayLabel}, ${weekday.averageMinor.toPln()} on average."),
                     color = TextPrimary,
                     fontSize = 13.sp,
                 )

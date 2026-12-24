@@ -5,6 +5,8 @@ do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trd
 
 ## 1.5.0
 
+- Aplikacja mówi też po angielsku. Język jest taki jak w telefonie, a w Ustawieniach możesz wybrać inny. Twoje wpisy, kategorie i cele zostają bez zmian.
+- Ciekawostka na ekranie startowym nie myli już banknotu 20 zł: jest na nim Bolesław I Chrobry.
 - Aplikacja otwiera się bez mignięcia: Grosik czeka na środku ekranu i jednym skokiem wraca na swoje miejsce.
 - Na ekranie startowym i w Ustawieniach, w części „O aplikacji”, jest logo NullPointer Studio.
 

@@ -1,10 +1,9 @@
 package pl.nullpointerstudio.zlotowka.domain
 
+import java.util.Calendar
+import kotlin.math.roundToInt
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.TransactionEntity
-import java.util.Calendar
-import java.util.Locale
-import kotlin.math.roundToInt
 
 /**
  * Rozbudowany system porównań: tydzień/tydzień, miesiąc/miesiąc, kategoria/kategoria
@@ -69,8 +68,8 @@ fun weekOverWeek(transactions: List<TransactionEntity>, now: Long = System.curre
     val prevStart = plusDays(curStart, -7)
     val curEnd = plusDays(curStart, 7)
     return PeriodComparison(
-        currentLabel = "Ten tydzień",
-        previousLabel = "Poprzedni tydzień",
+        currentLabel = tr("Ten tydzień", "This week"),
+        previousLabel = tr("Poprzedni tydzień", "Last week"),
         currentExpenseMinor = sumExpense(transactions, curStart, curEnd),
         previousExpenseMinor = sumExpense(transactions, prevStart, curStart),
         currentIncomeMinor = sumIncome(transactions, curStart, curEnd),
@@ -87,8 +86,8 @@ fun lastSevenDaysComparison(transactions: List<TransactionEntity>, now: Long = S
     val start = plusDays(end, -7)
     val prevStart = plusDays(end, -14)
     return PeriodComparison(
-        currentLabel = "Ostatnie 7 dni",
-        previousLabel = "Poprzednie 7 dni",
+        currentLabel = tr("Ostatnie 7 dni", "Last 7 days"),
+        previousLabel = tr("Poprzednie 7 dni", "Previous 7 days"),
         currentExpenseMinor = sumExpense(transactions, start, end),
         previousExpenseMinor = sumExpense(transactions, prevStart, start),
         currentIncomeMinor = sumIncome(transactions, start, end),
@@ -103,7 +102,7 @@ fun monthOverMonth(transactions: List<TransactionEntity>, now: Long = System.cur
     val nextCal = (curCal.clone() as Calendar).apply { add(Calendar.MONTH, 1) }
     val prevStart = prevCal.timeInMillis
     val curEnd = nextCal.timeInMillis
-    val monthFmt = java.text.SimpleDateFormat("LLLL", Locale("pl", "PL"))
+    val monthFmt = java.text.SimpleDateFormat("LLLL", AppLanguage.locale)
     return PeriodComparison(
         currentLabel = monthFmt.format(curCal.time).replaceFirstChar { it.uppercase() },
         previousLabel = monthFmt.format(prevCal.time).replaceFirstChar { it.uppercase() },
@@ -162,7 +161,8 @@ fun categoryMonthOverMonth(
 
 data class DaySpend(val dayLabel: String, val totalMinor: Long, val isToday: Boolean)
 
-private val PL_DAY_LABELS = listOf("Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd")
+private val DAY_LABELS: List<String>
+    get() = tr("Pn Wt Śr Cz Pt So Nd", "Mon Tue Wed Thu Fri Sat Sun").split(' ')
 
 /** Wydatki dzień po dniu za ostatnie 7 dni (Pn..Nd wg kalendarza, jak wykres w Pulpicie). */
 fun weeklySpendSeries(transactions: List<TransactionEntity>, now: Long = System.currentTimeMillis()): List<DaySpend> {
@@ -172,7 +172,7 @@ fun weeklySpendSeries(transactions: List<TransactionEntity>, now: Long = System.
         val dayStart = plusDays(weekStart, i)
         val dayEnd = plusDays(weekStart, i + 1)
         DaySpend(
-            dayLabel = PL_DAY_LABELS[i],
+            dayLabel = DAY_LABELS[i],
             totalMinor = sumExpense(transactions, dayStart, dayEnd),
             isToday = dayStart == todayKey,
         )
@@ -205,7 +205,7 @@ fun weeklyFlowSeries(transactions: List<TransactionEntity>, now: Long = System.c
         val dayStart = plusDays(weekStart, i)
         val dayEnd = plusDays(weekStart, i + 1)
         DayFlow(
-            dayLabel = PL_DAY_LABELS[i],
+            dayLabel = DAY_LABELS[i],
             expenseMinor = sumExpense(transactions, dayStart, dayEnd),
             incomeMinor = sumIncome(transactions, dayStart, dayEnd),
             isToday = dayStart == todayKey,
@@ -254,7 +254,7 @@ fun averageSpendByWeekday(transactions: List<TransactionEntity>): List<WeekdayAv
     }
     return (0 until 7).map { i ->
         val avg = if (days[i].isEmpty()) 0L else totals[i] / days[i].size
-        WeekdayAverage(PL_DAY_LABELS[i], avg)
+        WeekdayAverage(DAY_LABELS[i], avg)
     }
 }
 

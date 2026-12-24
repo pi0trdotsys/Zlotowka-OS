@@ -35,9 +35,11 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import pl.nullpointerstudio.zlotowka.domain.DayFlow
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
+import pl.nullpointerstudio.zlotowka.domain.days
 import pl.nullpointerstudio.zlotowka.domain.flowScales
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.domain.toPlnShort
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.domain.weekFlowTotals
 import pl.nullpointerstudio.zlotowka.ui.MainActivity
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
@@ -100,7 +102,7 @@ private fun WideBudgetStrip(snapshot: MotivationSnapshot, weeklyFlow: List<DayFl
         ) {
             Column(modifier = GlanceModifier.defaultWeight()) {
                 Text(
-                    text = "DZIŚ ZOSTAŁO",
+                    text = tr("DZIŚ ZOSTAŁO", "LEFT TODAY"),
                     style = TextStyle(color = TextMutedProvider, fontSize = 10.sp, fontWeight = FontWeight.Medium),
                 )
                 Spacer(modifier = GlanceModifier.height(2.dp))
@@ -122,12 +124,12 @@ private fun WideBudgetStrip(snapshot: MotivationSnapshot, weeklyFlow: List<DayFl
 
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                text = "−${snapshot.spentTodayMinor.toPln()} dziś",
+                text = tr("−${snapshot.spentTodayMinor.toPln()} dziś", "−${snapshot.spentTodayMinor.toPln()} today"),
                 modifier = GlanceModifier.defaultWeight(),
                 style = TextStyle(color = TextMutedProvider, fontSize = 10.sp),
             )
             Text(
-                text = "🔥 ${snapshot.streakDays} dni",
+                text = tr("🔥 ${days(snapshot.streakDays)}", "🔥 ${days(snapshot.streakDays)}"),
                 style = TextStyle(color = LimeProvider, fontSize = 10.sp, fontWeight = FontWeight.Medium),
             )
         }
@@ -206,7 +208,7 @@ private fun CompactWideStrip(snapshot: MotivationSnapshot) {
                 )
                 Spacer(modifier = GlanceModifier.width(6.dp))
                 Text(
-                    text = "dziś",
+                    text = tr("dziś", "today"),
                     style = TextStyle(color = TextMutedProvider, fontSize = 9.sp),
                 )
             }
@@ -228,7 +230,7 @@ private fun CompactWideStrip(snapshot: MotivationSnapshot) {
 private fun SmallPulse(snapshot: MotivationSnapshot) {
     Column(modifier = GlanceModifier.fillMaxSize()) {
         Text(
-            text = "PULS",
+            text = tr("PULS", "PULSE"),
             style = TextStyle(color = TextMutedProvider, fontSize = 10.sp, fontWeight = FontWeight.Medium),
         )
         Spacer(modifier = GlanceModifier.height(2.dp))
@@ -237,7 +239,7 @@ private fun SmallPulse(snapshot: MotivationSnapshot) {
             style = TextStyle(color = LimeProvider, fontSize = 30.sp, fontWeight = FontWeight.Bold),
         )
         Text(
-            text = "na 100 pkt · 🔥${snapshot.streakDays}",
+            text = tr("na 100 pkt · 🔥${snapshot.streakDays}", "out of 100 · 🔥${snapshot.streakDays}"),
             style = TextStyle(color = TextMutedProvider, fontSize = 10.sp),
         )
 
@@ -289,7 +291,7 @@ private fun Widget2x1Balance(weeklyFlow: List<DayFlow>) {
     ) {
         Column(modifier = GlanceModifier.defaultWeight()) {
             Text(
-                text = "BILANS DNIA",
+                text = tr("BILANS DNIA", "DAY BALANCE"),
                 style = TextStyle(color = TextMutedProvider, fontSize = 8.sp, fontWeight = FontWeight.Medium),
             )
             Text(
@@ -326,12 +328,12 @@ private fun Widget2x1Left(snapshot: MotivationSnapshot) {
     Column(modifier = GlanceModifier.fillMaxSize()) {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                text = "ZOSTAŁO DZIŚ",
+                text = tr("ZOSTAŁO DZIŚ", "LEFT TODAY"),
                 modifier = GlanceModifier.defaultWeight(),
                 style = TextStyle(color = TextMutedProvider, fontSize = 8.sp, fontWeight = FontWeight.Medium),
             )
             Text(
-                text = "z ${snapshot.dailyBudgetForRestOfMonthMinor.toPlnShort()}",
+                text = tr("z ${snapshot.dailyBudgetForRestOfMonthMinor.toPlnShort()}", "of ${snapshot.dailyBudgetForRestOfMonthMinor.toPlnShort()}"),
                 style = TextStyle(color = TextMutedProvider, fontSize = 8.sp),
             )
         }
@@ -363,7 +365,7 @@ private fun Widget2x1Spark(weeklyFlow: List<DayFlow>) {
         }
         Spacer(modifier = GlanceModifier.width(6.dp))
         Column(horizontalAlignment = Alignment.Horizontal.End) {
-            Text(text = "7 dni", style = TextStyle(color = TextMutedProvider, fontSize = 8.sp))
+            Text(text = tr("7 dni", "7 days"), style = TextStyle(color = TextMutedProvider, fontSize = 8.sp))
             Text(
                 text = totals.balanceMinor.let { if (it >= 0) "+" else "−" } + kotlin.math.abs(totals.balanceMinor).toPlnShort(),
                 style = TextStyle(

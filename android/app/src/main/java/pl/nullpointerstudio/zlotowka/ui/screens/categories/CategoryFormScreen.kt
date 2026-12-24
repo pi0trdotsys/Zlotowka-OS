@@ -62,6 +62,7 @@ import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
 import pl.nullpointerstudio.zlotowka.domain.minorToInput
 import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -139,7 +140,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
             TopAppBar(
                 title = {
                     Text(
-                        text = if (isEditMode) "Edytuj kategorię" else "Nowa kategoria",
+                        text = if (isEditMode) tr("Edytuj kategorię", "Edit category") else tr("Nowa kategoria", "New category"),
                         color = TextPrimary,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
@@ -147,7 +148,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                 },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Wstecz", tint = TextPrimary)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Wstecz", "Back"), tint = TextPrimary)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -167,28 +168,28 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                 .padding(bottom = 32.dp),
         ) {
             if (!isEditMode) {
-                SectionLabel(text = "Rodzaj", modifier = Modifier.padding(top = 16.dp))
+                SectionLabel(text = tr("Rodzaj", "Type"), modifier = Modifier.padding(top = 16.dp))
                 Row(
                     modifier = Modifier.padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Pill(
-                        text = "Wydatek",
+                        text = tr("Wydatek", "Expense"),
                         accent = Coral,
                         filled = kind == CategoryKind.EXPENSE,
                         modifier = Modifier.clickable { kind = CategoryKind.EXPENSE },
                     )
                     Pill(
-                        text = "Dochód",
+                        text = tr("Dochód", "Income"),
                         accent = Lime,
                         filled = kind == CategoryKind.INCOME,
                         modifier = Modifier.clickable { kind = CategoryKind.INCOME },
                     )
                 }
             } else {
-                SectionLabel(text = "Rodzaj", modifier = Modifier.padding(top = 16.dp))
+                SectionLabel(text = tr("Rodzaj", "Type"), modifier = Modifier.padding(top = 16.dp))
                 Text(
-                    text = if (kind == CategoryKind.INCOME) "Dochód" else "Wydatek",
+                    text = if (kind == CategoryKind.INCOME) tr("Dochód", "Income") else tr("Wydatek", "Expense"),
                     color = if (kind == CategoryKind.INCOME) Lime else Coral,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
@@ -210,14 +211,14 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                 Text(text = emoji, fontSize = 32.sp)
             }
 
-            SectionLabel(text = "Nazwa", modifier = Modifier.padding(top = 24.dp))
+            SectionLabel(text = tr("Nazwa", "Name"), modifier = Modifier.padding(top = 24.dp))
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp),
-                placeholder = { Text("np. Jedzenie", color = TextMuted) },
+                placeholder = { Text(tr("np. Jedzenie", "e.g. Food"), color = TextMuted) },
                 singleLine = true,
                 textStyle = TextStyle(fontSize = 16.sp, color = TextPrimary),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -228,7 +229,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                 ),
             )
 
-            SectionLabel(text = "Kolor", modifier = Modifier.padding(top = 24.dp))
+            SectionLabel(text = tr("Kolor", "Colour"), modifier = Modifier.padding(top = 24.dp))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -254,7 +255,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
 
             // Miesięczny budżet i seria "impulsowa" mają sens tylko dla wydatków — dochodom się ich nie limituje.
             if (kind == CategoryKind.EXPENSE) {
-                SectionLabel(text = "Miesięczny budżet", modifier = Modifier.padding(top = 24.dp))
+                SectionLabel(text = tr("Miesięczny budżet", "Monthly budget"), modifier = Modifier.padding(top = 24.dp))
                 OutlinedTextField(
                     value = budgetText,
                     onValueChange = { input ->
@@ -289,13 +290,13 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Kategoria impulsowa",
+                                text = tr("Kategoria impulsowa", "Impulse category"),
                                 color = TextPrimary,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium,
                             )
                             Text(
-                                text = "Wydatki w tej kategorii przerywają serię dni bez impulsu.",
+                                text = tr("Wydatki w tej kategorii przerywają serię dni bez impulsu.", "Spending in this category breaks your streak of days without impulse buys."),
                                 color = TextMuted,
                                 fontSize = 11.sp,
                                 modifier = Modifier.padding(top = 2.dp),
@@ -311,7 +312,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
             }
 
             PrimaryPillButton(
-                text = if (isEditMode) "Zapisz zmiany" else "Zapisz kategorię",
+                text = if (isEditMode) tr("Zapisz zmiany", "Save changes") else tr("Zapisz kategorię", "Save category"),
                 modifier = Modifier.padding(top = 28.dp),
                 onClick = {
                     if (label.isNotBlank()) {
@@ -347,7 +348,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                         .padding(vertical = 14.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(text = "Usuń kategorię", color = Coral, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Text(text = tr("Usuń kategorię", "Delete category"), color = Coral, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                 }
             }
         }
@@ -357,7 +358,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
         Dialog(onDismissRequest = { showEmojiPicker = false }) {
             SurfaceCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    SectionLabel(text = "Wybierz emoji")
+                    SectionLabel(text = tr("Wybierz emoji", "Choose an emoji"))
                     LazyVerticalGrid(
                         columns = GridCells.Fixed(6),
                         modifier = Modifier
@@ -390,11 +391,14 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text(text = "Usunąć kategorię?", color = TextPrimary) },
+            title = { Text(text = tr("Usunąć kategorię?", "Delete the category?"), color = TextPrimary) },
             text = {
-                val fallbackLabel = if (kind == CategoryKind.INCOME) "Inne wpływy" else "Inne"
+                val fallbackLabel = if (kind == CategoryKind.INCOME) tr("Inne wpływy", "Other income") else tr("Inne", "Other")
                 Text(
-                    text = "Dotychczasowe transakcje z tej kategorii zostaną przeniesione do kategorii \"$fallbackLabel\".",
+                    text = tr(
+                        "Dotychczasowe transakcje z tej kategorii zostaną przeniesione do kategorii „$fallbackLabel”.",
+                        "The transactions of this category will move to “$fallbackLabel”.",
+                    ),
                     color = TextMuted,
                 )
             },
@@ -408,12 +412,12 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                         }
                     },
                 ) {
-                    Text(text = "Usuń", color = Coral, fontWeight = FontWeight.SemiBold)
+                    Text(text = tr("Usuń", "Delete"), color = Coral, fontWeight = FontWeight.SemiBold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text(text = "Anuluj", color = TextMuted)
+                    Text(text = tr("Anuluj", "Cancel"), color = TextMuted)
                 }
             },
             containerColor = Surface,

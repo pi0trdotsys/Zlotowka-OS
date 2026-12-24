@@ -36,14 +36,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlin.math.abs
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.ContributionEntity
 import pl.nullpointerstudio.zlotowka.data.ContributionSource
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.QUICK_TOP_UPS_MINOR
 import pl.nullpointerstudio.zlotowka.domain.goalPct
 import pl.nullpointerstudio.zlotowka.domain.toPln
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.ui.components.AmountText
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
@@ -54,10 +60,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.Coral
 import pl.nullpointerstudio.zlotowka.ui.theme.Lime
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.math.abs
 
 @Composable
 fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Unit) {
@@ -73,15 +75,15 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(text = goal?.label ?: "Szczegóły celu", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp) },
+                title = { Text(text = goal?.label ?: tr("Szczegóły celu", "Goal details"), color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 16.sp) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Wstecz", tint = TextPrimary)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Wstecz", "Back"), tint = TextPrimary)
                     }
                 },
                 actions = {
                     IconButton(onClick = { onEdit(goalId) }) {
-                        Icon(Icons.Filled.Edit, contentDescription = "Edytuj cel", tint = TextPrimary)
+                        Icon(Icons.Filled.Edit, contentDescription = tr("Edytuj cel", "Edit goal"), tint = TextPrimary)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -108,7 +110,7 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
             }
             AmountText(minor = goal.savedMinor, fontSize = 30.sp, color = Lime, modifier = Modifier.padding(top = 6.dp))
             Text(
-                text = "z ${goal.targetMinor.toPln()} · termin ${formatDeadline(goal.deadline)}",
+                text = tr("z ${goal.targetMinor.toPln()} · termin ${formatDeadline(goal.deadline)}", "of ${goal.targetMinor.toPln()} · due ${formatDeadline(goal.deadline)}"),
                 color = TextMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 4.dp),
@@ -119,19 +121,24 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
             if (forecast != null) {
                 SurfaceCard(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        SectionLabel(text = "Prognoza ukończenia")
+                        SectionLabel(text = tr("Prognoza ukończenia", "Forecast"))
                         Text(text = forecast.eta, color = TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(top = 6.dp))
                         Text(
-                            text = "Realne tempo ${if (forecast.rateMinor < 0) "−" else ""}${forecast.rateMinor.toPln()}/mies. · plan ${goal.monthlyContribMinor.toPln()} (${uiState.declaredEta})",
+                            text = (if (forecast.rateMinor < 0) "−" else "").let { minus ->
+                                tr(
+                                    "Realne tempo $minus${forecast.rateMinor.toPln()}/mies. · plan ${goal.monthlyContribMinor.toPln()} (${uiState.declaredEta})",
+                                    "Real pace $minus${forecast.rateMinor.toPln()}/month · planned ${goal.monthlyContribMinor.toPln()} (${uiState.declaredEta})",
+                                )
+                            },
                             color = TextMuted,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(top = 4.dp),
                         )
                         Text(
                             text = when {
-                                forecast.drift > 0 -> "Wpłacasz o ${forecast.drift.toPln()} więcej niż zakładałeś — prognoza przyspiesza."
-                                forecast.drift < 0 -> "Wpłacasz o ${abs(forecast.drift).toPln()} mniej niż plan — prognoza się cofa."
-                                else -> "Wpłacasz dokładnie według planu."
+                                forecast.drift > 0 -> tr("Wpłacasz o ${forecast.drift.toPln()} więcej niż zakładałeś — prognoza przyspiesza.", "You are putting in ${forecast.drift.toPln()} more than planned, so the forecast moves closer.")
+                                forecast.drift < 0 -> tr("Wpłacasz o ${abs(forecast.drift).toPln()} mniej niż plan — prognoza się cofa.", "You are putting in ${abs(forecast.drift).toPln()} less than planned, so the forecast slips.")
+                                else -> tr("Wpłacasz dokładnie według planu.", "You are putting in exactly what you planned.")
                             },
                             color = if (forecast.drift >= 0) Lime else Coral,
                             fontSize = 11.sp,
@@ -142,7 +149,7 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
             }
 
             if (uiState.monthlySeries.isNotEmpty()) {
-                SectionLabel(text = "Wpłaty miesięcznie", modifier = Modifier.padding(top = 20.dp))
+                SectionLabel(text = tr("Wpłaty miesięcznie", "Deposits by month"), modifier = Modifier.padding(top = 20.dp))
                 val maxSeries = uiState.monthlySeries.maxOfOrNull { abs(it.totalMinor) }?.coerceAtLeast(1L) ?: 1L
                 Row(
                     modifier = Modifier
@@ -172,7 +179,7 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
                 }
             }
 
-            SectionLabel(text = "Historia wpłat", modifier = Modifier.padding(top = 20.dp))
+            SectionLabel(text = tr("Historia wpłat", "Deposit history"), modifier = Modifier.padding(top = 20.dp))
             Column(
                 modifier = Modifier.padding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -185,7 +192,7 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Text(text = "DORZUĆ", color = TextMuted, fontSize = 10.sp, letterSpacing = 1.sp)
+                Text(text = tr("DORZUĆ", "ADD"), color = TextMuted, fontSize = 10.sp, letterSpacing = 1.sp)
                 QUICK_TOP_UPS_MINOR.forEach { amount ->
                     Pill(
                         text = "+${amount.toPln()}",
@@ -234,16 +241,16 @@ private fun ContributionRow(contribution: ContributionEntity) {
 }
 
 private fun sourceLabel(source: ContributionSource): String = when (source) {
-    ContributionSource.MANUAL -> "Ręcznie"
+    ContributionSource.MANUAL -> tr("Ręcznie", "Manual")
     ContributionSource.AUTO -> "Auto"
-    ContributionSource.ROUNDUP -> "Zaokrąglenie"
-    ContributionSource.CHALLENGE -> "Wyzwanie"
-    ContributionSource.CUT -> "Cięcie"
-    ContributionSource.REMAINDER -> "Reszta budżetu"
+    ContributionSource.ROUNDUP -> tr("Zaokrąglenie", "Round-up")
+    ContributionSource.CHALLENGE -> tr("Wyzwanie", "Challenge")
+    ContributionSource.CUT -> tr("Cięcie", "Cut")
+    ContributionSource.REMAINDER -> tr("Reszta budżetu", "Rest of the budget")
 }
 
 private fun formatContributionDate(epochMillis: Long): String =
-    SimpleDateFormat("yyyy-MM-dd", Locale("pl", "PL")).format(Date(epochMillis))
+    SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date(epochMillis))
 
 private fun formatDeadline(epochMillis: Long): String =
-    SimpleDateFormat("dd.MM.yyyy", Locale("pl", "PL")).format(Date(epochMillis))
+    SimpleDateFormat(tr("dd.MM.yyyy", "d MMM yyyy"), AppLanguage.locale).format(Date(epochMillis))

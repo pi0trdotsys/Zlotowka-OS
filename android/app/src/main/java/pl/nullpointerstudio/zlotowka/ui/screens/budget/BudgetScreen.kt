@@ -33,14 +33,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.text.SimpleDateFormat
+import java.util.Date
+import kotlin.math.roundToInt
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.CutSuggestion
+import pl.nullpointerstudio.zlotowka.domain.days
 import pl.nullpointerstudio.zlotowka.domain.minorToInput
 import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.domain.toPln
+import pl.nullpointerstudio.zlotowka.domain.tr
+import pl.nullpointerstudio.zlotowka.domain.weeks
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.ui.components.AmountText
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
@@ -55,10 +62,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.Surface
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
 import pl.nullpointerstudio.zlotowka.ui.theme.toColor
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.math.roundToInt
 
 @Composable
 fun BudgetScreen(onOpenComparisons: () -> Unit) {
@@ -75,12 +78,12 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
     if (showIncomeDialog) {
         AlertDialog(
             onDismissRequest = { showIncomeDialog = false },
-            title = { Text("Szacowane miesięczne zarobki") },
+            title = { Text(tr("Szacowane miesięczne zarobki", "Estimated monthly income")) },
             text = {
                 OutlinedTextField(
                     value = incomeInput,
                     onValueChange = { input -> if (input.count { it == ',' || it == '.' } <= 1) incomeInput = input },
-                    placeholder = { Text("np. 6000") },
+                    placeholder = { Text(tr("np. 6000", "e.g. 6000")) },
                     suffix = { Text("zł") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -98,10 +101,10 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 TextButton(enabled = parsedIncome != null, onClick = {
                     parsedIncome?.let { viewModel.setEstimatedIncome(it) }
                     showIncomeDialog = false
-                }) { Text("Zapisz", color = if (parsedIncome != null) Lime else TextMuted) }
+                }) { Text(tr("Zapisz", "Save"), color = if (parsedIncome != null) Lime else TextMuted) }
             },
             dismissButton = {
-                TextButton(onClick = { showIncomeDialog = false }) { Text("Anuluj") }
+                TextButton(onClick = { showIncomeDialog = false }) { Text(tr("Anuluj", "Cancel")) }
             },
         )
     }
@@ -114,26 +117,26 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
             .padding(horizontal = 20.dp)
             .padding(top = 16.dp, bottom = 24.dp),
     ) {
-        SectionLabel(text = "Twój plan")
+        SectionLabel(text = tr("Twój plan", "Your plan"))
         SurfaceCard(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
             Column(modifier = Modifier.padding(14.dp)) {
                 if (snapshot != null && snapshot.hasIncomePlan) {
-                    PlanRow(label = "Szacowane zarobki", value = snapshot.estimatedIncomeMinor.toPln())
-                    PlanRow(label = "Odłożysz na cele", value = "${snapshot.totalGoalContribMinor.toPln()}/mies.")
+                    PlanRow(label = tr("Szacowane zarobki", "Estimated income"), value = snapshot.estimatedIncomeMinor.toPln())
+                    PlanRow(label = tr("Odłożysz na cele", "Going to goals"), value = tr("${snapshot.totalGoalContribMinor.toPln()}/mies.", "${snapshot.totalGoalContribMinor.toPln()}/month"))
                     PlanRow(
-                        label = "Do wydania",
-                        value = "${snapshot.dailyBudgetForRestOfMonthMinor.toPln()}/dzień",
+                        label = tr("Do wydania", "To spend"),
+                        value = tr("${snapshot.dailyBudgetForRestOfMonthMinor.toPln()}/dzień", "${snapshot.dailyBudgetForRestOfMonthMinor.toPln()}/day"),
                         valueColor = Lime,
                     )
                 } else {
                     Text(
-                        text = "Wpisz szacowane zarobki, żeby zobaczyć ile możesz wydawać dziennie po odłożeniu na cele.",
+                        text = tr("Wpisz szacowane zarobki, żeby zobaczyć ile możesz wydawać dziennie po odłożeniu na cele.", "Enter your estimated income to see how much you can spend a day after saving for your goals."),
                         color = TextMuted,
                         fontSize = 12.sp,
                     )
                 }
                 Pill(
-                    text = if (snapshot?.hasIncomePlan == true) "Edytuj zarobki" else "Ustaw zarobki",
+                    text = if (snapshot?.hasIncomePlan == true) tr("Edytuj zarobki", "Edit income") else tr("Ustaw zarobki", "Set income"),
                     accent = Lime,
                     filled = true,
                     modifier = Modifier
@@ -146,12 +149,12 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
             }
         }
 
-        SectionLabel(text = "${currentFullMonthYear()} · plan miesięczny", modifier = Modifier.padding(top = 20.dp))
+        SectionLabel(text = tr("${currentFullMonthYear()} · plan miesięczny", "${currentFullMonthYear()} · monthly plan"), modifier = Modifier.padding(top = 20.dp))
 
         Row(modifier = Modifier.padding(top = 4.dp), verticalAlignment = Alignment.Bottom) {
             AmountText(minor = snapshot?.monthLeftMinor ?: 0L, fontSize = 34.sp)
             Text(
-                text = "  wolne",
+                text = tr("  wolne", "  free"),
                 color = TextMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(bottom = 4.dp),
@@ -164,8 +167,11 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
         val overUsed = usedPct > 90
 
         Text(
-            text = "Wykorzystano $usedPct% z ${(snapshot?.monthBudgetMinor ?: 0L).toPln()} · " +
-                "zostały ${uiState.daysLeftInMonth} dni.",
+            text = tr(
+                "Wykorzystano $usedPct% z ${(snapshot?.monthBudgetMinor ?: 0L).toPln()} · " +
+                    if (uiState.daysLeftInMonth == 1) "został 1 dzień." else "zostało ${days(uiState.daysLeftInMonth)}.",
+                "$usedPct% of ${(snapshot?.monthBudgetMinor ?: 0L).toPln()} used · ${days(uiState.daysLeftInMonth)} left.",
+            ),
             color = TextMuted,
             fontSize = 12.sp,
             modifier = Modifier.padding(top = 6.dp),
@@ -183,19 +189,19 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             StatChip(
-                label = "W limicie",
+                label = tr("W limicie", "Within limit"),
                 value = "${uiState.safeCategoryCount}/${uiState.categories.count { it.monthlyBudgetMinor > 0 }}",
                 color = Lime,
                 modifier = Modifier.weight(1f),
             )
             StatChip(
-                label = "Przekroczone",
+                label = tr("Przekroczone", "Over limit"),
                 value = "${uiState.overCategoryCount}",
                 color = Coral,
                 modifier = Modifier.weight(1f),
             )
             StatChip(
-                label = "Dzienny luz",
+                label = tr("Dzienny luz", "Daily room"),
                 value = (snapshot?.dailyBudgetForRestOfMonthMinor ?: 0L).toPln(),
                 color = Cyan,
                 modifier = Modifier.weight(1f),
@@ -223,10 +229,14 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                     .border(1.dp, Lime.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
                     .padding(12.dp),
             ) {
-                SectionLabel(text = "Zachęta", color = Lime)
+                SectionLabel(text = tr("Zachęta", "Nudge"), color = Lime)
                 Text(
-                    text = "Zejdź z ${suggestion.label} o ${suggestion.cutMinor.toPln()}, a domkniesz miesiąc na plusie — " +
-                        "to szybciej o ${suggestion.weeksSaved} tyg. w „${mainGoal.label}”.",
+                    text = tr(
+                        "Zejdź z ${suggestion.label} o ${suggestion.cutMinor.toPln()}, a domkniesz miesiąc na plusie — " +
+                            "to szybciej o ${suggestion.weeksSaved} tyg. w „${mainGoal.label}”.",
+                        "Cut ${suggestion.label} by ${suggestion.cutMinor.toPln()} and you will end the month in the black. " +
+                            "“${mainGoal.label}” comes ${weeks(suggestion.weeksSaved)} sooner.",
+                    ),
                     color = TextPrimary,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(top = 6.dp),
@@ -239,7 +249,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Pill(
-                text = "Odłóż resztę → cel",
+                text = tr("Odłóż resztę → cel", "Put the rest → goal"),
                 accent = Cyan,
                 filled = true,
                 modifier = Modifier.clickable(enabled = mainGoal != null && (snapshot?.monthLeftMinor ?: 0L) > 0) {
@@ -252,7 +262,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 },
             )
             Pill(
-                text = "Puls ${snapshot?.score ?: 0}/100 · 🔥 ${snapshot?.streakDays ?: 0} dni",
+                text = tr("Puls ${snapshot?.score ?: 0}/100 · 🔥 ${days(snapshot?.streakDays ?: 0)}", "Pulse ${snapshot?.score ?: 0}/100 · 🔥 ${days(snapshot?.streakDays ?: 0)}"),
                 accent = TextMuted,
             )
         }
@@ -263,7 +273,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 .clickable(onClick = onOpenComparisons),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Pill(text = "⇄ Porównania", accent = Cyan)
+            Pill(text = tr("⇄ Porównania", "⇄ Comparisons"), accent = Cyan)
         }
     }
 }
@@ -323,6 +333,6 @@ private fun String.toColorTone(): ColorTone =
     ColorTone.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ColorTone.Muted
 
 private fun currentFullMonthYear(now: Long = System.currentTimeMillis()): String {
-    val fmt = SimpleDateFormat("LLLL yyyy", Locale("pl", "PL"))
+    val fmt = SimpleDateFormat("LLLL yyyy", AppLanguage.locale)
     return fmt.format(Date(now)).replaceFirstChar { it.uppercase() }
 }

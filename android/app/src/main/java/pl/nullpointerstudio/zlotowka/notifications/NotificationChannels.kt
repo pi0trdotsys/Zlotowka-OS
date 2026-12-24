@@ -11,6 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import pl.nullpointerstudio.zlotowka.R
 import pl.nullpointerstudio.zlotowka.domain.Milestone
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.MainActivity
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
 
@@ -47,37 +48,37 @@ object NotificationChannels {
 
         val daily = NotificationChannel(
             CHANNEL_DAILY,
-            context.getString(R.string.notif_channel_daily_name),
+            tr("Podsumowanie dnia", "Daily summary"),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = context.getString(R.string.notif_channel_daily_desc)
+            description = tr("Krótkie podsumowanie wydatków na koniec dnia", "A short summary of the day's spending in the evening")
             setSound(soundUri, attrs)
         }
 
         val weekly = NotificationChannel(
             CHANNEL_WEEKLY,
-            context.getString(R.string.notif_channel_weekly_name),
+            tr("Raport tygodniowy", "Weekly report"),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = context.getString(R.string.notif_channel_weekly_desc)
+            description = tr("Cotygodniowy raport wydatków z sugestiami", "A weekly spending report with suggestions")
             setSound(soundUri, attrs)
         }
 
         val milestone = NotificationChannel(
             CHANNEL_MILESTONE,
-            context.getString(R.string.notif_channel_milestone_name),
+            tr("Kamienie milowe i odznaki", "Milestones and badges"),
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = context.getString(R.string.notif_channel_milestone_desc)
+            description = tr("Odblokowania nagród i odznak motywacyjnych", "Unlocked rewards and badges")
             setSound(soundUri, attrs)
         }
 
         val motivation = NotificationChannel(
             CHANNEL_MOTIVATION,
-            context.getString(R.string.notif_channel_motivation_name),
+            tr("Motywacyjne wskazówki", "Motivational tips"),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = context.getString(R.string.notif_channel_motivation_desc)
+            description = tr("Krótkie zachęty do oszczędzania w ciągu dnia", "Short nudges to save during the day")
             setSound(soundUri, attrs)
         }
 
@@ -102,8 +103,8 @@ object NotificationChannels {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_DAILY)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Testowe powiadomienie")
-            .setContentText("Tak będą wyglądać Twoje powiadomienia 🔔")
+            .setContentTitle(tr("Testowe powiadomienie", "Test notification"))
+            .setContentText(tr("Tak będą wyglądać Twoje powiadomienia 🔔", "This is how your notifications will look 🔔"))
             .setAutoCancel(true)
             .setContentIntent(contentIntent(context, Destinations.DASHBOARD, NOTIF_ID_TEST))
             .build()
@@ -116,7 +117,7 @@ object NotificationChannels {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_MILESTONE)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("Odznaka odblokowana! 🏅")
+            .setContentTitle(tr("Odznaka odblokowana! 🏅", "Badge unlocked! 🏅"))
             .setContentText("${milestone.reward} — $goalLabel")
             .setAutoCancel(true)
             .setContentIntent(

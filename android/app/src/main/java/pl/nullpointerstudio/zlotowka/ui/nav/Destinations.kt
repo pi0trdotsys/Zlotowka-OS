@@ -1,5 +1,7 @@
 package pl.nullpointerstudio.zlotowka.ui.nav
 
+import pl.nullpointerstudio.zlotowka.domain.tr
+
 /** Jedno źródło prawdy dla tras nawigacji — używane przez ekrany, widget (deep link) i powiadomienia. */
 object Destinations {
     const val DASHBOARD = "dashboard"
@@ -27,10 +29,11 @@ object Destinations {
 
 data class BottomNavItem(val route: String, val label: String, val icon: String)
 
-val BOTTOM_NAV_ITEMS = listOf(
-    BottomNavItem(Destinations.DASHBOARD, "Pulpit", "◎"),
-    BottomNavItem(Destinations.ADD_EXPENSE, "Dodaj", "＋"),
-    BottomNavItem(Destinations.CATEGORIES, "Kategorie", "▤"),
-    BottomNavItem(Destinations.BUDGET, "Budżet", "◈"),
-    BottomNavItem(Destinations.GOALS, "Cele", "◆"),
+val BOTTOM_NAV_ITEMS: List<BottomNavItem>
+    get() = listOf(
+    BottomNavItem(Destinations.DASHBOARD, tr("Pulpit", "Home"), "◎"),
+    BottomNavItem(Destinations.ADD_EXPENSE, tr("Dodaj", "Add"), "＋"),
+    BottomNavItem(Destinations.CATEGORIES, tr("Kategorie", "Categories"), "▤"),
+    BottomNavItem(Destinations.BUDGET, tr("Budżet", "Budget"), "◈"),
+    BottomNavItem(Destinations.GOALS, tr("Cele", "Goals"), "◆"),
 )
