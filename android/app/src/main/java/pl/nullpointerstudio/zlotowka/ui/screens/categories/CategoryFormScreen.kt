@@ -60,6 +60,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
+import pl.nullpointerstudio.zlotowka.domain.minorToInput
+import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -124,7 +126,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
             label = existing.label
             emoji = existing.emoji
             tone = existing.colorToken.toColorTone()
-            budgetText = minorToAmountText(existing.monthlyBudgetMinor)
+            budgetText = if (existing.monthlyBudgetMinor > 0) minorToInput(existing.monthlyBudgetMinor) else ""
             isImpulse = existing.isImpulse
             kind = existing.kind
             initialized = true
@@ -313,7 +315,7 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
                 modifier = Modifier.padding(top = 28.dp),
                 onClick = {
                     if (label.isNotBlank()) {
-                        val budgetMinor = if (kind == CategoryKind.EXPENSE) parseAmountToMinor(budgetText) else 0L
+                        val budgetMinor = if (kind == CategoryKind.EXPENSE) parsePlnToMinor(budgetText) ?: 0L else 0L
                         val savedLabel = label.trim()
                         val savedEmoji = emoji
                         val savedTone = tone
@@ -421,19 +423,3 @@ fun CategoryFormScreen(categoryId: String? = null, onDone: () -> Unit) {
 
 private fun String.toColorTone(): ColorTone =
     ColorTone.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ColorTone.Muted
-
-/** Parsuje wpisany tekst kwoty ("34,90" lub "34.90") na grosze. Nieprawidłowy wpis => 0. */
-private fun parseAmountToMinor(input: String): Long {
-    val normalized = input.trim().replace(',', '.')
-    if (normalized.isEmpty()) return 0L
-    val value = normalized.toDoubleOrNull() ?: return 0L
-    return Math.round(value * 100)
-}
-
-/** Odwrotność [parseAmountToMinor] — do prefillowania pola przy edycji istniejącej kategorii. */
-private fun minorToAmountText(minor: Long): String {
-    if (minor <= 0) return ""
-    val whole = minor / 100
-    val frac = minor % 100
-    return "$whole,${frac.toString().padStart(2, '0')}"
-}

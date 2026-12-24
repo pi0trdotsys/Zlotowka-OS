@@ -50,6 +50,8 @@ import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
 import pl.nullpointerstudio.zlotowka.data.PaymentMethod
+import pl.nullpointerstudio.zlotowka.domain.minorToInput
+import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.domain.repeatedExpenseAlert
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
@@ -127,11 +129,10 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
     // Gdy edytujemy istniejący wpis, uzupełniamy formularz po jego wczytaniu (dane ładują się async).
     LaunchedEffect(existingTransaction?.id) {
         val tx = existingTransaction ?: return@LaunchedEffect
-        amountText = minorToInputText(tx.amountMinor)
+        amountText = minorToInput(tx.amountMinor)
         selectedCategoryId = tx.categoryId
-        // Aplikacja rozróżnia dziś tylko Kartę/Gotówkę; starsze wpisy (BLIK/Przelew) mapujemy na Kartę,
-        // żeby zawsze jeden z dwóch widocznych chipów był podświetlony.
-        selectedMethod = if (tx.method == PaymentMethod.CASH) PaymentMethod.CASH else PaymentMethod.CARD
+        // Starsze wpisy mogą mieć BLIK/Przelew: podświetlamy wtedy Kartę, ale zapis edycji nie zmienia metody.
+        selectedMethod = tx.method
         note = tx.note ?: ""
         isIncome = tx.amountMinor > 0
         val zoned = Instant.ofEpochMilli(tx.timestamp).atZone(ZoneId.systemDefault())
@@ -154,7 +155,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
         return
     }
 
-    val amountMinorAbs = parseAmountToMinor(amountText)
+    val amountMinorAbs = parsePlnToMinor(amountText) ?: 0L
     val signedAmountMinor = if (isIncome) amountMinorAbs else -amountMinorAbs
     val alert = if (!isIncome) selectedCategoryId?.let { repeatedExpenseAlert(uiState.transactions, it) } else null
     val selectedCategory = uiState.categories.firstOrNull { it.id == selectedCategoryId }
@@ -308,7 +309,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
             modifier = Modifier.padding(top = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            PaymentMethodChip("Karta", selectedMethod == PaymentMethod.CARD) { selectedMethod = PaymentMethod.CARD }
+            PaymentMethodChip("Karta", selectedMethod != PaymentMethod.CASH) { selectedMethod = PaymentMethod.CARD }
             PaymentMethodChip("Gotówka", selectedMethod == PaymentMethod.CASH) { selectedMethod = PaymentMethod.CASH }
         }
 
@@ -323,7 +324,7 @@ fun AddExpenseScreen(transactionId: String? = null, onDone: () -> Unit) {
                     .padding(12.dp),
             ) {
                 Text(
-                    text = "Uwaga: to ${alert.occurrencesThisWeek}. wydatek w kategorii „${selectedCategory.label}” " +
+                    text = "Uwaga: to ${alert.occurrencesThisWeek + if (isEditMode) 0 else 1}. wydatek w kategorii „${selectedCategory.label}” " +
                         "w tym tygodniu. Ograniczenie zostawiłoby ci ok. ${alert.potentialSavingsMinor.toPln()}.",
                     color = Coral,
                     fontSize = 12.sp,
@@ -425,20 +426,6 @@ private fun DangerPillButton(text: String, modifier: Modifier = Modifier, onClic
     }
 }
 
-/** Parsuje wpisany tekst kwoty ("34,90" lub "34.90") na grosze. Nieprawidłowy wpis => 0. */
-private fun parseAmountToMinor(input: String): Long {
-    val normalized = input.trim().replace(',', '.')
-    if (normalized.isEmpty()) return 0L
-    val value = normalized.toDoubleOrNull() ?: return 0L
-    return Math.round(value * 100)
-}
-
-/** Formatuje kwotę (grosze, wartość bezwzględna) do tekstu edytowalnego w polu "Kwota", np. "34,90". */
-private fun minorToInputText(minor: Long): String {
-    val value = kotlin.math.abs(minor) / 100.0
-    return String.format(Locale.US, "%.2f", value).replace('.', ',')
-}
-
 /** "Dziś" dla bieżącej daty, w przeciwnym razie dd.MM.yyyy — spójnie z formatDeadline w GoalDetailScreen. */
 private fun formatSelectedDate(date: LocalDate): String {
     if (date == LocalDate.now()) return "Dziś"
@@ -453,8 +440,8 @@ private fun buildTimestamp(date: LocalDate, time: LocalTime): Long =
 private object PastOrPresentSelectableDates : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
         val pickedDate = Instant.ofEpochMilli(utcTimeMillis).atZone(ZoneOffset.UTC).toLocalDate()
-        return !pickedDate.isAfter(LocalDate.now(ZoneOffset.UTC))
+        return !pickedDate.isAfter(LocalDate.now())
     }
 
-    override fun isSelectableYear(year: Int): Boolean = year <= LocalDate.now(ZoneOffset.UTC).year
+    override fun isSelectableYear(year: Int): Boolean = year <= LocalDate.now().year
 }
