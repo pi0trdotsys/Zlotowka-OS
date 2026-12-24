@@ -23,20 +23,20 @@ W repozytorium jest natywna aplikacja na Androida w [`android/`](android) i, w [
 
 ## Zrzuty ekranu
 
-| ![Pulpit: ile zostało do końca miesiąca, Puls oszczędzania i ostatnie wpisy](docs/screenshots/02-dashboard.png) | ![Nowy wydatek: kwota, kategoria, opis i sposób płatności](docs/screenshots/03-add-expense.png) | ![Budżet: limity kategorii i podpowiedź, na czym oszczędzić](docs/screenshots/05-budget.png) | ![Cele: cel główny, nagrody i co zmniejszyć, żeby dojść do niego szybciej](docs/screenshots/06-goals.png) |
+| ![Pulpit: ile zostało do końca miesiąca i ile to jest na dzień, Puls oszczędzania oraz wpływy i wydatki z ostatnich 7 dni](docs/screenshots/02-dashboard.png) | ![Nowy wydatek: przełącznik między wydatkiem a dochodem, kwota, data, kategoria, opis oraz karta albo gotówka](docs/screenshots/03-add-expense.png) | ![Budżet: plan miesiąca, ile zostało w każdej kategorii i podpowiedź, na czym oszczędzić](docs/screenshots/05-budget.png) | ![Cele: cel główny, nagrody i co zmniejszyć, żeby dojść do niego szybciej](docs/screenshots/06-goals.png) |
 |:---:|:---:|:---:|:---:|
 | Pulpit | Nowy wydatek | Budżet | Cele |
 
 <details>
 <summary>Więcej ekranów</summary>
 
-| ![Ekran startowy z Grosikiem, maskotką w kształcie monety](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia powiadomień](docs/screenshots/09-settings.png) |
+| ![Ekran startowy: Grosik, maskotka w kształcie monety, nazwa aplikacji, zdanie o historii złotego i logo NullPointer Studio](docs/screenshots/01-splash.png) | ![Kategorie z limitami miesięcznymi](docs/screenshots/04-categories.png) | ![Szczegóły celu: prognoza i historia wpłat](docs/screenshots/07-goal-detail.png) | ![Porównanie tego tygodnia z poprzednim](docs/screenshots/08-comparisons.png) | ![Ustawienia: powiadomienia i aktualizacje](docs/screenshots/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Kategorie | Szczegóły celu | Porównania | Ustawienia |
 
 </details>
 
-*Zrzuty z wersji 1.0 na przykładowych danych. Nowsze wersje wyglądają trochę inaczej: pulpit pokazuje wpływy i wydatki na jednym wykresie, a wpis ma datę i przełącznik między wydatkiem a dochodem.*
+*Zrzuty z telefonu z Androidem 17. Budżet jest zmyślony.*
 
 ## Funkcje
 
