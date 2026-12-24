@@ -9,6 +9,7 @@ do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trd
 - Ciekawostka na ekranie startowym nie myli już banknotu 20 zł: jest na nim Bolesław I Chrobry.
 - Aplikacja otwiera się bez mignięcia: Grosik czeka na środku ekranu i jednym skokiem wraca na swoje miejsce.
 - Na ekranie startowym i w Ustawieniach, w części „O aplikacji”, jest logo NullPointer Studio.
+- Trzy inne ciekawostki też są poprawione, na przykład ta o pierwszych polskich pieniądzach papierowych: są z 1794 roku.
 
 ## 1.4.0
 
