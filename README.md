@@ -1,125 +1,148 @@
 <div align="center">
 
-# ZŁOTÓWKA OS (Zlotowka-OS)
+<img src="docs/icon.svg" width="96" alt="">
 
-**Future-minimalist PLN budget app - web mockup and native Android · Futurystyczno-minimalistyczny budżet w PLN - makieta web i natywna aplikacja na Androida**
+# Złotówka OS
+
+**Android budget app in Polish złoty: shows how much you can spend today after setting money aside for your goals.**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
-[![License](https://img.shields.io/github/license/pi0trdotsys/Zlotowka-OS?style=flat-square&labelColor=14161A)](LICENSE)
 [![CI](https://github.com/pi0trdotsys/Zlotowka-OS/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Zlotowka-OS/actions/workflows/ci.yml)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1-C8F751?style=flat-square&logo=kotlin&logoColor=14161A&labelColor=14161A)](android)
-[![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202024.12-6FE3E1?style=flat-square&logo=jetpackcompose&logoColor=14161A&labelColor=14161A)](android)
-[![Room](https://img.shields.io/badge/Room-2.6-F2704E?style=flat-square&labelColor=14161A)](android)
-[![Glance](https://img.shields.io/badge/Glance-widget-B48CF2?style=flat-square&labelColor=14161A)](android)
-[![min SDK](https://img.shields.io/badge/minSdk-26-F0B34A?style=flat-square&labelColor=14161A)](android)
+[![Release](https://img.shields.io/github/v/release/pi0trdotsys/Zlotowka-OS)](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white)
+[![License](https://img.shields.io/github/license/pi0trdotsys/Zlotowka-OS)](LICENSE)
+
+[**Download**](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest) · [Changelog (in Polish)](CHANGELOG.md) · [Report a problem](https://github.com/pi0trdotsys/Zlotowka-OS/issues)
 
 </div>
 
-```
-> system.boot()
-  ██ background   graphite night      #14161A
-  ██ accent       neon lime           #C8F751
-  ██ savings      cyan                #6FE3E1
-  ██ overspend    coral               #F2704E
-  ▸ typography    Space Grotesk / JetBrains Mono (tabular)
-  ▸ currency      PLN · grosze as Long, never Double
-  ▸ signature     NullPointer Studio
-```
+Złotówka OS tracks income and expenses and is made for everyday life in Poland: Żabka, a city transport ticket, payday on the 10th. You enter what you earn and what you want to put aside, and the app splits the rest into days. Every expense is an entry in the ledger, and every saved złoty raises your Saving Pulse. The interface is in Polish.
 
-**ZŁOTÓWKA OS** is an income and expense tracker designed for everyday life in Poland - BLIK, Żabka, a ZTM ticket, payday on the 10th. The budget is treated like a control panel: every expense is a ledger entry, every saved złoty is a point of the Saving Pulse.
-
-The repository has two layers:
-
-| Layer | Path | What it is |
-|---|---|---|
-| 🎨 Mockup | [`src/`](src) | Visual reference in TypeScript/React (Lovable) - design system, 6 screens, widget |
-| 🤖 App | [`android/`](android) | A full native **Kotlin + Jetpack Compose** app, built 1:1 from the mockup |
+The repository holds the native Android app in [`android/`](android) and, in [`src/`](src), the web mockup it was built from.
 
 ## Screenshots
 
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/screenshots/01-splash.png" width="220"/><br/><sub><b>Splash</b> · Grosik</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/02-dashboard.png" width="220"/><br/><sub><b>Dashboard</b> · Saving Pulse</sub></td>
-<td align="center" width="33%"><img src="docs/screenshots/03-add-expense.png" width="220"/><br/><sub><b>Add</b> · 3 taps</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/04-categories.png" width="220"/><br/><sub><b>Categories</b> · limits</sub></td>
-<td align="center"><img src="docs/screenshots/05-budget.png" width="220"/><br/><sub><b>Budget</b> · monthly plan</sub></td>
-<td align="center"><img src="docs/screenshots/06-goals.png" width="220"/><br/><sub><b>Goals</b> · micro-rewards</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/07-goal-detail.png" width="220"/><br/><sub><b>Goal details</b> · forecast</sub></td>
-<td align="center"><img src="docs/screenshots/08-comparisons.png" width="220"/><br/><sub><b>Comparisons</b> · week/month</sub></td>
-<td align="center"><img src="docs/screenshots/09-settings.png" width="220"/><br/><sub><b>Settings</b> · NullPointer Studio</sub></td>
-</tr>
-</table>
+| ![Dashboard: money left until the end of the month, the Saving Pulse and the latest entries](docs/screenshots/02-dashboard.png) | ![New expense: amount, category, note and payment method](docs/screenshots/03-add-expense.png) | ![Budget: limits of the categories and a suggestion where to save](docs/screenshots/05-budget.png) | ![Goals: the main goal, rewards and what to cut to get there sooner](docs/screenshots/06-goals.png) |
+|:---:|:---:|:---:|:---:|
+| Dashboard | New expense | Budget | Goals |
+
+<details>
+<summary>More screens</summary>
+
+| ![Start screen with Grosik, the coin mascot](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings of notifications](docs/screenshots/09-settings.png) |
+|:---:|:---:|:---:|:---:|:---:|
+| Start | Categories | Goal details | Comparisons | Settings |
+
+</details>
+
+*Taken in version 1.0 with sample data. Newer versions look a little different: the dashboard shows income and expenses on one chart, and an entry has a date and a switch between expense and income.*
 
 ## Features
 
-- 💸 **Adding expenses** in 3 taps - amount → category → payment method
-- 📊 **Categories and a monthly budget** with limit bars and an overspend signal
-- 🎯 **Savings goals** - 25/50/75/100% micro-rewards, date forecast from your real saving pace
-- ✂️ **Cut suggestions** - "cut Entertainment by 60 zł → goal closer by 2 weeks"
-- 🔥 **Saving Pulse (0–100)** + streaks of days without impulse spending + badges
-- ⇄ **Extended comparisons** - week/week, month/month, "most expensive day of the week"
-- 🔔 **Notifications** with a custom generated sound - daily summary, weekly report, badges
-- 📱 **Home-screen widget** (Glance) - 4×2 day bar and 2×2 pulse with quick BLIK
-- 🪙 **Grosik** - a coin mascot whose mood reacts to your saving
-- ⬇️ **In-app updates** - the app tells you about a new version, lists every change and installs it
-- 🌌 Splash screen with trivia about the złoty and the studio signature
-
-## Tech stack
-
-```
-Kotlin 2.1 · Jetpack Compose (BOM 2024.12) · Material 3
-Room 2.6 (grosze as Long)       ·  Navigation-Compose
-Glance 1.1 (widget)             ·  WorkManager (notifications + widget refresh)
-DataStore Preferences           ·  Coroutines / Flow
-core-splashscreen               ·  Space Grotesk + JetBrains Mono (tabular figures)
-```
-
-**Architecture** (`android/app/src/main/java/pl/nullpointerstudio/zlotowka/`):
-
-```
-data/            Room entities, DAOs, repository, settings (DataStore)
-domain/          pure logic: PLN, Saving Pulse, goals, comparisons
-ui/              Compose — theme, components, navigation, screens, splash, mascot
-notifications/   channels, workers (day/week/badges), reschedule after reboot
-widget/          Glance AppWidget + quick BLIK
-```
-
-The mockup in `src/` uses React, TanStack Start / Router, Tailwind CSS and TypeScript.
+- **Daily limit.** Enter your estimated monthly income; the app takes off what goes to your goals and divides the rest by the days left in the month.
+- **Expenses and income.** Amount, category, date, and card or cash. Entries can be backdated, edited, deleted and filtered.
+- **Categories with limits.** Each has its own emoji, colour and monthly limit, and a bar shows how much of it is used or exceeded. Income has separate categories.
+- **Savings goals.** A deadline, a monthly amount, quick top-ups, rewards at 25, 50, 75 and 100%, and a forecast from the deposits you really make.
+- **Suggestions what to cut.** For example "Entertainment −60 zł a month, 2 weeks sooner". One tap lowers the limit of that category and adds the difference to the goal.
+- **Saving Pulse, 0–100.** One score for keeping limits, saving and days without impulse spending, with badges for a streak. Grosik, the coin mascot, changes its mood with it.
+- **Comparisons.** Week to week, month to month, category by category, and your most expensive day of the week.
+- **Notifications with their own sound.** A daily summary, a weekly report, a tip in the morning, unlocked rewards, and a reminder in the evening if you have not entered anything.
+- **Home-screen widget in four sizes.** What is left for today, the Pulse, a 7-day chart, and an expense of 10, 20 or 50 zł added without opening the app.
+- **Updates from inside the app.** With the full list of changes, including those of skipped versions.
 
 ## Getting started
 
-Download a ready build (debug, for sideloading) from **[Releases](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)**:
+### Install
+
+1. On a phone with Android 8 or newer, download the APK from the [latest release](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest) and open it. The first time, Android asks you to allow installing it. From a computer: `adb install zlotowka-os-<version>-debug.apk`.
+2. The app starts empty, with default categories. On the **Budżet** (Budget) screen tap **Ustaw zarobki** (Set income) and enter your estimated monthly income.
+3. On the **Cele** (Goals) screen add what you are saving for and how much a month. The dashboard now shows how much is left for today.
+
+The files in the releases are debug builds, meant for installing outside the Play Store.
+
+### Update
+
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the settings.
+
+Versions older than 1.4.0 cannot do this yet. Install the newest APK over them once; the entries stay.
+
+### Build from source
+
+You need JDK 21 and the Android SDK (platform 36).
 
 ```bash
-adb install zlotowka-os-<version>.apk
-```
-
-From 1.4.0 on, later versions install from inside the app (it offers them by itself; you can also check in Settings). This is the only thing the app uses the internet for.
-
-Build locally:
-
-```bash
-cd android
+git clone https://github.com/pi0trdotsys/Zlotowka-OS.git
+cd Zlotowka-OS/android
 ./gradlew assembleDebug
-# or open the android/ folder in Android Studio
 ```
+
+The APK is written to `android/app/build/outputs/apk/debug/`. You can also open the `android/` folder in Android Studio.
+
+## How it counts
+
+- **Limit for today.** Estimated income, minus the monthly amounts for goals, minus what you have already spent this month, divided by the days that are left.
+- **Saving Pulse.** 40% is keeping the limits of categories, 30% is the part of your income you have not spent, and 30% is the streak of days without an expense in a category marked as impulsive (full marks after 30 days).
+- **Badges** come after 3, 7, 14 and 30 such days: Pierwszy Grosz, Oszczędny, Twarda Waluta and Żelazny Budżet.
+- **Forecast of a goal** uses your average deposits from the last two months, not the amount you planned.
+- **Amounts** are kept in grosze as whole numbers, so nothing is lost in rounding.
+
+## Design
+
+The budget is treated like a control panel: dark background, one strong colour for each meaning and figures of equal width.
+
+| Colour | Value | Used for |
+|---|---|---|
+| Graphite night | `#14161A` | Background |
+| Neon lime | `#C8F751` | Accent, income, everything within the limit |
+| Cyan | `#6FE3E1` | Savings |
+| Coral | `#F2704E` | Exceeded limits and expenses |
+
+Text is set in Space Grotesk and amounts in JetBrains Mono. The start screen shows Grosik with a fact about the złoty and is signed by NullPointer Studio.
+
+## Privacy
+
+- No account, no ads and no analytics.
+- Entries, goals and the budget stay in a database on the phone. Android's own backup may include them.
+- The app uses the internet only for updates: when you open it, it asks GitHub about new versions, and it downloads one when you agree. It sends nothing from your budget; like every website, GitHub sees your IP address.
+
+## Tech stack
+
+- **App:** Kotlin, Jetpack Compose with Material 3, Navigation Compose, Coroutines and Flow.
+- **Data:** Room for entries and goals, DataStore for settings.
+- **Background and home screen:** WorkManager for notifications and the widget, Glance for the widget itself.
+- **Web mockup:** TypeScript, React, TanStack Start and Router, Tailwind CSS.
+
+## Development
+
+The same checks run in CI:
+
+```bash
+cd android && ./gradlew testDebugUnitTest assembleDebug   # app
+bun install && bun run lint && bun run build              # mockup, in the main folder
+```
+
+`bun run dev` starts the mockup in a browser. It also has a page with the specification the app was built from (`/dokumentacja`, in Polish).
+
+| Path | What is inside |
+|---|---|
+| `android/app/src/main/java/pl/nullpointerstudio/zlotowka/data/` | Room entities and queries, repository, settings |
+| `…/domain/` | Calculations without Android: amounts, Pulse, goals, comparisons |
+| `…/ui/` | Theme, components, navigation, screens, start screen, mascot |
+| `…/notifications/` | Channels and scheduled notifications, restored after a restart |
+| `…/widget/` | Home-screen widget and the quick expense |
+| `…/update/` | Updates from inside the app |
+| `src/` | Web mockup: six screens, widget and design tokens |
 
 ## Project status
 
-Active
+Active. Known limits:
+
+- The interface is only in Polish and amounts are only in złoty.
+- There is no export or import of data.
+- The **Dźwięk powiadomień** (Notification sound) switch in the settings does not change anything yet. Turn the sound off in the notification settings of Android.
+- A quick expense from the widget is saved as food paid by card; you can change it in the app.
 
 ## License
 
-MIT - see [LICENSE](LICENSE)
-
----
-
-<div align="center">
-<sub><b>NULLPOINTER STUDIO</b></sub>
-</div>
+[MIT](LICENSE). The fonts Space Grotesk and JetBrains Mono are under the SIL Open Font License 1.1.
