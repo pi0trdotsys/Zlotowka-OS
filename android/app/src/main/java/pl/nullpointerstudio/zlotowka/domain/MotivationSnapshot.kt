@@ -4,7 +4,6 @@ import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.GoalEntity
 import pl.nullpointerstudio.zlotowka.data.TransactionEntity
 import kotlin.math.max
-import kotlin.math.roundToLong
 
 /**
  * Jedno miejsce prawdy o stanie motywacyjnym — używane przez Pulpit, widget na ekranie
@@ -69,7 +68,10 @@ fun buildMotivationSnapshot(
 
     val monthLeft = max(0L, monthBudget - monthTotals.expenseMinor)
     val daysLeftInMonth = max(1, monthTotals.daysInMonth - monthTotals.dayOfMonth + 1)
-    val dailyBudgetRest = (monthLeft.toDouble() / daysLeftInMonth).roundToLong()
+    // Dzienny limit liczymy od stanu z rana (bez dzisiejszych wydatków), bo dzisiejsze odejmujemy
+    // osobno w dailyLeftMinor — inaczej każda złotówka wydana dziś liczyłaby się dwa razy.
+    val leftThisMorning = max(0L, monthBudget - (monthTotals.expenseMinor - spentToday))
+    val dailyBudgetRest = leftThisMorning / daysLeftInMonth
 
     return MotivationSnapshot(
         score = score,

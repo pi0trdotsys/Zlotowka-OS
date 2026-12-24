@@ -57,7 +57,8 @@ fun unlockedBadges(streakDays: Int): List<Badge> = STREAK_BADGES.filter { streak
 
 /**
  * Seria (streak): liczba kolejnych dni (licząc wstecz od dziś) bez wydatku
- * w kategorii oznaczonej jako "impulsowa". Przerywa się w dniu z takim wydatkiem.
+ * w kategorii oznaczonej jako "impulsowa". Przerywa się w dniu z takim wydatkiem i nie sięga
+ * przed pierwszy wpis — nowy użytkownik nie dostaje na start serii 90 dni i kompletu odznak.
  */
 fun computeStreakDays(
     transactions: List<TransactionEntity>,
@@ -66,6 +67,7 @@ fun computeStreakDays(
     maxLookbackDays: Int = 90,
 ): Int {
     if (impulseCategoryIds.isEmpty()) return 0
+    val firstDay = transactions.minOfOrNull { it.timestamp }?.let(::dayKey) ?: return 0
     val impulseDays = transactions
         .asSequence()
         .filter { it.amountMinor < 0 && it.categoryId in impulseCategoryIds }
@@ -77,7 +79,7 @@ fun computeStreakDays(
     cal.timeInMillis = now
     repeat(maxLookbackDays) {
         val key = dayKey(cal.timeInMillis)
-        if (key in impulseDays) return streak
+        if (key in impulseDays || key < firstDay) return streak
         streak++
         cal.add(Calendar.DAY_OF_YEAR, -1)
     }
