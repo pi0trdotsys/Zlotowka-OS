@@ -3,6 +3,11 @@
 Aplikacja pokazuje te opisy przed aktualizacją, dlatego są pisane zwykłym językiem. Przy wydaniu sekcja z numerem wersji trafia
 do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trdotsys/Zlotowka-OS/releases).
 
+## 1.5.0
+
+- Aplikacja otwiera się bez mignięcia: Grosik czeka na środku ekranu i jednym skokiem wraca na swoje miejsce.
+- Na ekranie startowym i w Ustawieniach, w części „O aplikacji”, jest logo NullPointer Studio.
+
 ## 1.4.0
 
 ### Aktualizacje w aplikacji

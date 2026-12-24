@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Zlotowka.Splash" parent="Base.Theme.Zlotowka.Splash">
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_branding</item>
+        <!-- Maskotka także przy otwarciu z widgetu i z powiadomienia. -->
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+</resources>
