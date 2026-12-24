@@ -5,7 +5,13 @@ import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import androidx.glance.appwidget.updateAll
+import pl.nullpointerstudio.zlotowka.widget.BudgetWidget
 import pl.nullpointerstudio.zlotowka.data.AppDatabase
 import pl.nullpointerstudio.zlotowka.data.BudgetRepository
 import pl.nullpointerstudio.zlotowka.data.SettingsRepository
@@ -34,7 +40,19 @@ class ZlotowkaApp : Application() {
         applicationScope.launch {
             repository.seedIfNeeded()
         }
+        refreshWidgetOnChanges()
         NotificationScheduler.scheduleAll(this)
+    }
+
+    /** Każdy zapis w aplikacji od razu widać na widgecie; samo cykliczne odświeżanie spóźnia się do 30 minut. */
+    @OptIn(FlowPreview::class)
+    private fun refreshWidgetOnChanges() {
+        applicationScope.launch {
+            combine(repository.motivationSnapshot, repository.transactions) { snapshot, txs -> snapshot to txs }
+                .distinctUntilChanged()
+                .debounce(500)
+                .collect { runCatching { BudgetWidget().updateAll(this@ZlotowkaApp) } }
+        }
     }
 
     companion object {

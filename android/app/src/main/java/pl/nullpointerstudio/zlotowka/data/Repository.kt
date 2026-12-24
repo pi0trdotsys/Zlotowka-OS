@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.buildMotivationSnapshot
@@ -33,8 +35,8 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
     val contributions: Flow<List<ContributionEntity>> = db.contributionDao().observeAll()
 
     val motivationSnapshot: Flow<MotivationSnapshot> =
-        combine(categories, transactions, goals, settingsRepository.budgetPlan) { cats, txs, gls, plan ->
-            buildMotivationSnapshot(cats, txs, gls, plan.estimatedIncomeMinor)
+        combine(categories, transactions, goals, settingsRepository.budgetPlan, contributions) { cats, txs, gls, plan, contribs ->
+            buildMotivationSnapshot(cats, txs, gls, plan.estimatedIncomeMinor, contributions = contribs)
         }
 
     /** Zapisuje szacowane miesięczne zarobki użyte do liczenia dziennego budżetu (patrz ekran Budżet). */
@@ -238,6 +240,16 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
         val updated = goal.copy(savedMinor = goal.savedMinor + applied)
         db.goalDao().update(updated)
         unlockMilestones(updated)
+    }
+
+    private val remainderLock = Mutex()
+
+    /**
+     * „Odłóż resztę”: przelewa na cel cały wolny budżet miesiąca. Kwotę liczymy tutaj, a nie na
+     * ekranie, żeby podwójne stuknięcie nie odłożyło tych samych pieniędzy drugi raz.
+     */
+    suspend fun setAsideRemainder(goalId: String): List<Milestone> = remainderLock.withLock {
+        addContribution(goalId, motivationSnapshot.first().monthLeftMinor, ContributionSource.REMAINDER)
     }
 
     private suspend fun unlockMilestones(goal: GoalEntity): List<Milestone> {

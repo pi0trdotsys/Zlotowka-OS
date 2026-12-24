@@ -104,4 +104,16 @@ class ComparisonsTest {
         assertEquals("Pn", priciest?.dayLabel)
         assertEquals(20_000L, priciest?.averageMinor)
     }
+
+    @Test fun `Monday morning report covers the whole past week`() {
+        val txs = listOf(
+            tx("2026-12-07T10:00", -10_000), tx("2026-12-13T23:59", -5_000),
+            tx("2026-12-14T00:00", -20_000), tx("2026-12-20T23:59", -4_000),
+            tx("2026-12-21T08:00", -99_900), // dziś — nie należy jeszcze do raportu
+        )
+        val c = lastSevenDaysComparison(txs, at("2026-12-21T09:00"))
+        assertEquals(24_000L, c.currentExpenseMinor)
+        assertEquals(15_000L, c.previousExpenseMinor)
+        assertFalse(c.improved)
+    }
 }

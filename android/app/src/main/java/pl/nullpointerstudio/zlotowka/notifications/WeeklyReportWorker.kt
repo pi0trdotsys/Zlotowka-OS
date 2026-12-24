@@ -9,9 +9,10 @@ import kotlinx.coroutines.flow.first
 import pl.nullpointerstudio.zlotowka.R
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.domain.currentMonthExpenseByCategory
+import pl.nullpointerstudio.zlotowka.domain.lastSevenDaysComparison
+import pl.nullpointerstudio.zlotowka.domain.mainGoalOf
 import pl.nullpointerstudio.zlotowka.domain.suggestionsForGoal
 import pl.nullpointerstudio.zlotowka.domain.toPln
-import pl.nullpointerstudio.zlotowka.domain.weekOverWeek
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
 import kotlin.math.abs
 
@@ -31,15 +32,15 @@ class WeeklyReportWorker(context: Context, params: WorkerParameters) : Coroutine
         val transactions = app.repository.transactions.first()
         val goals = app.repository.goals.first()
 
-        val comparison = weekOverWeek(transactions)
+        val comparison = lastSevenDaysComparison(transactions)
         val deltaText = abs(comparison.deltaExpenseMinor).toPln()
-        val weekLine = if (comparison.improved) {
-            "− wydałeś o $deltaText mniej niż tydzień temu 🎉"
-        } else {
-            "+ o $deltaText więcej niż tydzień temu"
+        val weekLine = when {
+            comparison.deltaExpenseMinor < 0 -> "− wydałeś o $deltaText mniej niż tydzień wcześniej 🎉"
+            comparison.deltaExpenseMinor > 0 -> "+ o $deltaText więcej niż tydzień wcześniej"
+            else -> "Wydatki takie same jak tydzień wcześniej: ${comparison.currentExpenseMinor.toPln()}"
         }
 
-        val topGoal = goals.minByOrNull { it.priority }
+        val topGoal = mainGoalOf(goals)
         val suggestion = topGoal?.let { goal ->
             suggestionsForGoal(goal, categories, currentMonthExpenseByCategory(transactions), limit = 1).firstOrNull()
         }

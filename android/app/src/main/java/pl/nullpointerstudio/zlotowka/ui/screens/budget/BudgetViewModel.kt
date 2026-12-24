@@ -10,7 +10,6 @@ import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.data.BudgetRepository
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
-import pl.nullpointerstudio.zlotowka.data.ContributionSource
 import pl.nullpointerstudio.zlotowka.data.GoalEntity
 import pl.nullpointerstudio.zlotowka.domain.CutSuggestion
 import pl.nullpointerstudio.zlotowka.domain.Milestone
@@ -72,10 +71,9 @@ class BudgetViewModel(private val repository: BudgetRepository) : ViewModel() {
     )
 
     /** Odkłada resztę wolnego budżetu na cel główny; zwraca ewentualne nowo odblokowane kamienie milowe. */
-    fun setAsideRemainder(goalId: String, amountMinor: Long, onUnlocked: (List<Milestone>) -> Unit) {
-        if (amountMinor <= 0L) return
+    fun setAsideRemainder(goalId: String, onUnlocked: (List<Milestone>) -> Unit) {
         viewModelScope.launch {
-            val unlocked = repository.addContribution(goalId, amountMinor, ContributionSource.MANUAL)
+            val unlocked = repository.setAsideRemainder(goalId)
             onUnlocked(unlocked)
         }
     }

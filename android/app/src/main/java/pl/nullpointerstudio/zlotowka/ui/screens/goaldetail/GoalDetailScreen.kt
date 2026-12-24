@@ -117,24 +117,23 @@ fun GoalDetailScreen(goalId: String, onBack: () -> Unit, onEdit: (String) -> Uni
 
             val forecast = uiState.forecast
             if (forecast != null) {
-                val faster = forecast.drift > 0
                 SurfaceCard(modifier = Modifier.fillMaxWidth().padding(top = 16.dp)) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         SectionLabel(text = "Prognoza ukończenia")
                         Text(text = forecast.eta, color = TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(top = 6.dp))
                         Text(
-                            text = "Realne tempo ${forecast.rateMinor.toPln()}/mies. · plan ${goal.monthlyContribMinor.toPln()} (${uiState.declaredEta})",
+                            text = "Realne tempo ${if (forecast.rateMinor < 0) "−" else ""}${forecast.rateMinor.toPln()}/mies. · plan ${goal.monthlyContribMinor.toPln()} (${uiState.declaredEta})",
                             color = TextMuted,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(top = 4.dp),
                         )
                         Text(
-                            text = if (faster) {
-                                "Wpłacasz o ${forecast.drift.toPln()} więcej niż zakładałeś — prognoza przyspiesza."
-                            } else {
-                                "Wpłacasz o ${abs(forecast.drift).toPln()} mniej niż plan — prognoza się cofa."
+                            text = when {
+                                forecast.drift > 0 -> "Wpłacasz o ${forecast.drift.toPln()} więcej niż zakładałeś — prognoza przyspiesza."
+                                forecast.drift < 0 -> "Wpłacasz o ${abs(forecast.drift).toPln()} mniej niż plan — prognoza się cofa."
+                                else -> "Wpłacasz dokładnie według planu."
                             },
-                            color = if (faster) Lime else Coral,
+                            color = if (forecast.drift >= 0) Lime else Coral,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(top = 8.dp),
                         )
@@ -240,6 +239,7 @@ private fun sourceLabel(source: ContributionSource): String = when (source) {
     ContributionSource.ROUNDUP -> "Zaokrąglenie"
     ContributionSource.CHALLENGE -> "Wyzwanie"
     ContributionSource.CUT -> "Cięcie"
+    ContributionSource.REMAINDER -> "Reszta budżetu"
 }
 
 private fun formatContributionDate(epochMillis: Long): String =

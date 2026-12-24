@@ -6,7 +6,8 @@ import java.util.UUID
 
 enum class PaymentMethod { BLIK, CARD, CASH, TRANSFER }
 
-enum class ContributionSource { MANUAL, AUTO, ROUNDUP, CHALLENGE, CUT }
+/** REMAINDER = „Odłóż resztę” z ekranu Budżet: pieniądze ponad plan celu, więc zmniejszają wolny budżet miesiąca. */
+enum class ContributionSource { MANUAL, AUTO, ROUNDUP, CHALLENGE, CUT, REMAINDER }
 
 /** Kategorie wydatków i dochodów to osobne listy — sposoby zarabiania różnią się od sposobów wydawania. */
 enum class CategoryKind { EXPENSE, INCOME }

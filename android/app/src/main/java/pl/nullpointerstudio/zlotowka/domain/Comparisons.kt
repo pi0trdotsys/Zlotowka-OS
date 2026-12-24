@@ -78,6 +78,24 @@ fun weekOverWeek(transactions: List<TransactionEntity>, now: Long = System.curre
     )
 }
 
+/**
+ * Ostatnie 7 pełnych dni (bez dzisiejszego) kontra 7 dni przed nimi — do raportu tygodnia. Raport
+ * przychodzi domyślnie w poniedziałek rano, więc [weekOverWeek] porównywałby kilka godzin z całym tygodniem.
+ */
+fun lastSevenDaysComparison(transactions: List<TransactionEntity>, now: Long = System.currentTimeMillis()): PeriodComparison {
+    val end = startOfDay(calendarAt(now)).timeInMillis
+    val start = plusDays(end, -7)
+    val prevStart = plusDays(end, -14)
+    return PeriodComparison(
+        currentLabel = "Ostatnie 7 dni",
+        previousLabel = "Poprzednie 7 dni",
+        currentExpenseMinor = sumExpense(transactions, start, end),
+        previousExpenseMinor = sumExpense(transactions, prevStart, start),
+        currentIncomeMinor = sumIncome(transactions, start, end),
+        previousIncomeMinor = sumIncome(transactions, prevStart, start),
+    )
+}
+
 fun monthOverMonth(transactions: List<TransactionEntity>, now: Long = System.currentTimeMillis()): PeriodComparison {
     val curStart = startOfMonth(now)
     val curCal = calendarAt(curStart)

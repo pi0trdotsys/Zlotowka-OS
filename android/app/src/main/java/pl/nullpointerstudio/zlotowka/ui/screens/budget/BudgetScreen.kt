@@ -244,8 +244,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 filled = true,
                 modifier = Modifier.clickable(enabled = mainGoal != null && (snapshot?.monthLeftMinor ?: 0L) > 0) {
                     val goal = mainGoal ?: return@clickable
-                    val amount = snapshot?.monthLeftMinor ?: return@clickable
-                    viewModel.setAsideRemainder(goal.id, amount) { unlocked ->
+                    viewModel.setAsideRemainder(goal.id) { unlocked ->
                         unlocked.forEach { milestone ->
                             NotificationChannels.notifyMilestoneUnlocked(context, goal.label, milestone)
                         }

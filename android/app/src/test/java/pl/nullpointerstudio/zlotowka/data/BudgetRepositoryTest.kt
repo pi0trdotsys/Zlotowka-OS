@@ -125,4 +125,13 @@ class BudgetRepositoryTest {
         assertEquals(-1_000L, tx.amountMinor)
         assertEquals(FALLBACK_CATEGORY_ID, tx.categoryId)
     }
+
+    @Test fun `setting the remainder aside twice does not count the same money twice`() = runBlocking {
+        val id = newGoal(target = 10_000_000)
+        repo.setEstimatedIncome(100_000)
+        repo.addTransaction("czynsz", "mieszkanie", -30_000, PaymentMethod.CARD)
+        List(3) { async(Dispatchers.Default) { repo.setAsideRemainder(id) } }.awaitAll()
+        assertEquals(60_000L, goal(id).savedMinor) // 1000 − 100 planu celu − 300 wydane
+        assertEquals(0L, repo.motivationSnapshot.first().monthLeftMinor)
+    }
 }

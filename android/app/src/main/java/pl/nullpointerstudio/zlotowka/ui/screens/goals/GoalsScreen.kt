@@ -125,7 +125,7 @@ fun GoalsScreen(onOpenGoal: (String) -> Unit, onAddGoal: () -> Unit) {
             }
             AmountText(minor = mainGoal.savedMinor, fontSize = 32.sp, color = Lime, modifier = Modifier.padding(top = 6.dp))
             Text(
-                text = "z ${mainGoal.targetMinor.toPln()} · brakuje ${(mainGoal.targetMinor - mainGoal.savedMinor).toPln()}",
+                text = "z ${mainGoal.targetMinor.toPln()} · brakuje ${(mainGoal.targetMinor - mainGoal.savedMinor).coerceAtLeast(0L).toPln()}",
                 color = TextMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 4.dp),
