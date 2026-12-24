@@ -36,19 +36,24 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.text.SimpleDateFormat
+import java.util.Date
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.PaymentMethod
 import pl.nullpointerstudio.zlotowka.data.TransactionEntity
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.DayFlow
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.TransactionFilter
-import pl.nullpointerstudio.zlotowka.domain.flowScales
 import pl.nullpointerstudio.zlotowka.domain.dailyBudgetText
+import pl.nullpointerstudio.zlotowka.domain.days
+import pl.nullpointerstudio.zlotowka.domain.flowScales
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.domain.toPlnShort
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.domain.weekFlowTotals
 import pl.nullpointerstudio.zlotowka.ui.components.AmountText
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
@@ -64,7 +69,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.Lime
 import pl.nullpointerstudio.zlotowka.ui.theme.Surface2
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
-import java.util.Calendar
 
 @Composable
 fun DashboardScreen(onNavigate: (String) -> Unit, onOpenTransaction: (String) -> Unit) {
@@ -88,9 +92,9 @@ fun DashboardScreen(onNavigate: (String) -> Unit, onOpenTransaction: (String) ->
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SectionLabel(text = "Zostało do końca ${currentMonthGenitive()}")
+            SectionLabel(text = tr("Zostało do końca ${currentMonthGenitive()}", "Left until the end of ${currentMonthGenitive()}"))
             IconButton(onClick = { onNavigate(Destinations.SETTINGS) }) {
-                Icon(Icons.Filled.Settings, contentDescription = "Ustawienia", tint = TextMuted)
+                Icon(Icons.Filled.Settings, contentDescription = tr("Ustawienia", "Settings"), tint = TextMuted)
             }
         }
 
@@ -127,7 +131,7 @@ fun DashboardScreen(onNavigate: (String) -> Unit, onOpenTransaction: (String) ->
         Column(modifier = Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (uiState.filteredTransactions.isEmpty()) {
                 Text(
-                    text = "Brak transakcji do pokazania.",
+                    text = tr("Brak transakcji do pokazania.", "No transactions to show."),
                     color = TextMuted,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -153,17 +157,17 @@ private fun FilterChips(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         FilterChip(
-            label = "Wszystko",
+            label = tr("Wszystko", "All"),
             isSelected = selected == TransactionFilter.ALL,
             onClick = { onSelect(TransactionFilter.ALL) },
         )
         FilterChip(
-            label = "Wydatki",
+            label = tr("Wydatki", "Expenses"),
             isSelected = selected == TransactionFilter.EXPENSE,
             onClick = { onSelect(TransactionFilter.EXPENSE) },
         )
         FilterChip(
-            label = "Dochody",
+            label = tr("Dochody", "Income"),
             isSelected = selected == TransactionFilter.INCOME,
             onClick = { onSelect(TransactionFilter.INCOME) },
         )
@@ -195,7 +199,7 @@ private fun PulseCard(snapshot: MotivationSnapshot, modifier: Modifier = Modifie
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        SectionLabel(text = "Puls oszczędzania")
+                        SectionLabel(text = tr("Puls oszczędzania", "Savings Pulse"))
                         Text("${snapshot.score}/100", color = Lime, fontSize = 13.sp)
                     }
                     ProgressBar(
@@ -204,9 +208,9 @@ private fun PulseCard(snapshot: MotivationSnapshot, modifier: Modifier = Modifie
                     )
                     val badge = snapshot.nextBadge
                     val streakText = if (badge != null) {
-                        "🔥 ${snapshot.streakDays} dni bez wydatku impulsowego. Jeszcze ${badge.second} i odblokujesz odznakę „${badge.first.name}”."
+                        tr("🔥 ${days(snapshot.streakDays)} bez wydatku impulsowego. Jeszcze ${badge.second} i odblokujesz odznakę „${badge.first.name}”.", "🔥 ${days(snapshot.streakDays)} without an impulse buy. ${badge.second} more to unlock the “${badge.first.name}” badge.")
                     } else {
-                        "🔥 ${snapshot.streakDays} dni bez wydatku impulsowego. Wszystkie odznaki odblokowane!"
+                        tr("🔥 ${days(snapshot.streakDays)} bez wydatku impulsowego. Wszystkie odznaki odblokowane!", "🔥 ${days(snapshot.streakDays)} without an impulse buy. All badges unlocked!")
                     }
                     Text(
                         text = streakText,
@@ -241,7 +245,7 @@ private fun FlowHistogram(weeklyFlow: List<DayFlow>, modifier: Modifier = Modifi
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SectionLabel(text = "Przepływ")
+                SectionLabel(text = tr("Przepływ", "Cash flow"))
                 Text(
                     text = buildAnnotatedString {
                         withStyle(SpanStyle(color = Lime)) { append("+${totals.incomeMinor.toPlnShort()}") }
@@ -257,10 +261,10 @@ private fun FlowHistogram(weeklyFlow: List<DayFlow>, modifier: Modifier = Modifi
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                LegendDot(color = Lime, label = "wpływy")
-                LegendDot(color = Coral, label = "wydatki")
+                LegendDot(color = Lime, label = tr("wpływy", "income"))
+                LegendDot(color = Coral, label = tr("wydatki", "expenses"))
                 Text(
-                    text = "ostatnie 7 dni",
+                    text = tr("ostatnie 7 dni", "this week"),
                     color = TextMuted,
                     fontSize = 9.sp,
                     modifier = Modifier.weight(1f),
@@ -353,19 +357,19 @@ private fun FlowHistogram(weeklyFlow: List<DayFlow>, modifier: Modifier = Modifi
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 FlowStatChip(
-                    label = "Bilans tygodnia",
+                    label = tr("Bilans tygodnia", "Week balance"),
                     valueMinor = totals.balanceMinor,
                     modifier = Modifier.weight(1f),
                 )
                 FlowStatChip(
-                    label = "Dziś",
+                    label = tr("Dziś", "Today"),
                     valueMinor = today.incomeMinor - today.expenseMinor,
                     modifier = Modifier.weight(1f),
                 )
             }
 
             Text(
-                text = "Skale góra/dół są niezależne — dzień wypłaty nie spłaszcza wydatków.",
+                text = tr("Skale góra/dół są niezależne — dzień wypłaty nie spłaszcza wydatków.", "The top and bottom scales are independent, so payday does not flatten the expenses."),
                 color = TextMuted,
                 fontSize = 9.sp,
                 lineHeight = 12.sp,
@@ -434,18 +438,11 @@ private fun RecentTransactionRow(tx: TransactionEntity, category: CategoryEntity
 
 private fun methodLabel(method: PaymentMethod): String = when (method) {
     PaymentMethod.BLIK -> "BLIK"
-    PaymentMethod.CARD -> "Karta"
-    PaymentMethod.CASH -> "Gotówka"
-    PaymentMethod.TRANSFER -> "Przelew"
+    PaymentMethod.CARD -> tr("Karta", "Card")
+    PaymentMethod.CASH -> tr("Gotówka", "Cash")
+    PaymentMethod.TRANSFER -> tr("Przelew", "Transfer")
 }
 
-private val POLISH_MONTH_GENITIVE = listOf(
-    "stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
-    "lipca", "sierpnia", "września", "października", "listopada", "grudnia",
-)
-
-private fun currentMonthGenitive(now: Long = System.currentTimeMillis()): String {
-    val cal = Calendar.getInstance()
-    cal.timeInMillis = now
-    return POLISH_MONTH_GENITIVE[cal.get(Calendar.MONTH)]
-}
+/** „grudnia” albo „December”. */
+private fun currentMonthGenitive(now: Long = System.currentTimeMillis()): String =
+    SimpleDateFormat("MMMM", AppLanguage.locale).format(Date(now))

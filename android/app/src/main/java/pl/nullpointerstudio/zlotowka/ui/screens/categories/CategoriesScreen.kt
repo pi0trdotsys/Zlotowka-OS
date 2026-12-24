@@ -24,27 +24,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.text.SimpleDateFormat
+import java.util.Date
+import kotlin.math.min
+import kotlin.math.roundToInt
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.toPln
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.ProgressBar
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
 import pl.nullpointerstudio.zlotowka.ui.components.SurfaceCard
-import pl.nullpointerstudio.zlotowka.ui.theme.Coral
 import pl.nullpointerstudio.zlotowka.ui.theme.ColorTone
+import pl.nullpointerstudio.zlotowka.ui.theme.Coral
 import pl.nullpointerstudio.zlotowka.ui.theme.Lime
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
 import pl.nullpointerstudio.zlotowka.ui.theme.toColor
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
-import kotlin.math.min
-import kotlin.math.roundToInt
 
 @Composable
 fun CategoriesScreen(onAddCategory: () -> Unit, onEditCategory: (String) -> Unit) {
@@ -74,7 +75,7 @@ fun CategoriesScreen(onAddCategory: () -> Unit, onEditCategory: (String) -> Unit
         ) {
             Column {
                 SectionLabel(
-                    text = if (showIncome) "${currentFullMonthYear()} · wpłynęło" else "${currentFullMonthYear()} · wydano",
+                    text = if (showIncome) tr("${currentFullMonthYear()} · wpłynęło", "${currentFullMonthYear()} · received") else tr("${currentFullMonthYear()} · wydano", "${currentFullMonthYear()} · spent"),
                 )
                 Text(
                     text = if (showIncome) uiState.totalReceivedMinor.toPln() else uiState.totalSpentMinor.toPln(),
@@ -85,7 +86,7 @@ fun CategoriesScreen(onAddCategory: () -> Unit, onEditCategory: (String) -> Unit
                 )
             }
             Pill(
-                text = "+ Dodaj kategorię",
+                text = tr("+ Dodaj kategorię", "+ Add category"),
                 accent = Lime,
                 filled = true,
                 modifier = Modifier
@@ -99,13 +100,13 @@ fun CategoriesScreen(onAddCategory: () -> Unit, onEditCategory: (String) -> Unit
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Pill(
-                text = "Wydatki",
+                text = tr("Wydatki", "Expenses"),
                 accent = Coral,
                 filled = !showIncome,
                 modifier = Modifier.clickable { showIncome = false },
             )
             Pill(
-                text = "Dochody",
+                text = tr("Dochody", "Income"),
                 accent = Lime,
                 filled = showIncome,
                 modifier = Modifier.clickable { showIncome = true },
@@ -118,7 +119,7 @@ fun CategoriesScreen(onAddCategory: () -> Unit, onEditCategory: (String) -> Unit
         ) {
             if (categoriesForKind.isEmpty()) {
                 Text(
-                    text = if (showIncome) "Brak kategorii dochodów — dodaj pierwszą." else "Brak kategorii wydatków — dodaj pierwszą.",
+                    text = if (showIncome) tr("Brak kategorii dochodów — dodaj pierwszą.", "No income categories yet. Add the first one.") else tr("Brak kategorii wydatków — dodaj pierwszą.", "No expense categories yet. Add the first one."),
                     color = TextMuted,
                     fontSize = 12.sp,
                     modifier = Modifier.padding(vertical = 8.dp),
@@ -221,6 +222,6 @@ private fun String.toColorTone(): ColorTone =
     ColorTone.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ColorTone.Muted
 
 private fun currentFullMonthYear(now: Long = System.currentTimeMillis()): String {
-    val fmt = SimpleDateFormat("LLLL yyyy", Locale("pl", "PL"))
+    val fmt = SimpleDateFormat("LLLL yyyy", AppLanguage.locale)
     return fmt.format(Date(now)).replaceFirstChar { it.uppercase() }
 }

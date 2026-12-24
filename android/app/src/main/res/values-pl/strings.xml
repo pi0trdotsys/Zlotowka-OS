@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_label">Złotówka — Pasek dnia</string>
+    <string name="widget_preview_left">DZIŚ ZOSTAŁO</string>
+    <string name="widget_preview_amount">42,10 zł</string>
+</resources>

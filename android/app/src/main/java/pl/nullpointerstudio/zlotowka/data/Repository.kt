@@ -1,19 +1,20 @@
 package pl.nullpointerstudio.zlotowka.data
 
 import androidx.room.withTransaction
+import java.util.UUID
+import kotlin.math.max
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.buildMotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.currentMonthExpenseByCategory
 import pl.nullpointerstudio.zlotowka.domain.goalPct
 import pl.nullpointerstudio.zlotowka.domain.milestonesFor
-import java.util.UUID
-import kotlin.math.max
 
 /** Kategorie "kosza" — wybrane kategorie usuwa się bezpiecznie, przypisując ich transakcje tutaj. */
 const val FALLBACK_CATEGORY_ID = "inne"
@@ -30,7 +31,9 @@ fun fallbackCategoryFor(kind: CategoryKind): String = when (kind) {
 class BudgetRepository(private val db: AppDatabase, private val settingsRepository: SettingsRepository) {
 
     val transactions: Flow<List<TransactionEntity>> = db.transactionDao().observeAll()
+        .combine(AppLanguage.polish) { all, _ -> all.map(DefaultNames::transaction) }
     val categories: Flow<List<CategoryEntity>> = db.categoryDao().observeAll()
+        .combine(AppLanguage.polish) { all, _ -> all.map(DefaultNames::category) }
     val goals: Flow<List<GoalEntity>> = db.goalDao().observeAll()
     val contributions: Flow<List<ContributionEntity>> = db.contributionDao().observeAll()
 
@@ -100,7 +103,7 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
         val category = expense.firstOrNull { it.id == QUICK_CATEGORY_ID }
             ?: expense.firstOrNull { it.id == FALLBACK_CATEGORY_ID }
             ?: expense.firstOrNull()
-        addTransaction("Szybki wydatek", category?.id ?: FALLBACK_CATEGORY_ID, -amountMinor, PaymentMethod.CARD)
+        addTransaction(DefaultNames.quickExpense, category?.id ?: FALLBACK_CATEGORY_ID, -amountMinor, PaymentMethod.CARD)
     }
 
     suspend fun updateTransaction(transaction: TransactionEntity) {
@@ -260,7 +263,7 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
         for (e in existing) {
             if (e.unlockedAt == null && pct >= e.pct) {
                 db.milestoneDao().update(e.copy(unlockedAt = now))
-                newlyUnlocked += Milestone(e.pct, e.reward, unlocked = true, unlockedAt = now)
+                newlyUnlocked += Milestone(e.pct, DefaultNames.reward(e.reward), unlocked = true, unlockedAt = now)
             }
         }
         return newlyUnlocked

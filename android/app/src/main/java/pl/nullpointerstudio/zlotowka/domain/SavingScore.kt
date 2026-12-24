@@ -1,10 +1,11 @@
 package pl.nullpointerstudio.zlotowka.domain
 
-import pl.nullpointerstudio.zlotowka.data.CategoryEntity
-import pl.nullpointerstudio.zlotowka.data.TransactionEntity
 import java.util.Calendar
+import java.util.Currency
 import kotlin.math.min
 import kotlin.math.roundToInt
+import pl.nullpointerstudio.zlotowka.data.CategoryEntity
+import pl.nullpointerstudio.zlotowka.data.TransactionEntity
 
 /**
  * Puls oszczędzania (0..100), liczony na podstawie:
@@ -40,12 +41,13 @@ fun savingScore(inputs: SavingScoreInputs): Int {
 
 data class Badge(val days: Int, val name: String)
 
-val STREAK_BADGES = listOf(
-    Badge(3, "Pierwszy Grosz"),
-    Badge(7, "Oszczędny"),
-    Badge(14, "Twarda Waluta"),
-    Badge(30, "Żelazny Budżet"),
-)
+val STREAK_BADGES: List<Badge>
+    get() = listOf(
+        Badge(3, tr("Pierwszy Grosz", "First Penny")),
+        Badge(7, tr("Oszczędny", "Thrifty")),
+        Badge(14, tr("Twarda Waluta", "Hard Currency")),
+        Badge(30, tr("Żelazny Budżet", "Iron Budget")),
+    )
 
 /** Najbliższa nieodblokowana odznaka i ile dni do niej brakuje; null = wszystkie odblokowane. */
 fun nextBadge(streakDays: Int): Pair<Badge, Int>? {

@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.first
 import pl.nullpointerstudio.zlotowka.R
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.domain.hasLoggedToday
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
 
 /**
@@ -30,8 +31,8 @@ class LoggingReminderWorker(context: Context, params: WorkerParameters) : Corout
             return Result.success()
         }
 
-        val title = "Nie zapomnij zalogować dzisiejszych wydatków"
-        val body = "Nie zalogowałeś dziś jeszcze żadnego wydatku ani dochodu. Dodaj go, zanim zapomnisz 📝"
+        val title = tr("Nie zapomnij zalogować dzisiejszych wydatków", "Don't forget to log today's expenses")
+        val body = tr("Nie zalogowałeś dziś jeszcze żadnego wydatku ani dochodu. Dodaj go, zanim zapomnisz 📝", "You have not logged any expense or income today. Add it before you forget 📝")
 
         val notification = NotificationCompat.Builder(applicationContext, NotificationChannels.CHANNEL_DAILY)
             .setSmallIcon(R.drawable.ic_notification)

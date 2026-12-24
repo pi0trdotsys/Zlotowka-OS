@@ -17,20 +17,20 @@
 
 </div>
 
-Złotówka OS tracks income and expenses and is made for everyday life in Poland: Żabka, a city transport ticket, payday on the 10th. You enter what you earn and what you want to put aside, and the app splits the rest into days. Every expense is an entry in the ledger, and every saved złoty raises your Saving Pulse. The interface is in Polish.
+Złotówka OS tracks income and expenses and is made for everyday life in Poland: Żabka, a city transport ticket, payday on the 10th. You enter what you earn and what you want to put aside, and the app splits the rest into days. Every expense is an entry in the ledger, and every saved złoty raises your Saving Pulse. The app is in English and Polish.
 
 The repository holds the native Android app in [`android/`](android) and, in [`src/`](src), the web mockup it was built from.
 
 ## Screenshots
 
-| ![Dashboard: money left until the end of the month, how much that is a day, the Saving Pulse, and income and expenses of the last 7 days](docs/screenshots/02-dashboard.png) | ![New expense: a switch between expense and income, amount, date, category, note, and card or cash](docs/screenshots/03-add-expense.png) | ![Budget: the plan for the month, what is left in each category and a suggestion where to save](docs/screenshots/05-budget.png) | ![Goals: the main goal, rewards and what to cut to get there sooner](docs/screenshots/06-goals.png) |
+| ![Dashboard: money left until the end of the month, how much that is a day, the Saving Pulse, and income and expenses of the last 7 days](docs/screenshots/en/02-dashboard.png) | ![New expense: a switch between expense and income, amount, date, category, note, and card or cash](docs/screenshots/en/03-add-expense.png) | ![Budget: the plan for the month, what is left in each category and a suggestion where to save](docs/screenshots/en/05-budget.png) | ![Goals: the main goal, rewards and what to cut to get there sooner](docs/screenshots/en/06-goals.png) |
 |:---:|:---:|:---:|:---:|
 | Dashboard | New expense | Budget | Goals |
 
 <details>
 <summary>More screens</summary>
 
-| ![Start screen: Grosik, the coin mascot, the name of the app, a sentence about the history of the złoty and the NullPointer Studio logo](docs/screenshots/01-splash.png) | ![Categories with monthly limits](docs/screenshots/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/08-comparisons.png) | ![Settings: notifications and updates](docs/screenshots/09-settings.png) |
+| ![Start screen: Grosik, the coin mascot, the name of the app, a sentence about the history of the złoty and the NullPointer Studio logo](docs/screenshots/en/01-splash.png) | ![Categories with monthly limits](docs/screenshots/en/04-categories.png) | ![Goal details: forecast and history of deposits](docs/screenshots/en/07-goal-detail.png) | ![Comparison of this week with the previous one](docs/screenshots/en/08-comparisons.png) | ![Settings: notifications and updates](docs/screenshots/en/09-settings.png) |
 |:---:|:---:|:---:|:---:|:---:|
 | Start | Categories | Goal details | Comparisons | Settings |
 
@@ -49,6 +49,7 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 - **Comparisons.** Week to week, month to month, category by category, and your most expensive day of the week.
 - **Notifications with their own sound.** A daily summary, a weekly report, a tip in the morning, unlocked rewards, and a reminder in the evening if you have not entered anything.
 - **Home-screen widget in four sizes.** What is left for today, the Pulse, a 7-day chart, and an expense of 10, 20 or 50 zł added without opening the app.
+- **English and Polish.** The app follows the language of the phone, or the one you choose in the settings.
 - **Updates from inside the app.** With the full list of changes, including those of skipped versions.
 
 ## Getting started
@@ -56,14 +57,14 @@ The repository holds the native Android app in [`android/`](android) and, in [`s
 ### Install
 
 1. On a phone with Android 8 or newer, download the APK from the [latest release](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest) and open it. The first time, Android asks you to allow installing it. From a computer: `adb install zlotowka-os-<version>-debug.apk`.
-2. The app starts empty, with default categories. On the **Budżet** (Budget) screen tap **Ustaw zarobki** (Set income) and enter your estimated monthly income.
-3. On the **Cele** (Goals) screen add what you are saving for and how much a month. The dashboard now shows how much is left for today.
+2. The app starts empty, with default categories. On the **Budget** screen tap **Set income** and enter your estimated monthly income.
+3. On the **Goals** screen add what you are saving for and how much a month. The dashboard now shows how much is left for today.
 
 The files in the releases are debug builds, meant for installing outside the Play Store.
 
 ### Update
 
-When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Zaktualizuj** (Update) and, if Android asks, confirm; your data stays. You can also check by hand in the settings.
+When you open the app, at most every 6 hours, it looks for a new version and shows what has changed since the one you have. Tap **Update** and, if Android asks, confirm; your data stays. You can also check by hand in the settings.
 
 Versions older than 1.4.0 cannot do this yet. Install the newest APK over them once; the entries stay.
 
@@ -122,7 +123,7 @@ cd android && ./gradlew testDebugUnitTest assembleDebug   # app
 bun install && bun run lint && bun run build              # mockup, in the main folder
 ```
 
-`bun run dev` starts the mockup in a browser. It also has a page with the specification the app was built from (`/dokumentacja`, in Polish).
+`bun run dev` starts the mockup in a browser. It also has a page with the specification the app was built from (`/dokumentacja`); the mockup is in Polish.
 
 | Path | What is inside |
 |---|---|
@@ -138,9 +139,9 @@ bun install && bun run lint && bun run build              # mockup, in the main 
 
 Active. Known limits:
 
-- The interface is only in Polish and amounts are only in złoty.
+- Amounts are only in złoty.
 - There is no export or import of data.
-- The **Dźwięk powiadomień** (Notification sound) switch in the settings does not change anything yet. Turn the sound off in the notification settings of Android.
+- The **Notification sound** switch in the settings does not change anything yet. Turn the sound off in the notification settings of Android.
 - A quick expense from the widget is saved as food paid by card; you can change it in the app.
 
 ## License

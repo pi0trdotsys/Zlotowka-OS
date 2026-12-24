@@ -48,12 +48,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
+import pl.nullpointerstudio.zlotowka.domain.AppLanguage
 import pl.nullpointerstudio.zlotowka.domain.minorToInput
 import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
+import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -62,10 +67,6 @@ import pl.nullpointerstudio.zlotowka.ui.theme.Lime
 import pl.nullpointerstudio.zlotowka.ui.theme.Surface
 import pl.nullpointerstudio.zlotowka.ui.theme.TextMuted
 import pl.nullpointerstudio.zlotowka.ui.theme.TextPrimary
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /** Domyślny termin nowego celu — 6 miesięcy od dziś. */
 private fun defaultDeadline(): Long {
@@ -109,7 +110,7 @@ private fun utcPickerMillisToLocalMillis(utcMillis: Long): Long {
 }
 
 private fun formatDeadline(epochMillis: Long): String =
-    SimpleDateFormat("dd.MM.yyyy", Locale("pl", "PL")).format(Date(epochMillis))
+    SimpleDateFormat(tr("dd.MM.yyyy", "d MMM yyyy"), AppLanguage.locale).format(Date(epochMillis))
 
 @Composable
 fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
@@ -155,7 +156,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
             TopAppBar(
                 title = {
                     Text(
-                        text = if (isEditing) "Edytuj cel" else "Nowy cel",
+                        text = if (isEditing) tr("Edytuj cel", "Edit goal") else tr("Nowy cel", "New goal"),
                         color = TextPrimary,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
@@ -163,7 +164,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Wstecz", tint = TextPrimary)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = tr("Wstecz", "Back"), tint = TextPrimary)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -182,14 +183,14 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .padding(top = 12.dp, bottom = 24.dp),
         ) {
-            SectionLabel(text = "Nazwa celu")
+            SectionLabel(text = tr("Nazwa celu", "Goal name"))
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp),
-                placeholder = { Text("np. Wyjazd w Bieszczady", color = TextMuted, fontSize = 13.sp) },
+                placeholder = { Text(tr("np. Wyjazd w Bieszczady", "e.g. A trip to the mountains"), color = TextMuted, fontSize = 13.sp) },
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Lime,
@@ -199,7 +200,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 ),
             )
 
-            SectionLabel(text = "Kwota docelowa", modifier = Modifier.padding(top = 20.dp))
+            SectionLabel(text = tr("Kwota docelowa", "Target amount"), modifier = Modifier.padding(top = 20.dp))
             OutlinedTextField(
                 value = targetText,
                 onValueChange = { input ->
@@ -221,7 +222,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 ),
             )
 
-            SectionLabel(text = "Termin", modifier = Modifier.padding(top = 20.dp))
+            SectionLabel(text = tr("Termin", "Deadline"), modifier = Modifier.padding(top = 20.dp))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -231,14 +232,14 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
             ) {
                 Text(text = formatDeadline(deadline), color = TextPrimary, fontSize = 14.sp)
                 Pill(
-                    text = "Wybierz",
+                    text = tr("Wybierz", "Choose"),
                     accent = Lime,
                     filled = true,
                     modifier = Modifier.clickable { showDatePicker = true },
                 )
             }
 
-            SectionLabel(text = "Miesięczna wpłata (opcjonalnie)", modifier = Modifier.padding(top = 20.dp))
+            SectionLabel(text = tr("Miesięczna wpłata (opcjonalnie)", "Monthly deposit (optional)"), modifier = Modifier.padding(top = 20.dp))
             OutlinedTextField(
                 value = monthlyContribText,
                 onValueChange = { input ->
@@ -249,7 +250,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                     .padding(top = 8.dp),
                 placeholder = { Text("0,00", fontSize = 18.sp, color = TextMuted) },
                 textStyle = TextStyle(fontSize = 18.sp, color = TextPrimary),
-                suffix = { Text("zł/mies.", color = TextMuted, fontSize = 12.sp) },
+                suffix = { Text(tr("zł/mies.", "zł/month"), color = TextMuted, fontSize = 12.sp) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 colors = OutlinedTextFieldDefaults.colors(
@@ -267,7 +268,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = "Ustaw jako cel główny", color = TextPrimary, fontSize = 13.sp)
+                Text(text = tr("Ustaw jako cel główny", "Make it the main goal"), color = TextPrimary, fontSize = 13.sp)
                 Switch(
                     checked = makeMain,
                     onCheckedChange = { makeMain = it },
@@ -276,7 +277,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
             }
 
             PrimaryPillButton(
-                text = if (isEditing) "Zapisz zmiany" else "Zapisz cel",
+                text = if (isEditing) tr("Zapisz zmiany", "Save changes") else tr("Zapisz cel", "Save goal"),
                 modifier = Modifier.padding(top = 24.dp),
                 onClick = {
                     if (!canSave) return@PrimaryPillButton
@@ -301,7 +302,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                         .fillMaxWidth()
                         .padding(top = 12.dp),
                 ) {
-                    Text(text = "Usuń cel", color = Coral, fontSize = 14.sp)
+                    Text(text = tr("Usuń cel", "Delete goal"), color = Coral, fontSize = 14.sp)
                 }
             }
         }
@@ -327,7 +328,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
             },
             dismissButton = {
                 TextButton(onClick = { showDatePicker = false }) {
-                    Text("Anuluj", color = TextMuted)
+                    Text(tr("Anuluj", "Cancel"), color = TextMuted)
                 }
             },
         ) {
@@ -338,8 +339,8 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("Usunąć cel?") },
-            text = { Text("Na pewno usunąć ten cel? Historia wpłat też zostanie usunięta.") },
+            title = { Text(tr("Usunąć cel?", "Delete the goal?")) },
+            text = { Text(tr("Na pewno usunąć ten cel? Historia wpłat też zostanie usunięta.", "Delete this goal? Its deposit history will be deleted too.")) },
             confirmButton = {
                 TextButton(onClick = {
                     showDeleteConfirm = false
@@ -348,12 +349,12 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                         onDone()
                     }
                 }) {
-                    Text("Usuń", color = Coral)
+                    Text(tr("Usuń", "Delete"), color = Coral)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) {
-                    Text("Anuluj")
+                    Text(tr("Anuluj", "Cancel"))
                 }
             },
         )
