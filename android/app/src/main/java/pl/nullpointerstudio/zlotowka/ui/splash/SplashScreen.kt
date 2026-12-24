@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,25 +12,34 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.findRootCoordinates
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.util.lerp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import pl.nullpointerstudio.zlotowka.R
 import pl.nullpointerstudio.zlotowka.domain.MascotMood
 import pl.nullpointerstudio.zlotowka.ui.mascot.Mascot
 import pl.nullpointerstudio.zlotowka.ui.theme.Background
@@ -58,8 +68,19 @@ private val PLN_FACTS = listOf(
     "Automatyczne odkładanie „zaraz po wypłacie” działa lepiej niż odkładanie „tego, co zostanie”.",
 )
 
+/** Tyle systemowy ekran startowy przenika w ten; maskotka rusza dopiero potem, żeby nie było widać dwóch naraz. */
+const val SYSTEM_SPLASH_FADE_MS = 160L
+
+private val MASCOT_SIZE = 120.dp
+
+// Maskotka z ic_splash_mascot, którą system rysuje na środku ekranu (cała ikona ma 288 dp), w miarach [Mascot]:
+// tyle razy większa niż na tym ekranie i o tyle nad środkiem.
+private const val SYSTEM_MASCOT_SCALE = 1.65f
+private val SYSTEM_MASCOT_RAISE = 15.5.dp
+
 /**
- * Ekran powitalny — animowane wejście maskotki, wordmark "ZŁOTÓWKA OS" i ciekawostka o PLN.
+ * Ekran powitalny — maskotka przeskakuje ze środka ekranu (tam zostawia ją systemowy ekran startowy) na swoje miejsce,
+ * a pod nią pojawia się wordmark "ZŁOTÓWKA OS" i ciekawostka o PLN. Logo studia stoi tam, gdzie na ekranie systemowym.
  * Sam znika po ~1.8s wywołując [onFinished]. Zakłada, że [ZlotowkaTheme] jest już zaaplikowany
  * przez wywołującego (np. MainActivity) — tutaj się w niego NIE opakowuje.
  */
@@ -67,12 +88,14 @@ private val PLN_FACTS = listOf(
 fun SplashScreen(onFinished: () -> Unit) {
     val factIndex = remember { (System.currentTimeMillis() / 1000 % PLN_FACTS.size).toInt() }
 
-    val entranceScale = remember { Animatable(0.72f) }
+    val landing = remember { Animatable(0f) }
     val entranceAlpha = remember { Animatable(0f) }
+    var fromCenter by remember { mutableFloatStateOf(0f) }
 
     LaunchedEffect(Unit) {
         launch {
-            entranceScale.animateTo(
+            delay(SYSTEM_SPLASH_FADE_MS)
+            landing.animateTo(
                 targetValue = 1f,
                 animationSpec = spring(
                     dampingRatio = Spring.DampingRatioMediumBouncy,
@@ -81,7 +104,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             )
         }
         launch {
-            entranceAlpha.animateTo(targetValue = 1f, animationSpec = tween(600))
+            entranceAlpha.animateTo(targetValue = 1f, animationSpec = tween(600, delayMillis = 350))
         }
         delay(1800)
         onFinished()
@@ -99,10 +122,14 @@ fun SplashScreen(onFinished: () -> Unit) {
         ) {
             Mascot(
                 mood = MascotMood.HAPPY,
-                size = 120.dp,
+                size = MASCOT_SIZE,
                 modifier = Modifier
-                    .scale(entranceScale.value)
-                    .alpha(entranceAlpha.value),
+                    .onPlaced { fromCenter = it.findRootCoordinates().size.height / 2f - it.boundsInRoot().center.y }
+                    .graphicsLayer {
+                        translationY = lerp(fromCenter - SYSTEM_MASCOT_RAISE.toPx(), 0f, landing.value)
+                        scaleX = lerp(SYSTEM_MASCOT_SCALE, 1f, landing.value)
+                        scaleY = scaleX
+                    },
             )
             Spacer(Modifier.height(20.dp))
             Text(
@@ -125,14 +152,13 @@ fun SplashScreen(onFinished: () -> Unit) {
             )
         }
 
-        Text(
-            text = "NullPointer Studio".uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            color = TextMuted,
+        Image(
+            painter = painterResource(R.drawable.splash_branding),
+            contentDescription = "NullPointer Studio",
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 24.dp),
+                .padding(bottom = 60.dp)
+                .size(width = 200.dp, height = 80.dp),
         )
     }
 }

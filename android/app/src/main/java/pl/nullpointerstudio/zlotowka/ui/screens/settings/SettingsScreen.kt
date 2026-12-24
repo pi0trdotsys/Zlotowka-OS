@@ -38,6 +38,7 @@ import pl.nullpointerstudio.zlotowka.data.NotificationSettings
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
+import pl.nullpointerstudio.zlotowka.ui.components.StudioBadge
 import pl.nullpointerstudio.zlotowka.ui.components.SurfaceCard
 import pl.nullpointerstudio.zlotowka.ui.mascot.Mascot
 import pl.nullpointerstudio.zlotowka.domain.MascotMood
@@ -146,13 +147,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                         fontSize = 11.sp,
                         modifier = Modifier.padding(top = 4.dp),
                     )
-                    Text(
-                        text = "NULLPOINTER STUDIO",
-                        color = TextMuted,
-                        fontSize = 10.sp,
-                        letterSpacing = 3.sp,
-                        modifier = Modifier.padding(top = 20.dp),
-                    )
+                    StudioBadge(Modifier.padding(top = 20.dp))
                 }
             }
         }

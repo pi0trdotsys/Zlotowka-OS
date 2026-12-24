@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.rememberNavController
 import pl.nullpointerstudio.zlotowka.ui.nav.AppNavHost
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
+import pl.nullpointerstudio.zlotowka.ui.splash.SYSTEM_SPLASH_FADE_MS
 import pl.nullpointerstudio.zlotowka.ui.splash.SplashScreen
 import pl.nullpointerstudio.zlotowka.ui.theme.ZlotowkaTheme
 import pl.nullpointerstudio.zlotowka.update.UpdateHost
@@ -21,7 +22,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // installSplashScreen() MUSI być wywołane przed super.onCreate()/setContent, zgodnie z dokumentacją core-splashscreen.
-        installSplashScreen()
+        // Własny SplashScreen zaczyna z maskotką i logo w tych samych miejscach, więc systemowy tylko łagodnie znika.
+        installSplashScreen().setOnExitAnimationListener { splash ->
+            splash.view.animate().alpha(0f).setDuration(SYSTEM_SPLASH_FADE_MS).withEndAction { splash.remove() }.start()
+        }
         super.onCreate(savedInstanceState)
 
         setContent {
