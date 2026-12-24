@@ -17,7 +17,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ContributionEntity::class,
     ],
     version = 2,
-    exportSchema = false,
+    exportSchema = true,
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
