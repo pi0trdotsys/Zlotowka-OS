@@ -13,6 +13,8 @@ import pl.nullpointerstudio.zlotowka.ui.nav.AppNavHost
 import pl.nullpointerstudio.zlotowka.ui.nav.Destinations
 import pl.nullpointerstudio.zlotowka.ui.splash.SplashScreen
 import pl.nullpointerstudio.zlotowka.ui.theme.ZlotowkaTheme
+import pl.nullpointerstudio.zlotowka.update.UpdateHost
+import pl.nullpointerstudio.zlotowka.update.UpdateTexts
 
 /** Punkt wejścia: instaluje splash systemowy, potem pokazuje własny SplashScreen (mascot), a na końcu graf nawigacji. */
 class MainActivity : ComponentActivity() {
@@ -33,6 +35,8 @@ class MainActivity : ComponentActivity() {
                         navController = navController,
                         startRoute = intent.getStringExtra(Destinations.EXTRA_ROUTE),
                     )
+                    // Nowa wersja z listą zmian; pojawia się dopiero po splashu.
+                    UpdateHost(remember { UpdateTexts(true) })
                 }
             }
         }

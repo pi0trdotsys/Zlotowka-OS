@@ -67,6 +67,7 @@ The repository has two layers:
 - 🔔 **Notifications** with a custom generated sound - daily summary, weekly report, badges
 - 📱 **Home-screen widget** (Glance) - 4×2 day bar and 2×2 pulse with quick BLIK
 - 🪙 **Grosik** - a coin mascot whose mood reacts to your saving
+- ⬇️ **In-app updates** - the app tells you about a new version, lists every change and installs it
 - 🌌 Splash screen with trivia about the złoty and the studio signature
 
 ## Tech stack
@@ -96,8 +97,10 @@ The mockup in `src/` uses React, TanStack Start / Router, Tailwind CSS and TypeS
 Download a ready build (debug, for sideloading) from **[Releases](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)**:
 
 ```bash
-adb install zlotowka-os-<version>-debug.apk
+adb install zlotowka-os-<version>.apk
 ```
+
+From 1.4.0 on, later versions install from inside the app (it offers them by itself; you can also check in Settings). This is the only thing the app uses the internet for.
 
 Build locally:
 

@@ -67,6 +67,7 @@ Repozytorium ma dwie warstwy:
 - 🔔 **Powiadomienia** z własnym wygenerowanym dźwiękiem - codzienne podsumowanie, raport tygodniowy, odznaki
 - 📱 **Widget na ekran główny** (Glance) - pasek dnia 4×2 i puls 2×2 z szybkim BLIK‑iem
 - 🪙 **Grosik** - maskotka‑moneta reagująca nastrojem na Twoje oszczędzanie
+- ⬇️ **Aktualizacje w aplikacji** - sama powie o nowej wersji, pokaże wszystkie zmiany i ją zainstaluje
 - 🌌 Splash z ciekawostkami o złotówce i podpisem studia
 
 ## Stos technologiczny
@@ -96,8 +97,10 @@ Makieta w `src/` używa React, TanStack Start / Router, Tailwind CSS i TypeScrip
 Gotowy build (debug, do sideloadu) znajdziesz w **[Releases](https://github.com/pi0trdotsys/Zlotowka-OS/releases/latest)**:
 
 ```bash
-adb install zlotowka-os-<wersja>-debug.apk
+adb install zlotowka-os-<wersja>.apk
 ```
+
+Od wersji 1.4.0 kolejne wersje instalują się z wnętrza aplikacji (sama je zaproponuje; można też sprawdzić w Ustawieniach). Tylko do tego aplikacja używa internetu.
 
 Budowanie lokalnie:
 

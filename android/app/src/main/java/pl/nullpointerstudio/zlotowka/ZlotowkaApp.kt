@@ -17,6 +17,7 @@ import pl.nullpointerstudio.zlotowka.data.BudgetRepository
 import pl.nullpointerstudio.zlotowka.data.SettingsRepository
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.notifications.NotificationScheduler
+import pl.nullpointerstudio.zlotowka.update.AppUpdater
 
 /** Kompozycyjny root aplikacji: baza, repozytoria, kanały powiadomień. Bez Hilt — lekki ręczny DI. */
 class ZlotowkaApp : Application() {
@@ -42,6 +43,7 @@ class ZlotowkaApp : Application() {
         }
         refreshWidgetOnChanges()
         NotificationScheduler.scheduleAll(this)
+        AppUpdater.start(this)
     }
 
     /** Każdy zapis w aplikacji od razu widać na widgecie; samo cykliczne odświeżanie spóźnia się do 30 minut. */
