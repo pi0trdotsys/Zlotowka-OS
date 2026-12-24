@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
@@ -47,7 +48,10 @@ class BudgetWidget : GlanceAppWidget() {
     }
 }
 
-/** Treść widgetu; na razie z kwotami odczytanymi tylko raz. */
+/**
+ * Treść widgetu, która sama nadąża za danymi i językiem. Przez ok. 50 s po narysowaniu Glance nie woła provideGlance
+ * ponownie, więc kwoty odczytane tylko tam zostałyby stare, np. po drugim szybkim wydatku.
+ */
 @Composable
 internal fun LiveWidgetContent(
     snapshots: Flow<MotivationSnapshot>,
@@ -55,9 +59,10 @@ internal fun LiveWidgetContent(
     transactions: Flow<List<TransactionEntity>>,
     firstTransactions: List<TransactionEntity>,
 ) {
-    val snapshot = firstSnapshot
-    val entries = firstTransactions
+    val snapshot by snapshots.collectAsState(firstSnapshot)
+    val entries by transactions.collectAsState(firstTransactions)
     val polish by AppLanguage.polish.collectAsState()
     val style2x1 = currentState<Preferences>()[WIDGET_2X1_STYLE_KEY] ?: 0
-    key(polish) { WidgetContent(snapshot, weeklyFlowSeries(entries), style2x1) }
+    val weeklyFlow = remember(entries) { weeklyFlowSeries(entries) }
+    key(polish) { WidgetContent(snapshot, weeklyFlow, style2x1) }
 }

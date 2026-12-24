@@ -7,6 +7,7 @@ do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trd
 
 - Aplikacja mówi też po angielsku. Język jest taki jak w telefonie, a w Ustawieniach możesz wybrać inny. Twoje wpisy, kategorie i cele zostają bez zmian.
 - Raz na dobę aplikacja sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
+- Widget od razu pokazuje każdy wydatek, także kilka dodanych jeden po drugim. Wcześniej drugi pojawiał się na nim dopiero po pewnym czasie, nawet po pół godzinie.
 - Ciekawostka na ekranie startowym nie myli już banknotu 20 zł: jest na nim Bolesław I Chrobry.
 - Aplikacja otwiera się bez mignięcia: Grosik czeka na środku ekranu i jednym skokiem wraca na swoje miejsce.
 - Na ekranie startowym i w Ustawieniach, w części „O aplikacji”, jest logo NullPointer Studio.
@@ -16,6 +17,7 @@ do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trd
 
 - The app speaks English too. It follows the language of the phone, and you can pick another one in Settings. Your entries, categories and goals stay as they were.
 - Once a day the app checks in the background for a new version and sends a notification with the list of changes and an “Update” button. The switch is in the “Updates” section.
+- The widget shows every expense at once, also several added one after another. Before, the second one appeared on it only after a while, even half an hour.
 - The fact about the 20 zł banknote on the start screen is right now: the banknote shows Bolesław I the Brave.
 - The app opens without a flicker: Grosik waits in the middle of the screen and hops back to its place in one jump.
 - The NullPointer Studio logo is on the start screen and in Settings, under “About”.
