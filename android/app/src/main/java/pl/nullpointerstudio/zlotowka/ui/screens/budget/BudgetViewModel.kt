@@ -10,13 +10,13 @@ import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.data.BudgetRepository
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.data.CategoryKind
-import pl.nullpointerstudio.zlotowka.data.ContributionSource
 import pl.nullpointerstudio.zlotowka.data.GoalEntity
 import pl.nullpointerstudio.zlotowka.domain.CutSuggestion
 import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.currentMonthExpenseByCategory
 import pl.nullpointerstudio.zlotowka.domain.currentMonthTotals
+import pl.nullpointerstudio.zlotowka.domain.mainGoalOf
 import pl.nullpointerstudio.zlotowka.domain.suggestionsForGoal
 import kotlin.math.max
 
@@ -46,7 +46,7 @@ class BudgetViewModel(private val repository: BudgetRepository) : ViewModel() {
         val withBudget = expenseCategories.filter { it.monthlyBudgetMinor > 0 }
         val safeCount = withBudget.count { (spentByCategory[it.id] ?: 0L).toDouble() / it.monthlyBudgetMinor <= 0.75 }
         val overCount = withBudget.count { (spentByCategory[it.id] ?: 0L) > it.monthlyBudgetMinor }
-        val mainGoal = goals.filter { it.priority > 0 }.minByOrNull { it.priority }
+        val mainGoal = mainGoalOf(goals)
         val bestSuggestion = mainGoal?.let {
             suggestionsForGoal(it, expenseCategories, spentByCategory, limit = 1).firstOrNull()
         }
@@ -71,10 +71,9 @@ class BudgetViewModel(private val repository: BudgetRepository) : ViewModel() {
     )
 
     /** Odkłada resztę wolnego budżetu na cel główny; zwraca ewentualne nowo odblokowane kamienie milowe. */
-    fun setAsideRemainder(goalId: String, amountMinor: Long, onUnlocked: (List<Milestone>) -> Unit) {
-        if (amountMinor <= 0L) return
+    fun setAsideRemainder(goalId: String, onUnlocked: (List<Milestone>) -> Unit) {
         viewModelScope.launch {
-            val unlocked = repository.addContribution(goalId, amountMinor, ContributionSource.MANUAL)
+            val unlocked = repository.setAsideRemainder(goalId)
             onUnlocked(unlocked)
         }
     }

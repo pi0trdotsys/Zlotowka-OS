@@ -1,5 +1,7 @@
 package pl.nullpointerstudio.zlotowka.domain
 
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
@@ -36,4 +38,39 @@ fun formatMonthYear(epochMillis: Long): String {
     cal.timeInMillis = epochMillis
     val fmt = java.text.SimpleDateFormat("LLL yyyy", plLocale)
     return fmt.format(cal.time)
+}
+
+private val AMOUNT_PATTERN = Regex("""\d{1,12}(\.\d*)?|\.\d+""")
+
+/**
+ * Kwota wpisana ręcznie → grosze; null, gdy to nie jest kwota. Przyjmuje „34,90”, „34.90”, „6 000”,
+ * „1.234,50” i „50 zł” — także ze spacją nierozdzielającą, którą wstawia [toPln].
+ */
+fun parsePlnToMinor(input: String): Long? {
+    var text = input.filterNot { it.isWhitespace() || it == '\u00A0' || it == '\u202F' }.removeSuffix("zł")
+    if (',' in text) text = text.replace(".", "").replace(',', '.')
+    if (!AMOUNT_PATTERN.matches(text)) return null
+    return BigDecimal(text).movePointRight(2).setScale(0, RoundingMode.HALF_UP).toLong()
+}
+
+/** Grosze → tekst do pola edycji: „6000” albo „34,90”. Odwrotność [parsePlnToMinor]. */
+fun minorToInput(minor: Long): String {
+    val abs = abs(minor)
+    return if (abs % 100 == 0L) "${abs / 100}" else "${abs / 100},${"%02d".format(Locale.US, abs % 100)}"
+}
+
+/**
+ * Zdanie pod kwotą na pulpicie. Budżet na dzień i tempo wydawania to dwie różne liczby: wcześniej jedno
+ * zdanie sugerowało, że to budżet jest o tyle mniejszy lub większy niż miesiąc temu.
+ */
+fun dailyBudgetText(dailyBudgetMinor: Long, spendingDeltaMinor: Long?): String {
+    val budget = "To ${dailyBudgetMinor.toPln()} na dzień."
+    return when {
+        spendingDeltaMinor == null -> budget
+        spendingDeltaMinor == 0L -> "$budget Wydajesz tyle samo co w poprzednim miesiącu."
+        else -> {
+            val direction = if (spendingDeltaMinor > 0) "więcej" else "mniej"
+            "$budget Wydajesz średnio o ${abs(spendingDeltaMinor).toPln()} dziennie $direction niż w poprzednim miesiącu."
+        }
+    }
 }

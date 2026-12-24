@@ -27,7 +27,8 @@ data class DashboardUiState(
     val categories: List<CategoryEntity> = emptyList(),
     val filter: TransactionFilter = TransactionFilter.ALL,
     /** Delta dziennej średniej wydatków vs poprzedni miesiąc, grosze; > 0 = wydajesz więcej/dzień. */
-    val dailyRateDeltaMinor: Long = 0L,
+    /** Średnie dzienne wydatki minus średnia z poprzedniego miesiąca; null, gdy nie ma z czym porównać. */
+    val dailyRateDeltaMinor: Long? = null,
     val loading: Boolean = true,
 )
 
@@ -56,7 +57,7 @@ class DashboardViewModel(private val repository: BudgetRepository) : ViewModel()
                 .take(200),
             categories = categories,
             filter = filter,
-            dailyRateDeltaMinor = currentDailyAvg - prevDailyAvg,
+            dailyRateDeltaMinor = if (comparison.previousExpenseMinor > 0) currentDailyAvg - prevDailyAvg else null,
             loading = false,
         )
     }.stateIn(

@@ -1,11 +1,15 @@
 package pl.nullpointerstudio.zlotowka.data
 
+import androidx.room.withTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.MotivationSnapshot
 import pl.nullpointerstudio.zlotowka.domain.buildMotivationSnapshot
+import pl.nullpointerstudio.zlotowka.domain.currentMonthExpenseByCategory
 import pl.nullpointerstudio.zlotowka.domain.goalPct
 import pl.nullpointerstudio.zlotowka.domain.milestonesFor
 import java.util.UUID
@@ -14,6 +18,7 @@ import kotlin.math.max
 /** Kategorie "kosza" — wybrane kategorie usuwa się bezpiecznie, przypisując ich transakcje tutaj. */
 const val FALLBACK_CATEGORY_ID = "inne"
 const val INCOME_FALLBACK_CATEGORY_ID = "inne_wplywy"
+private const val QUICK_CATEGORY_ID = "jedzenie"
 
 /** Kategoria kosza właściwa dla danego rodzaju (wydatek → "Inne", dochód → "Inne wpływy"). */
 fun fallbackCategoryFor(kind: CategoryKind): String = when (kind) {
@@ -30,8 +35,8 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
     val contributions: Flow<List<ContributionEntity>> = db.contributionDao().observeAll()
 
     val motivationSnapshot: Flow<MotivationSnapshot> =
-        combine(categories, transactions, goals, settingsRepository.budgetPlan) { cats, txs, gls, plan ->
-            buildMotivationSnapshot(cats, txs, gls, plan.estimatedIncomeMinor)
+        combine(categories, transactions, goals, settingsRepository.budgetPlan, contributions) { cats, txs, gls, plan, contribs ->
+            buildMotivationSnapshot(cats, txs, gls, plan.estimatedIncomeMinor, contributions = contribs)
         }
 
     /** Zapisuje szacowane miesięczne zarobki użyte do liczenia dziennego budżetu (patrz ekran Budżet). */
@@ -48,16 +53,20 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
     /**
      * Aplikacja jest do wpisywania WŁASNYCH danych — zasiewamy wyłącznie domyślną listę kategorii
      * (żeby ekran dodawania wydatku miał z czego wybierać), bez żadnych fikcyjnych transakcji/celów.
-     * Uruchamiane przy KAŻDYM starcie: brakujące domyślne kategorie (np. dodane w nowszej wersji
-     * aplikacji) są douzupełniane po id, a już istniejące — w tym zmienione przez użytkownika —
-     * nigdy nie są nadpisywane.
+     * Uruchamiane przy KAŻDYM starcie: domyślne kategorie dodane w nowszej wersji aplikacji są
+     * uzupełniane po id, istniejące — w tym zmienione przez użytkownika — nigdy nie są nadpisywane,
+     * a usunięte przez użytkownika nie wracają (pamiętamy, co już raz zasialiśmy).
      */
     suspend fun seedIfNeeded() {
         val existingIds = db.categoryDao().observeAll().first().map { it.id }.toHashSet()
-        val missing = SeedData.categories().filter { it.id !in existingIds }
+        // Pusta baza to nowa instalacja albo przywrócenie samych ustawień z kopii — zasiewamy wszystko od nowa.
+        val seededBefore = if (existingIds.isEmpty()) emptySet() else settingsRepository.seededCategoryIds.first()
+        val defaults = SeedData.categories()
+        val missing = defaults.filter { it.id !in existingIds && it.id !in seededBefore }
         if (missing.isNotEmpty()) {
             db.categoryDao().insertAll(missing)
         }
+        settingsRepository.rememberSeededCategories(defaults.map { it.id }.toSet())
     }
 
     // ---------- Transakcje (wydatki i dochody) ----------
@@ -80,6 +89,18 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
                 note = note,
             ),
         )
+    }
+
+    /**
+     * Szybki wydatek z widgetu: domyślnie „Jedzenie”, a gdy użytkownik usunął tę kategorię — „Inne”
+     * albo pierwsza istniejąca kategoria wydatków, żeby wpis nie zawisł bez kategorii.
+     */
+    suspend fun addQuickExpense(amountMinor: Long) {
+        val expense = categories.first().filter { it.kind == CategoryKind.EXPENSE }
+        val category = expense.firstOrNull { it.id == QUICK_CATEGORY_ID }
+            ?: expense.firstOrNull { it.id == FALLBACK_CATEGORY_ID }
+            ?: expense.firstOrNull()
+        addTransaction("Szybki wydatek", category?.id ?: FALLBACK_CATEGORY_ID, -amountMinor, PaymentMethod.CARD)
     }
 
     suspend fun updateTransaction(transaction: TransactionEntity) {
@@ -123,10 +144,10 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
     }
 
     /** Usuwa kategorię; jej dotychczasowe transakcje trafiają do kategorii kosza tego samego rodzaju. */
-    suspend fun deleteCategory(id: String) {
-        if (db.categoryDao().count() <= 1) return // zawsze zostaw co najmniej jedną kategorię
+    suspend fun deleteCategory(id: String) = db.withTransaction {
+        if (db.categoryDao().count() <= 1) return@withTransaction // zawsze zostaw co najmniej jedną kategorię
         val all = db.categoryDao().observeAll().first()
-        val deleted = all.firstOrNull { it.id == id } ?: return
+        val deleted = all.firstOrNull { it.id == id } ?: return@withTransaction
         val fallbackId = fallbackCategoryFor(deleted.kind)
         if (id != fallbackId && all.any { it.id == fallbackId }) {
             db.transactionDao().reassignCategory(id, fallbackId)
@@ -193,26 +214,42 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
         db.goalDao().update(goal.copy(priority = newPriority))
     }
 
-    suspend fun deleteGoal(id: String) {
+    suspend fun deleteGoal(id: String) = db.withTransaction {
         db.contributionDao().deleteForGoal(id)
         db.milestoneDao().deleteForGoal(id)
         db.goalDao().delete(id)
     }
 
-    /** Dodaje wpłatę/wypłatę do celu i odblokowuje ewentualne nowe kamienie milowe. */
+    /**
+     * Dodaje wpłatę/wypłatę do celu i odblokowuje ewentualne nowe kamienie milowe. W jednej
+     * transakcji, bo szybkie stuknięcia w „+10 zł” nadpisywały sobie nawzajem stan celu.
+     * Wypłata jest przycinana do tego, co odłożono — historia zawsze sumuje się do stanu.
+     */
     suspend fun addContribution(
         goalId: String,
         amountMinor: Long,
         source: ContributionSource,
         note: String? = null,
-    ): List<Milestone> {
+    ): List<Milestone> = db.withTransaction {
+        val goal = db.goalDao().observeAll().first().firstOrNull { it.id == goalId } ?: return@withTransaction emptyList()
+        val applied = max(amountMinor, -goal.savedMinor)
+        if (applied == 0L) return@withTransaction emptyList()
         db.contributionDao().insert(
-            ContributionEntity(goalId = goalId, amountMinor = amountMinor, timestamp = System.currentTimeMillis(), source = source, note = note),
+            ContributionEntity(goalId = goalId, amountMinor = applied, timestamp = System.currentTimeMillis(), source = source, note = note),
         )
-        val goal = db.goalDao().observeAll().first().first { it.id == goalId }
-        val updated = goal.copy(savedMinor = max(0L, goal.savedMinor + amountMinor))
+        val updated = goal.copy(savedMinor = goal.savedMinor + applied)
         db.goalDao().update(updated)
-        return unlockMilestones(updated)
+        unlockMilestones(updated)
+    }
+
+    private val remainderLock = Mutex()
+
+    /**
+     * „Odłóż resztę”: przelewa na cel cały wolny budżet miesiąca. Kwotę liczymy tutaj, a nie na
+     * ekranie, żeby podwójne stuknięcie nie odłożyło tych samych pieniędzy drugi raz.
+     */
+    suspend fun setAsideRemainder(goalId: String): List<Milestone> = remainderLock.withLock {
+        addContribution(goalId, motivationSnapshot.first().monthLeftMinor, ContributionSource.REMAINDER)
     }
 
     private suspend fun unlockMilestones(goal: GoalEntity): List<Milestone> {
@@ -229,11 +266,25 @@ class BudgetRepository(private val db: AppDatabase, private val settingsReposito
         return newlyUnlocked
     }
 
-    /** Akcja "Zastosuj" z sugestii cięć: obniża limit kategorii i podnosi tempo odkładania celu o tę samą kwotę. */
-    suspend fun applyCutSuggestion(categoryId: String, cutMinor: Long, goalId: String) {
-        val category = db.categoryDao().observeAll().first().first { it.id == categoryId }
-        db.categoryDao().update(category.copy(monthlyBudgetMinor = max(0L, category.monthlyBudgetMinor - cutMinor)))
-        val goal = db.goalDao().observeAll().first().first { it.id == goalId }
+    /**
+     * Akcja "Zastosuj" z sugestii cięć: podnosi tempo odkładania celu o kwotę cięcia, a limit kategorii
+     * obniża tylko wtedy, gdy mieścisz się w limicie. Przy przekroczeniu cięcie to powrót do limitu —
+     * obniżanie go o tyle samo powiększało przekroczenie i każda następna sugestia była dwa razy większa.
+     * Limit nigdy nie spada do zera, bo 0 oznacza „bez limitu” i kategoria znikałaby z budżetu.
+     */
+    suspend fun applyCutSuggestion(categoryId: String, cutMinor: Long, goalId: String) = db.withTransaction {
+        val category = db.categoryDao().observeAll().first().firstOrNull { it.id == categoryId } ?: return@withTransaction
+        val goal = db.goalDao().observeAll().first().firstOrNull { it.id == goalId } ?: return@withTransaction
+        val spent = currentMonthExpenseByCategory(db.transactionDao().observeAll().first())[categoryId] ?: 0L
+        if (spent <= category.monthlyBudgetMinor) {
+            val limit = max(MIN_LIMIT_MINOR, category.monthlyBudgetMinor - cutMinor)
+            db.categoryDao().update(category.copy(monthlyBudgetMinor = limit))
+        }
         db.goalDao().update(goal.copy(monthlyContribMinor = goal.monthlyContribMinor + cutMinor))
+    }
+
+    private companion object {
+        /** Najniższy limit po cięciu: 1 zł. */
+        const val MIN_LIMIT_MINOR = 100L
     }
 }

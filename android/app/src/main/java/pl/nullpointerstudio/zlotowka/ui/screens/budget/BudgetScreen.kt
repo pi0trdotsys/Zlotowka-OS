@@ -38,6 +38,8 @@ import androidx.lifecycle.viewmodel.initializer
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
 import pl.nullpointerstudio.zlotowka.domain.CutSuggestion
+import pl.nullpointerstudio.zlotowka.domain.minorToInput
+import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.domain.toPln
 import pl.nullpointerstudio.zlotowka.notifications.NotificationChannels
 import pl.nullpointerstudio.zlotowka.ui.components.AmountText
@@ -91,10 +93,12 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    viewModel.setEstimatedIncome(parseAmountToMinor(incomeInput))
+                // Puste pole czyści plan; niezrozumiały wpis nie może po cichu nadpisać zarobków zerem.
+                val parsedIncome = if (incomeInput.isBlank()) 0L else parsePlnToMinor(incomeInput)
+                TextButton(enabled = parsedIncome != null, onClick = {
+                    parsedIncome?.let { viewModel.setEstimatedIncome(it) }
                     showIncomeDialog = false
-                }) { Text("Zapisz", color = Lime) }
+                }) { Text("Zapisz", color = if (parsedIncome != null) Lime else TextMuted) }
             },
             dismissButton = {
                 TextButton(onClick = { showIncomeDialog = false }) { Text("Anuluj") }
@@ -135,9 +139,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                     modifier = Modifier
                         .padding(top = 10.dp)
                         .clickable {
-                            incomeInput = ((snapshot?.estimatedIncomeMinor ?: 0L) / 100.0).let {
-                                if (it == 0.0) "" else it.toString().removeSuffix(".0")
-                            }
+                            incomeInput = (snapshot?.estimatedIncomeMinor ?: 0L).let { if (it == 0L) "" else minorToInput(it) }
                             showIncomeDialog = true
                         },
                 )
@@ -242,8 +244,7 @@ fun BudgetScreen(onOpenComparisons: () -> Unit) {
                 filled = true,
                 modifier = Modifier.clickable(enabled = mainGoal != null && (snapshot?.monthLeftMinor ?: 0L) > 0) {
                     val goal = mainGoal ?: return@clickable
-                    val amount = snapshot?.monthLeftMinor ?: return@clickable
-                    viewModel.setAsideRemainder(goal.id, amount) { unlocked ->
+                    viewModel.setAsideRemainder(goal.id) { unlocked ->
                         unlocked.forEach { milestone ->
                             NotificationChannels.notifyMilestoneUnlocked(context, goal.label, milestone)
                         }
@@ -278,14 +279,6 @@ private fun PlanRow(label: String, value: String, valueColor: androidx.compose.u
         Text(text = label, color = TextMuted, fontSize = 12.sp)
         Text(text = value, color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.Medium)
     }
-}
-
-/** Parsuje wpisaną kwotę ("6000" lub "6000,50") na grosze. Nieprawidłowy wpis => 0. */
-private fun parseAmountToMinor(input: String): Long {
-    val normalized = input.trim().replace(',', '.')
-    if (normalized.isEmpty()) return 0L
-    val value = normalized.toDoubleOrNull() ?: return 0L
-    return Math.round(value * 100)
 }
 
 @Composable

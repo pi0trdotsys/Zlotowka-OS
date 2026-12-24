@@ -52,6 +52,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.ZlotowkaApp
+import pl.nullpointerstudio.zlotowka.domain.minorToInput
+import pl.nullpointerstudio.zlotowka.domain.parsePlnToMinor
 import pl.nullpointerstudio.zlotowka.ui.components.Pill
 import pl.nullpointerstudio.zlotowka.ui.components.PrimaryPillButton
 import pl.nullpointerstudio.zlotowka.ui.components.SectionLabel
@@ -109,14 +111,6 @@ private fun utcPickerMillisToLocalMillis(utcMillis: Long): Long {
 private fun formatDeadline(epochMillis: Long): String =
     SimpleDateFormat("dd.MM.yyyy", Locale("pl", "PL")).format(Date(epochMillis))
 
-/** Parsuje wpisany tekst kwoty ("34,90" lub "34.90") na grosze. Nieprawidłowy wpis => 0. */
-private fun parseAmountToMinor(input: String): Long {
-    val normalized = input.trim().replace(',', '.')
-    if (normalized.isEmpty()) return 0L
-    val value = normalized.toDoubleOrNull() ?: return 0L
-    return Math.round(value * 100)
-}
-
 @Composable
 fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
     val context = LocalContext.current
@@ -142,8 +136,8 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
         val goal = uiState.existingGoal
         if (goal != null) {
             label = goal.label
-            targetText = (goal.targetMinor / 100.0).let { if (it == it.toLong().toDouble()) it.toLong().toString() else it.toString() }
-            monthlyContribText = (goal.monthlyContribMinor / 100.0).let { if (it == it.toLong().toDouble()) it.toLong().toString() else it.toString() }
+            targetText = minorToInput(goal.targetMinor)
+            monthlyContribText = minorToInput(goal.monthlyContribMinor)
             deadline = goal.deadline
             prefilled = true
         } else if (!isEditing) {
@@ -152,7 +146,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
         }
     }
 
-    val targetMinor = parseAmountToMinor(targetText)
+    val targetMinor = parsePlnToMinor(targetText) ?: 0L
     val canSave = label.isNotBlank() && targetMinor > 0L
 
     Scaffold(
@@ -286,7 +280,7 @@ fun GoalFormScreen(goalId: String? = null, onDone: () -> Unit) {
                 modifier = Modifier.padding(top = 24.dp),
                 onClick = {
                     if (!canSave) return@PrimaryPillButton
-                    val monthlyMinor = parseAmountToMinor(monthlyContribText)
+                    val monthlyMinor = parsePlnToMinor(monthlyContribText) ?: 0L
                     scope.launch {
                         viewModel.save(
                             label = label.trim(),

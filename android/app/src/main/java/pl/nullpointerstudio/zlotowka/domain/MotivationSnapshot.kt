@@ -1,10 +1,11 @@
 package pl.nullpointerstudio.zlotowka.domain
 
 import pl.nullpointerstudio.zlotowka.data.CategoryEntity
+import pl.nullpointerstudio.zlotowka.data.ContributionEntity
+import pl.nullpointerstudio.zlotowka.data.ContributionSource
 import pl.nullpointerstudio.zlotowka.data.GoalEntity
 import pl.nullpointerstudio.zlotowka.data.TransactionEntity
 import kotlin.math.max
-import kotlin.math.roundToLong
 
 /**
  * Jedno miejsce prawdy o stanie motywacyjnym — używane przez Pulpit, widget na ekranie
@@ -49,6 +50,7 @@ fun buildMotivationSnapshot(
     goals: List<GoalEntity> = emptyList(),
     estimatedIncomeMinor: Long = 0L,
     now: Long = System.currentTimeMillis(),
+    contributions: List<ContributionEntity> = emptyList(),
 ): MotivationSnapshot {
     val impulseIds = categories.filter { it.isImpulse }.map { it.id }.toHashSet()
     val streak = computeStreakDays(transactions, impulseIds, now)
@@ -57,7 +59,12 @@ fun buildMotivationSnapshot(
 
     val totalGoalContrib = goals.sumOf { it.monthlyContribMinor }
     // Budżet = szacowane zarobki minus to, co ma pójść na cele — czyli ile realnie można wydać.
-    val monthBudget = max(0L, estimatedIncomeMinor - totalGoalContrib)
+    // „Odłóż resztę” to pieniądze ponad ten plan, więc też znikają z budżetu (inaczej dałoby się odłożyć je dwa razy).
+    val monthStart = startOfMonth(now)
+    val remainderSetAside = contributions
+        .filter { it.source == ContributionSource.REMAINDER && it.timestamp in monthStart..now }
+        .sumOf { it.amountMinor }
+    val monthBudget = max(0L, estimatedIncomeMinor - totalGoalContrib - remainderSetAside)
 
     val adherence = budgetAdherence(categories, spentByCategory)
     val rate = savingsRate(monthTotals.incomeMinor, monthTotals.expenseMinor)
@@ -69,7 +76,10 @@ fun buildMotivationSnapshot(
 
     val monthLeft = max(0L, monthBudget - monthTotals.expenseMinor)
     val daysLeftInMonth = max(1, monthTotals.daysInMonth - monthTotals.dayOfMonth + 1)
-    val dailyBudgetRest = (monthLeft.toDouble() / daysLeftInMonth).roundToLong()
+    // Dzienny limit liczymy od stanu z rana (bez dzisiejszych wydatków), bo dzisiejsze odejmujemy
+    // osobno w dailyLeftMinor — inaczej każda złotówka wydana dziś liczyłaby się dwa razy.
+    val leftThisMorning = max(0L, monthBudget - (monthTotals.expenseMinor - spentToday))
+    val dailyBudgetRest = leftThisMorning / daysLeftInMonth
 
     return MotivationSnapshot(
         score = score,

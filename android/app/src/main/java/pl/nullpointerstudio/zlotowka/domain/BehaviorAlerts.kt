@@ -18,7 +18,7 @@ fun repeatedExpenseAlert(
     threshold: Int = 3,
 ): RepeatedExpenseAlert? {
     val weekStart = startOfWeek(now)
-    val weekEnd = weekStart + 7L * 24 * 60 * 60 * 1000
+    val weekEnd = plusDays(weekStart, 7)
     val matches = transactions.filter {
         it.categoryId == categoryId && it.amountMinor < 0 && it.timestamp in weekStart until weekEnd
     }

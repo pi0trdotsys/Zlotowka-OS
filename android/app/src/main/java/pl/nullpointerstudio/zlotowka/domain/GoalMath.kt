@@ -6,7 +6,6 @@ import pl.nullpointerstudio.zlotowka.data.GoalEntity
 import java.util.Calendar
 import kotlin.math.ceil
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** Szybkie dorzucenia do celu (grosze) — identyczne z quickTopUps w mock.ts. */
@@ -33,9 +32,13 @@ private val MILESTONE_REWARDS = mapOf(
 )
 val MILESTONE_THRESHOLDS = listOf(25, 50, 75, 100)
 
+/** Cel główny = najniższy priorytet. Uwaga: „ustaw jako główny” schodzi do 0 i poniżej, więc nie filtrujemy po znaku. */
+fun mainGoalOf(goals: List<GoalEntity>): GoalEntity? = goals.minByOrNull { it.priority }
+
+/** Procent celu, zawsze w dół: 99,6% to jeszcze nie „Cel domknięty”. */
 fun goalPct(goal: GoalEntity): Int {
     if (goal.targetMinor <= 0) return 0
-    return min(100, ((goal.savedMinor.toDouble() / goal.targetMinor) * 100).roundToInt())
+    return (goal.savedMinor * 100 / goal.targetMinor).coerceIn(0L, 100L).toInt()
 }
 
 fun milestonesFor(goal: GoalEntity): List<Milestone> {
@@ -72,6 +75,7 @@ fun suggestionsForGoal(
     spentByCategory: Map<String, Long>,
     limit: Int = 3,
 ): List<CutSuggestion> {
+    if (goal.savedMinor >= goal.targetMinor) return emptyList()
     val baseMonths = monthsToGoal(goal)
     return categories
         .filter { it.monthlyBudgetMinor > 0 }
@@ -100,6 +104,7 @@ fun suggestionsForGoal(
                 hint = if (over > 0) "przekroczone o ${over.toPln()}" else "−15% miesięcznie",
             )
         }
+        .filter { it.cutMinor > 0 }
         .sortedByDescending { it.cutMinor }
         .take(limit)
 }
@@ -107,17 +112,24 @@ fun suggestionsForGoal(
 private fun roundToNearest100(value: Long): Long = ((value + 50) / 100) * 100
 
 /** Średnie realne tempo z ostatnich `months` miesięcy (grosze/mies.). */
-fun actualMonthlyRate(contributions: List<ContributionEntity>, months: Int = 2): Long {
-    if (contributions.isEmpty()) return 0L
-    val sum = contributions.sumOf { it.amountMinor }
-    return sum / months
+fun actualMonthlyRate(
+    contributions: List<ContributionEntity>,
+    months: Int = 2,
+    now: Long = System.currentTimeMillis(),
+): Long {
+    val from = calendarAt(now).apply { add(Calendar.MONTH, -months) }.timeInMillis
+    return contributions.filter { it.timestamp in (from + 1)..now }.sumOf { it.amountMinor } / months
 }
 
 /** Prognoza oparta na realnym tempie wpłat, a nie na deklarowanym. */
-fun goalEtaFromHistory(goal: GoalEntity, contributions: List<ContributionEntity>): GoalForecast {
-    val rate = actualMonthlyRate(contributions)
+fun goalEtaFromHistory(
+    goal: GoalEntity,
+    contributions: List<ContributionEntity>,
+    now: Long = System.currentTimeMillis(),
+): GoalForecast {
+    val rate = actualMonthlyRate(contributions, now = now)
     val declared = goal.monthlyContribMinor
-    val eta = if (rate > 0) goalEta(goal.copy(monthlyContribMinor = rate)) else "—"
+    val eta = if (rate > 0) goalEta(goal.copy(monthlyContribMinor = rate), from = now) else "—"
     return GoalForecast(eta = eta, rateMinor = rate, drift = rate - declared)
 }
 
