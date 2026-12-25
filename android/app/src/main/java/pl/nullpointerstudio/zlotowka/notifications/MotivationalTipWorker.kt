@@ -65,10 +65,8 @@ class MotivationalTipWorker(context: Context, params: WorkerParameters) : Corout
                     NotificationChannels.motivationNotificationId(),
                 ),
             )
-            .build()
 
-        NotificationManagerCompat.from(applicationContext)
-            .notify(NotificationChannels.motivationNotificationId(), notification)
+        NotificationChannels.post(applicationContext, NotificationChannels.motivationNotificationId(), notification)
 
         return Result.success()
     }

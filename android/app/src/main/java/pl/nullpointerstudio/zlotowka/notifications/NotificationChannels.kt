@@ -9,7 +9,11 @@ import android.media.AudioAttributes
 import android.net.Uri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import pl.nullpointerstudio.zlotowka.R
+import pl.nullpointerstudio.zlotowka.ZlotowkaApp
+import pl.nullpointerstudio.zlotowka.data.SettingsRepository
 import pl.nullpointerstudio.zlotowka.domain.Milestone
 import pl.nullpointerstudio.zlotowka.domain.tr
 import pl.nullpointerstudio.zlotowka.ui.MainActivity
@@ -98,6 +102,13 @@ object NotificationChannels {
         )
     }
 
+    /** Jedyne miejsce, które wysyła te powiadomienia, bo każde ma słuchać przełącznika „Dźwięk powiadomień”. */
+    suspend fun post(context: Context, id: Int, notification: NotificationCompat.Builder) {
+        val sound = SettingsRepository(context).settings.first().soundEnabled
+        val manager = NotificationManagerCompat.from(context)
+        if (manager.areNotificationsEnabled()) manager.notify(id, notification.setSilent(!sound).build())
+    }
+
     fun sendTestNotification(context: Context) {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
 
@@ -107,9 +118,8 @@ object NotificationChannels {
             .setContentText(tr("Tak będą wyglądać Twoje powiadomienia 🔔", "This is how your notifications will look 🔔"))
             .setAutoCancel(true)
             .setContentIntent(contentIntent(context, Destinations.DASHBOARD, NOTIF_ID_TEST))
-            .build()
 
-        NotificationManagerCompat.from(context).notify(NOTIF_ID_TEST, notification)
+        ZlotowkaApp.from(context).applicationScope.launch { post(context, NOTIF_ID_TEST, notification) }
     }
 
     fun notifyMilestoneUnlocked(context: Context, goalLabel: String, milestone: Milestone) {
@@ -123,9 +133,8 @@ object NotificationChannels {
             .setContentIntent(
                 contentIntent(context, Destinations.GOALS, NOTIF_ID_MILESTONE_BASE + milestone.pct),
             )
-            .build()
 
-        NotificationManagerCompat.from(context).notify(NOTIF_ID_MILESTONE_BASE + milestone.pct, notification)
+        ZlotowkaApp.from(context).applicationScope.launch { post(context, NOTIF_ID_MILESTONE_BASE + milestone.pct, notification) }
     }
 
     internal fun dailyNotificationId(): Int = NOTIF_ID_DAILY

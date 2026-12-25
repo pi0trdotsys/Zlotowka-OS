@@ -87,10 +87,8 @@ class WeeklyReportWorker(context: Context, params: WorkerParameters) : Coroutine
                     NotificationChannels.weeklyNotificationId(),
                 ),
             )
-            .build()
 
-        NotificationManagerCompat.from(applicationContext)
-            .notify(NotificationChannels.weeklyNotificationId(), notification)
+        NotificationChannels.post(applicationContext, NotificationChannels.weeklyNotificationId(), notification)
 
         return Result.success()
     }

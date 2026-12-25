@@ -141,7 +141,6 @@ Active. Known limits:
 
 - Amounts are only in złoty.
 - There is no export or import of data.
-- The **Notification sound** switch in the settings does not change anything yet. Turn the sound off in the notification settings of Android.
 - A quick expense from the widget is saved as food paid by card; you can change it in the app.
 
 ## License
