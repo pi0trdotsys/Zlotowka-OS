@@ -141,7 +141,6 @@ Projekt aktywny. Znane ograniczenia:
 
 - Kwoty są tylko w złotych.
 - Nie ma eksportu ani importu danych.
-- Przełącznik **Dźwięk powiadomień** w ustawieniach na razie nic nie zmienia. Dźwięk wyłączysz w ustawieniach powiadomień Androida.
 - Szybki wydatek z widżetu zapisuje się jako jedzenie opłacone kartą; można to zmienić w aplikacji.
 
 ## Licencja

@@ -47,10 +47,8 @@ class DailySummaryWorker(context: Context, params: WorkerParameters) : Coroutine
                     NotificationChannels.dailyNotificationId(),
                 ),
             )
-            .build()
 
-        NotificationManagerCompat.from(applicationContext)
-            .notify(NotificationChannels.dailyNotificationId(), notification)
+        NotificationChannels.post(applicationContext, NotificationChannels.dailyNotificationId(), notification)
 
         return Result.success()
     }

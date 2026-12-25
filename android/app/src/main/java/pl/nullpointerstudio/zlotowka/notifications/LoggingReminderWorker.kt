@@ -47,10 +47,8 @@ class LoggingReminderWorker(context: Context, params: WorkerParameters) : Corout
                     NotificationChannels.loggingReminderNotificationId(),
                 ),
             )
-            .build()
 
-        NotificationManagerCompat.from(applicationContext)
-            .notify(NotificationChannels.loggingReminderNotificationId(), notification)
+        NotificationChannels.post(applicationContext, NotificationChannels.loggingReminderNotificationId(), notification)
 
         return Result.success()
     }
