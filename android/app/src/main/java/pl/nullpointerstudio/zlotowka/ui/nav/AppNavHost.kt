@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -50,16 +51,33 @@ private val BOTTOM_BAR_ROUTES = setOf(
     Destinations.GOALS,
 )
 
+/**
+ * Otwiera zakładkę tak samo z dolnego paska, widgetu i powiadomienia. Pod nią zostaje tylko Pulpit, więc „wstecz” prowadzi
+ * na Pulpit, a każda zakładka z dolnego paska daje się potem otworzyć.
+ */
+internal fun NavController.openTab(route: String) {
+    when (route) {
+        currentDestination?.route -> return
+        Destinations.DASHBOARD -> popBackStack(Destinations.DASHBOARD, inclusive = false, saveState = true)
+        else -> navigate(route) {
+            popUpTo(Destinations.DASHBOARD) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+}
+
+/** [requestedRoute] to zakładka, o którą prosi widget albo powiadomienie; po jej otwarciu woła [onRouteOpened]. */
 @Composable
-fun AppNavHost(navController: NavHostController, startRoute: String? = null) {
+fun AppNavHost(navController: NavHostController, requestedRoute: String? = null, onRouteOpened: () -> Unit = {}) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = currentRoute != null && BOTTOM_BAR_ROUTES.contains(currentRoute)
 
-    LaunchedEffect(startRoute) {
-        if (startRoute != null && startRoute != Destinations.DASHBOARD) {
-            navController.navigate(startRoute)
-        }
+    LaunchedEffect(requestedRoute) {
+        if (requestedRoute == null) return@LaunchedEffect
+        if (requestedRoute in BOTTOM_BAR_ROUTES) navController.openTab(requestedRoute)
+        onRouteOpened()
     }
 
     Scaffold(
@@ -176,15 +194,7 @@ private fun BottomNavBar(currentRoute: String?, navController: NavHostController
                     .clickable(
                         interactionSource = interactionSource,
                         indication = null,
-                        onClick = {
-                            if (!selected) {
-                                navController.navigate(item.route) {
-                                    popUpTo(Destinations.DASHBOARD) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            }
-                        },
+                        onClick = { navController.openTab(item.route) },
                     ),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
