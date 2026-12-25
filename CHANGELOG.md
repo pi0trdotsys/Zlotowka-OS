@@ -3,6 +3,14 @@
 Aplikacja pokazuje te opisy przed aktualizacją, dlatego są pisane zwykłym językiem. Przy wydaniu sekcja z numerem wersji trafia
 do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trdotsys/Zlotowka-OS/releases).
 
+## Następna wersja
+
+- Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
+
+### English
+
+- The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
+
 ## 1.5.0
 
 - Aplikacja mówi też po angielsku. Język jest taki jak w telefonie, a w Ustawieniach możesz wybrać inny. Twoje wpisy, kategorie i cele zostają bez zmian.
