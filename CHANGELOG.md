@@ -3,17 +3,19 @@
 Aplikacja pokazuje te opisy przed aktualizacją, dlatego są pisane zwykłym językiem. Przy wydaniu sekcja z numerem wersji trafia
 do opisu na GitHubie. Starsze wersje są w [wydaniach](https://github.com/pi0trdotsys/Zlotowka-OS/releases).
 
-## Następna wersja
+## 1.5.1
 
-- Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
 - „+” na widgecie zawsze otwiera dodawanie wydatku, a potem działa też „Pulpit” na dolnym pasku. Wcześniej, gdy aplikacja czekała na liście ostatnich, „+” pokazywał ekran otwarty jako ostatni.
 - Powiadomienia otwierają właściwy ekran także wtedy, gdy aplikacja jest już otwarta. Na przykład przypomnienie o wydatkach od razu pokazuje dodawanie.
+- Przełącznik „Dźwięk powiadomień” w Ustawieniach naprawdę wycisza podsumowania, raporty, wskazówki, przypomnienia i odznaki. Wcześniej nic nie zmieniał. Powiadomienie o nowej wersji nadal ma dźwięk.
+- Opis zmian jest tylko w języku aplikacji. Wcześniej wersje opisane po polsku i po angielsku pokazywały oba opisy naraz, także w powiadomieniu.
 
 ### English
 
-- The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
 - The “+” on the widget always opens a new expense, and “Home” in the bottom bar works afterwards. Before, when the app was waiting in the recent apps, “+” showed the screen that was open last.
 - Notifications open the right screen also when the app is already open. For example, the reminder about expenses goes straight to a new expense.
+- The “Notification sound” switch in Settings really turns off the sound of summaries, reports, tips, reminders and badges. Before, it changed nothing. The notification about a new version still has its sound.
+- The list of changes is only in the language of the app. Versions described in Polish and in English used to show both at once, also in the notification.
 
 ## 1.5.0
 
